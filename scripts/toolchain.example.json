@@ -1,0 +1,6 @@
+{
+  "flutter": "D:/yixing-tools/flutter/bin/flutter.bat",
+  "javaHome": "C:/Program Files/Java/jdk-17.0.18",
+  "mysqlBin": "C:/path/to/mysql/bin",
+  "redisBin": "C:/path/to/redis"
+}

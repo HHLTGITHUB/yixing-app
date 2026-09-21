@@ -1,0 +1,33 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?请先配置 .env}
+      MYSQL_DATABASE: yixing
+      MYSQL_USER: yixing
+      MYSQL_PASSWORD: ${DB_PASSWORD:?请先配置 .env}
+      TZ: UTC
+    ports:
+      - "127.0.0.1:13306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./server/sql/ry_20260417.sql:/docker-entrypoint-initdb.d/01-ruoyi.sql:ro
+      - ./server/sql/quartz.sql:/docker-entrypoint-initdb.d/02-quartz.sql:ro
+      - ./server/sql/yixing/V001__app_foundation.sql:/docker-entrypoint-initdb.d/03-yixing.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h127.0.0.1 -uyixing -e 'SELECT 1' yixing"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?请先配置 .env}
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$REDIS_PASSWORD\""]
+    ports:
+      - "127.0.0.1:16379:6379"
+    volumes:
+      - redis-data:/data
+volumes:
+  mysql-data:
+  redis-data:

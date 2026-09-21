@@ -1,0 +1,15 @@
+{
+  "importedAt": "2026-09-20",
+  "admin": {
+    "version": "3.9.2",
+    "branch": "master",
+    "repository": "https://github.com/yangzongzhuan/RuoYi-Vue3",
+    "archiveSha256": "38FB6D034C1F1614B1DDF5B101EA34A957A0B4366B863FF21B9B5E20F6EF63C8"
+  },
+  "backend": {
+    "version": "3.9.2",
+    "branch": "springboot3",
+    "repository": "https://github.com/yangzongzhuan/RuoYi-Vue",
+    "archiveSha256": "E6338C09F650D1E0B552DE257216122808E5AE3B95D7660FDCC287CC95A39FF6"
+  }
+}

@@ -1,0 +1,43 @@
+# 本机联调使用独立端口，密码由本地脚本或环境变量提供
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:18089}
+  tomcat:
+    threads:
+      max: 30
+      min-spare: 3
+
+ruoyi:
+  name: 忆行
+  profile: ${YIXING_UPLOAD_PATH:./.runtime/uploads}
+
+spring:
+  datasource:
+    druid:
+      master:
+        url: ${DB_URL:jdbc:mysql://127.0.0.1:13306/yixing?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true}
+        username: ${DB_USER:yixing}
+        password: ${DB_PASSWORD}
+      initialSize: 1
+      minIdle: 1
+      maxActive: 8
+      statViewServlet:
+        enabled: false
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:16379}
+      password: ${REDIS_PASSWORD}
+  devtools:
+    restart:
+      enabled: false
+
+token:
+  secret: ${TOKEN_SECRET}
+
+springdoc:
+  group-configs:
+    - group: app
+      display-name: 忆行 APP
+      paths-to-match: /app-api/**
+      packages-to-scan: com.ruoyi.travel.controller
