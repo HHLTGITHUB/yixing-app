@@ -13,7 +13,10 @@ class JourneysPage extends StatefulWidget {
 
 class _JourneysPageState extends State<JourneysPage> {
   // 保存本次查询，界面重绘时不重复访问磁盘
-  late Future<({Trip? current, List<Trip> history})> _trips;
+  late Future<({List<Trip> openTrips, List<Trip> history})> _trips;
+  // 页面重新显示时刷新，避免返回栈保留旧旅程
+  bool _routeWasChecked = false;
+  bool _wasCurrent = false;
 
   @override
   void initState() {
@@ -21,10 +24,21 @@ class _JourneysPageState extends State<JourneysPage> {
     _trips = _loadTrips();
   }
 
-  Future<({Trip? current, List<Trip> history})> _loadTrips() async {
-    final current = await widget.repository.getCurrent();
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final isCurrent = ModalRoute.of(context)?.isCurrent ?? true;
+    if (_routeWasChecked && isCurrent && !_wasCurrent) {
+      _trips = _loadTrips();
+    }
+    _routeWasChecked = true;
+    _wasCurrent = isCurrent;
+  }
+
+  Future<({List<Trip> openTrips, List<Trip> history})> _loadTrips() async {
+    final openTrips = await widget.repository.listOpen();
     final history = await widget.repository.listEnded();
-    return (current: current, history: history);
+    return (openTrips: openTrips, history: history);
   }
 
   Future<void> _open(String path) async {
@@ -43,7 +57,7 @@ class _JourneysPageState extends State<JourneysPage> {
     });
     if (tripId == null) return;
 
-    // 创建页返回旅程 ID 后立即进入详情，返回首页时再刷新一次
+    // 创建页返回旅程 ID 后立即进入详情
     await context.push('/journeys/$tripId');
     if (!mounted) return;
     setState(() {
@@ -65,7 +79,7 @@ class _JourneysPageState extends State<JourneysPage> {
           const SizedBox(height: 12),
           const Text('一次远行，一段散步，都是值得收藏的日子'),
           const SizedBox(height: 28),
-          FutureBuilder<({Trip? current, List<Trip> history})>(
+          FutureBuilder<({List<Trip> openTrips, List<Trip> history})>(
             future: _trips,
             builder: (context, snapshot) {
               if (snapshot.hasError) {
@@ -84,12 +98,12 @@ class _JourneysPageState extends State<JourneysPage> {
               if (!snapshot.hasData) {
                 return const Center(child: CircularProgressIndicator());
               }
-              final current = snapshot.data!.current;
+              final openTrips = snapshot.data!.openTrips;
               final history = snapshot.data!.history;
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (current == null)
+                  if (openTrips.isEmpty)
                     FilledButton.icon(
                       onPressed: _createJourney,
                       icon: const Icon(Icons.add_rounded),
@@ -98,29 +112,40 @@ class _JourneysPageState extends State<JourneysPage> {
                   else ...[
                     Text('当前旅程', style: Theme.of(context).textTheme.titleLarge),
                     const SizedBox(height: 12),
-                    Card(
-                      child: ListTile(
-                        leading: const Icon(Icons.route_outlined),
-                        title: Text(current.title),
-                        subtitle: Text(_statusText(current.status)),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => _open('/journeys/${current.id}'),
+                    if (openTrips.length > 1) ...[
+                      const Text('检测到多段未结束旅程，请逐一确认并结束多余旅程'),
+                      const SizedBox(height: 12),
+                    ],
+                    for (final trip in openTrips)
+                      Card(
+                        child: ListTile(
+                          leading: const Icon(Icons.route_outlined),
+                          title: Text(trip.title),
+                          subtitle: Text(_statusText(trip.status)),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => _open('/journeys/${trip.id}'),
+                        ),
                       ),
-                    ),
                     const SizedBox(height: 12),
-                    FilledButton.icon(
-                      onPressed: () => _open('/journeys/${current.id}'),
-                      icon: const Icon(Icons.arrow_forward_rounded),
-                      label: Text(
-                        current.status == TripStatus.paused ? '继续旅程' : '进入旅程',
+                    if (openTrips.length == 1)
+                      FilledButton.icon(
+                        onPressed: () =>
+                            _open('/journeys/${openTrips.single.id}'),
+                        icon: const Icon(Icons.arrow_forward_rounded),
+                        label: Text(
+                          openTrips.single.status == TripStatus.paused
+                              ? '继续旅程'
+                              : '进入旅程',
+                        ),
                       ),
-                    ),
                   ],
                   const SizedBox(height: 16),
                   const Text('当前仅保存旅程信息，尚未记录位置'),
                   const SizedBox(height: 40),
                   Text('走过的日子', style: Theme.of(context).textTheme.titleLarge),
                   const SizedBox(height: 16),
+                  const Text('这里只显示最近 50 段已结束旅程'),
+                  const SizedBox(height: 8),
                   if (history.isEmpty)
                     const Card(
                       child: Padding(

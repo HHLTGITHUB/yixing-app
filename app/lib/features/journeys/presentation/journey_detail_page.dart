@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../data/trip_repository.dart';
+import '../domain/journey_time.dart';
 import '../domain/trip.dart';
 
 class JourneyDetailPage extends StatefulWidget {
@@ -72,17 +74,66 @@ class _JourneyDetailPageState extends State<JourneyDetailPage> {
     }
   }
 
+  Future<void> _confirmDelete(Trip trip) async {
+    if (_isSubmitting) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('删除这段旅程？'),
+        content: Text(
+          '“${trip.title}”及其地点和文字记录将不再显示。\n\n当前没有恢复入口，本次操作不会清理磁盘空间。',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('取消'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('删除旅程'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() => _isSubmitting = true);
+    try {
+      // repository 提交成功后才提示并离开详情
+      await widget.repository.deleteEnded(widget.tripId);
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('旅程已删除')));
+      if (context.canPop()) {
+        context.pop(true);
+      } else {
+        context.go('/journeys');
+      }
+    } on TripRepositoryException catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(error.message)));
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<Trip>(
       future: _trip,
       builder: (context, snapshot) {
         final trip = snapshot.data;
-        return Scaffold(
-          appBar: AppBar(
-            title: Text(trip?.status == TripStatus.ended ? '旅程摘要' : '当前旅程'),
+        return PopScope(
+          canPop: !_isSubmitting,
+          child: Scaffold(
+            appBar: AppBar(
+              title: Text(trip?.status == TripStatus.ended ? '旅程摘要' : '当前旅程'),
+            ),
+            body: _buildBody(context, snapshot),
           ),
-          body: _buildBody(context, snapshot),
         );
       },
     );
@@ -90,16 +141,19 @@ class _JourneyDetailPageState extends State<JourneyDetailPage> {
 
   Widget _buildBody(BuildContext context, AsyncSnapshot<Trip> snapshot) {
     if (snapshot.hasError) {
+      final tripWasRemoved = snapshot.error is TripNotFoundException;
       return Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('旅程暂时没有读取成功'),
+            Text(tripWasRemoved ? '这段旅程已不存在或已删除' : '旅程暂时没有读取成功'),
             TextButton(
-              onPressed: () => setState(() {
-                _trip = widget.repository.getById(widget.tripId);
-              }),
-              child: const Text('重新读取'),
+              onPressed: tripWasRemoved
+                  ? () => context.go('/journeys')
+                  : () => setState(() {
+                      _trip = widget.repository.getById(widget.tripId);
+                    }),
+              child: Text(tripWasRemoved ? '返回旅程列表' : '重新读取'),
             ),
           ],
         ),
@@ -118,15 +172,26 @@ class _JourneyDetailPageState extends State<JourneyDetailPage> {
         _DetailRow(label: '状态', value: _statusText(trip.status)),
         _DetailRow(
           label: '开始时间',
-          value: _formatTripTime(trip.startedAt, trip.timeZone),
+          // 旅程和地点统一按旅程时区展示
+          value: formatJourneyDateTime(trip.startedAt, trip.timeZone),
         ),
-        if (trip.endedAt != null)
+        if (trip.status == TripStatus.ended)
           _DetailRow(
             label: '结束时间',
-            value: _formatTripTime(trip.endedAt!, trip.timeZone),
+            value: trip.endedAt == null
+                ? '未知'
+                : formatJourneyDateTime(trip.endedAt!, trip.timeZone),
           ),
         const SizedBox(height: 16),
-        const Text('当前仅保存旅程信息，尚未记录位置'),
+        const Text('当前支持手动地点记录，尚未采集位置'),
+        const SizedBox(height: 20),
+        OutlinedButton.icon(
+          onPressed: _isSubmitting
+              ? null
+              : () => context.push('/journeys/${trip.id}/events'),
+          icon: const Icon(Icons.location_on_outlined),
+          label: const Text('查看地点时间线'),
+        ),
         if (trip.status != TripStatus.ended) ...[
           const SizedBox(height: 32),
           if (trip.status == TripStatus.active)
@@ -154,6 +219,14 @@ class _JourneyDetailPageState extends State<JourneyDetailPage> {
             onPressed: _isSubmitting ? null : _confirmEnd,
             icon: const Icon(Icons.stop_rounded),
             label: const Text('结束旅程'),
+          ),
+        ],
+        if (trip.status == TripStatus.ended) ...[
+          const SizedBox(height: 32),
+          OutlinedButton.icon(
+            onPressed: _isSubmitting ? null : () => _confirmDelete(trip),
+            icon: const Icon(Icons.delete_outline),
+            label: const Text('删除旅程'),
           ),
         ],
       ],
@@ -187,17 +260,3 @@ String _statusText(TripStatus status) => switch (status) {
   TripStatus.paused => '已暂停',
   TripStatus.ended => '已结束',
 };
-
-/// 当前只创建 Asia/Shanghai 旅程，按旅程时区展示保存的 UTC 时间
-String _formatTripTime(DateTime value, String timeZone) {
-  final isShanghai = timeZone == 'Asia/Shanghai';
-  final zoned = isShanghai
-      ? value.toUtc().add(const Duration(hours: 8))
-      : value.toUtc();
-  String twoDigits(int number) => number.toString().padLeft(2, '0');
-  final text =
-      '${zoned.year}-${twoDigits(zoned.month)}-'
-      '${twoDigits(zoned.day)} ${twoDigits(zoned.hour)}:'
-      '${twoDigits(zoned.minute)}';
-  return isShanghai ? '$text ($timeZone)' : '$text UTC (旅程时区: $timeZone)';
-}

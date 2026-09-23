@@ -18,6 +18,13 @@ class ProfilePage extends StatelessWidget {
             ),
           ),
           ListTile(
+            leading: const Icon(Icons.storage_outlined),
+            title: const Text('本机记录'),
+            subtitle: const Text('记录概览与旅程管理'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/records'),
+          ),
+          ListTile(
             leading: const Icon(Icons.lock_outline),
             title: const Text('数据与隐私'),
             trailing: const Icon(Icons.chevron_right),

@@ -1,7 +1,7 @@
-import 'dart:math';
-
+import 'package:characters/characters.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../../../core/utils/uuid_v4.dart';
 import '../domain/trip.dart';
 
 /// 旅程业务错误，页面直接展示这里的明确提示
@@ -32,18 +32,27 @@ final class InvalidTripTransitionException extends TripRepositoryException {
   const InvalidTripTransitionException() : super('当前状态不允许执行此操作');
 }
 
+final class TripDeletionNotAllowedException extends TripRepositoryException {
+  const TripDeletionNotAllowedException() : super('请先结束旅程，再删除记录');
+}
+
+final class DeviceTimeRollbackException extends TripRepositoryException {
+  const DeviceTimeRollbackException() : super('设备时间早于旅程已有记录，请校正系统时间后重试');
+}
+
 final class TripStorageException extends TripRepositoryException {
   const TripStorageException() : super('本机记录保存失败，请稍后重试');
 }
 
 /// 旅程的数据入口，创建和状态变化都在事务中完成
 final class TripRepository {
+  /// 未注入测试 ID 时使用共用 UUID v4 生成稳定旅程 ID
   TripRepository(
     this._database, {
     DateTime Function()? clock,
     String Function()? idGenerator,
   }) : _clock = clock ?? DateTime.now,
-       _idGenerator = idGenerator ?? _newUuidV4;
+       _idGenerator = idGenerator ?? newUuidV4;
 
   // 由应用启动时创建的共享 SQLite 连接
   final Database _database;
@@ -55,7 +64,7 @@ final class TripRepository {
     if (normalizedTitle.isEmpty) {
       throw const TripValidationException('请输入旅程名称');
     }
-    if (normalizedTitle.length > 120) {
+    if (normalizedTitle.characters.length > 120) {
       throw const TripValidationException('旅程名称不能超过 120 个字符');
     }
     if (!_isIanaTimeZone(timeZone)) {
@@ -105,14 +114,18 @@ final class TripRepository {
   }
 
   Future<Trip?> getCurrent() async {
+    final openTrips = await listOpen();
+    return openTrips.isEmpty ? null : openTrips.first;
+  }
+
+  Future<List<Trip>> listOpen() async {
     try {
       final rows = await _database.query(
         'trip',
         where: "status IN ('ACTIVE', 'PAUSED') AND deleted_at IS NULL",
         orderBy: 'updated_at DESC, id',
-        limit: 1,
       );
-      return rows.isEmpty ? null : Trip.fromRow(rows.single);
+      return rows.map(Trip.fromRow).toList(growable: false);
     } on DatabaseException {
       throw const TripStorageException();
     }
@@ -157,6 +170,70 @@ final class TripRepository {
 
   Future<Trip> end(String id) => _changeStatus(id, TripStatus.ended);
 
+  /// 逻辑删除已结束旅程，不改关联记录或同步标记
+  Future<void> deleteEnded(String id) async {
+    try {
+      await _database.transaction((transaction) async {
+        // 在事务内读取最新状态，重复删除保留第一次删除时间
+        final rows = await transaction.query(
+          'trip',
+          where: 'id = ?',
+          whereArgs: [id],
+          limit: 1,
+        );
+        if (rows.isEmpty) throw const TripNotFoundException();
+        final row = rows.single;
+        if (row['deleted_at'] != null) return;
+
+        final trip = Trip.fromRow(row);
+        if (trip.status != TripStatus.ended) {
+          throw const TripDeletionNotAllowedException();
+        }
+
+        final nowMillis = _clock().toUtc().millisecondsSinceEpoch;
+        // 删除时间不能早于任何已保存的旅程时间
+        var latestKnownMillis = trip.startedAt.millisecondsSinceEpoch;
+        if (trip.updatedAt.millisecondsSinceEpoch > latestKnownMillis) {
+          latestKnownMillis = trip.updatedAt.millisecondsSinceEpoch;
+        }
+        if (trip.endedAt case final endedAt?) {
+          if (endedAt.millisecondsSinceEpoch > latestKnownMillis) {
+            latestKnownMillis = endedAt.millisecondsSinceEpoch;
+          }
+        }
+        if (nowMillis < latestKnownMillis) {
+          throw const DeviceTimeRollbackException();
+        }
+
+        // 只给这段已结束旅程写逻辑删除时间，不改关联行或同步字段
+        final updatedRows = await transaction.update(
+          'trip',
+          {'deleted_at': nowMillis, 'updated_at': nowMillis},
+          where: "id = ? AND deleted_at IS NULL AND status = 'ENDED'",
+          whereArgs: [id],
+        );
+        if (updatedRows == 1) return;
+
+        final latestRows = await transaction.query(
+          'trip',
+          where: 'id = ?',
+          whereArgs: [id],
+          limit: 1,
+        );
+        if (latestRows.isEmpty) throw const TripNotFoundException();
+        if (latestRows.single['deleted_at'] != null) return;
+        if (latestRows.single['status'] != 'ENDED') {
+          throw const TripDeletionNotAllowedException();
+        }
+        throw const TripStorageException();
+      });
+    } on TripRepositoryException {
+      rethrow;
+    } on DatabaseException {
+      throw const TripStorageException();
+    }
+  }
+
   Future<Trip> _changeStatus(String id, TripStatus target) async {
     try {
       return await _database.transaction((transaction) async {
@@ -178,8 +255,39 @@ final class TripRepository {
           throw const InvalidTripTransitionException();
         }
 
-        // 状态和结束时间在同一条更新中落盘，条件状态用于防止并发覆盖
+        // 拒绝墙上时钟回拨，避免状态时间早于旅程已有记录
         final nowMillis = _clock().toUtc().millisecondsSinceEpoch;
+        final earliestNextTime = trip.updatedAt.isAfter(trip.startedAt)
+            ? trip.updatedAt.millisecondsSinceEpoch
+            : trip.startedAt.millisecondsSinceEpoch;
+        if (nowMillis < earliestNextTime) {
+          throw const DeviceTimeRollbackException();
+        }
+
+        if (target == TripStatus.ended) {
+          // 结束时间不能早于仍保留的地点事实
+          final latestEventRows = await transaction.rawQuery(
+            '''
+            SELECT MAX(
+              CASE
+                WHEN departed_at IS NOT NULL AND departed_at > arrived_at
+                  THEN departed_at
+                ELSE arrived_at
+              END
+            ) AS latest_event_at
+            FROM place_event
+            WHERE trip_id = ? AND deleted_at IS NULL
+            ''',
+            [id],
+          );
+          final latestEventAt =
+              latestEventRows.single['latest_event_at'] as int?;
+          if (latestEventAt != null && nowMillis < latestEventAt) {
+            throw const TripValidationException('结束时间不能早于已有地点记录');
+          }
+        }
+
+        // 状态和结束时间在同一条更新中落盘，条件状态用于防止并发覆盖
         final updatedRows = await transaction.update(
           'trip',
           {
@@ -232,19 +340,7 @@ String _statusValue(TripStatus status) => switch (status) {
 };
 
 bool _isIanaTimeZone(String value) {
+  if (value == 'UTC') return true;
   final parts = value.split('/');
   return parts.length >= 2 && parts.every((part) => part.trim().isNotEmpty);
-}
-
-String _newUuidV4() {
-  final random = Random.secure();
-  final bytes = List<int>.generate(16, (_) => random.nextInt(256));
-  bytes[6] = (bytes[6] & 0x0f) | 0x40;
-  bytes[8] = (bytes[8] & 0x3f) | 0x80;
-  final hex = bytes
-      .map((value) => value.toRadixString(16).padLeft(2, '0'))
-      .join();
-  return '${hex.substring(0, 8)}-${hex.substring(8, 12)}-'
-      '${hex.substring(12, 16)}-${hex.substring(16, 20)}-'
-      '${hex.substring(20)}';
 }

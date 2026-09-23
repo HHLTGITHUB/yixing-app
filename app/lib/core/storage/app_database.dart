@@ -20,8 +20,9 @@ final class AppDatabase {
     final connection = await selectedFactory.openDatabase(
       databasePath,
       options: OpenDatabaseOptions(
-        version: 2,
-        onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
+        version: 3,
+        // 迁移可能重建父表，完成后会立即校验并重新开启外键
+        onConfigure: (db) => db.execute('PRAGMA foreign_keys = OFF'),
         onCreate: (db, version) async {
           // SQLite 保存毫秒时间，网络接口统一转换为 UTC ISO 8601
           final batch = db.batch();
@@ -29,7 +30,7 @@ final class AppDatabase {
             CREATE TABLE trip (
               id TEXT PRIMARY KEY,
               owner_id TEXT,
-              title TEXT NOT NULL,
+              title TEXT NOT NULL CHECK(length(title) > 0),
               status TEXT NOT NULL CHECK(status IN ('ACTIVE', 'PAUSED', 'ENDED')),
               time_zone TEXT NOT NULL,
               started_at INTEGER NOT NULL,
@@ -37,18 +38,12 @@ final class AppDatabase {
               version INTEGER NOT NULL DEFAULT 0,
               updated_at INTEGER NOT NULL,
               deleted_at INTEGER,
-              sync_state TEXT NOT NULL DEFAULT 'LOCAL',
-              CHECK(length(trim(title)) BETWEEN 1 AND 120)
+              sync_state TEXT NOT NULL DEFAULT 'LOCAL'
             )
           ''');
           batch.execute(
             'CREATE INDEX idx_trip_started ON trip(started_at DESC, id)',
           );
-          batch.execute('''
-            CREATE UNIQUE INDEX idx_trip_single_open ON trip (
-              CASE WHEN status IN ('ACTIVE', 'PAUSED') AND deleted_at IS NULL THEN 1 END
-            )
-          ''');
           batch.execute('''
             CREATE TABLE place_event (
               id TEXT PRIMARY KEY,
@@ -106,61 +101,132 @@ final class AppDatabase {
             )
           ''');
           await batch.commit(noResult: true);
+
+          // 新库没有历史冲突，同时用唯一索引和触发器保护当前旅程
+          await _installOpenTripGuards(db);
         },
         onUpgrade: (db, oldVersion, newVersion) async {
-          if (oldVersion < 2) {
-            // 旧版已结束记录补齐摘要需要的结束时间
-            await db.execute('''
-              UPDATE trip
-              SET ended_at = updated_at
-              WHERE status = 'ENDED' AND ended_at IS NULL
-            ''');
-            // 旧库若存在多段未结束旅程，保留最新一段，其余记录结束后再加唯一约束
-            final openTrips = await db.query(
-              'trip',
-              columns: ['id', 'started_at', 'updated_at'],
-              where: "status IN ('ACTIVE', 'PAUSED') AND deleted_at IS NULL",
-              orderBy: 'updated_at DESC, started_at DESC, id',
+          if (oldVersion < 3) {
+            await db.execute('DROP TRIGGER IF EXISTS trip_title_insert_check');
+            await db.execute('DROP TRIGGER IF EXISTS trip_title_update_check');
+
+            // v2 全新库带有无法兼容字素簇的标题 CHECK，需要原样重建父表
+            final tripSchema = await db.query(
+              'sqlite_master',
+              columns: ['sql'],
+              where: "type = 'table' AND name = 'trip'",
+              limit: 1,
             );
-            for (final row in openTrips.skip(1)) {
-              await db.update(
-                'trip',
-                {
-                  'status': 'ENDED',
-                  'ended_at': row['updated_at'] ?? row['started_at'],
-                  'updated_at': row['updated_at'] ?? row['started_at'],
-                },
-                where: 'id = ?',
-                whereArgs: [row['id']],
-              );
+            final createSql = tripSchema.single['sql'] as String;
+            if (createSql.contains('length(trim(title)) BETWEEN 1 AND 120')) {
+              await _rebuildTripWithoutTitleLimit(db);
             }
-            await db.execute('''
-              CREATE UNIQUE INDEX idx_trip_single_open ON trip (
-                CASE WHEN status IN ('ACTIVE', 'PAUSED') AND deleted_at IS NULL THEN 1 END
-              )
-            ''');
-            await db.execute('''
-              CREATE TRIGGER trip_title_insert_check
-              BEFORE INSERT ON trip
-              WHEN length(trim(NEW.title)) NOT BETWEEN 1 AND 120
-              BEGIN
-                SELECT RAISE(ABORT, '旅程名称长度不合法');
-              END
-            ''');
-            await db.execute('''
-              CREATE TRIGGER trip_title_update_check
-              BEFORE UPDATE OF title ON trip
-              WHEN length(trim(NEW.title)) NOT BETWEEN 1 AND 120
-              BEGIN
-                SELECT RAISE(ABORT, '旅程名称长度不合法');
-              END
-            ''');
+
+            // 旧旅程的状态和时间保持原样，只约束迁移后的新写入
+            await _installOpenTripGuards(db);
+
+            final foreignKeyErrors = await db.rawQuery(
+              'PRAGMA foreign_key_check',
+            );
+            if (foreignKeyErrors.isNotEmpty) {
+              throw StateError('数据库迁移后外键校验失败');
+            }
           }
         },
+        onOpen: (db) => db.execute('PRAGMA foreign_keys = ON'),
       ),
     );
     return AppDatabase._(connection);
   }
 
   Future<void> close() => connection.close();
+
+  /// 安装未结束旅程约束，历史冲突存在时保留原数据并阻止新增冲突
+  static Future<void> _installOpenTripGuards(Database db) async {
+    await db.execute('DROP TRIGGER IF EXISTS trip_single_open_insert');
+    await db.execute('DROP TRIGGER IF EXISTS trip_single_open_update');
+
+    final openTripCount = Sqflite.firstIntValue(
+      await db.rawQuery('''
+        SELECT COUNT(*)
+        FROM trip
+        WHERE status IN ('ACTIVE', 'PAUSED') AND deleted_at IS NULL
+      '''),
+    )!;
+    if (openTripCount <= 1) {
+      await db.execute('''
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_trip_single_open ON trip (
+          CASE WHEN status IN ('ACTIVE', 'PAUSED') AND deleted_at IS NULL THEN 1 END
+        )
+      ''');
+    }
+
+    await db.execute('''
+      CREATE TRIGGER trip_single_open_insert
+      BEFORE INSERT ON trip
+      WHEN NEW.status IN ('ACTIVE', 'PAUSED')
+        AND NEW.deleted_at IS NULL
+        AND EXISTS (
+          SELECT 1 FROM trip
+          WHERE status IN ('ACTIVE', 'PAUSED') AND deleted_at IS NULL
+        )
+      BEGIN
+        SELECT RAISE(ABORT, '已有未结束旅程');
+      END
+    ''');
+    await db.execute('''
+      CREATE TRIGGER trip_single_open_update
+      BEFORE UPDATE OF status, deleted_at ON trip
+      WHEN NEW.status IN ('ACTIVE', 'PAUSED')
+        AND NEW.deleted_at IS NULL
+        AND NOT (
+          OLD.status IN ('ACTIVE', 'PAUSED') AND OLD.deleted_at IS NULL
+        )
+        AND EXISTS (
+          SELECT 1 FROM trip
+          WHERE id <> OLD.id
+            AND status IN ('ACTIVE', 'PAUSED')
+            AND deleted_at IS NULL
+        )
+      BEGIN
+        SELECT RAISE(ABORT, '已有未结束旅程');
+      END
+    ''');
+  }
+
+  /// 重建 v2 旅程表，移除 SQLite 无法按用户可见字符计算的长度上限
+  static Future<void> _rebuildTripWithoutTitleLimit(Database db) async {
+    await db.execute('DROP INDEX IF EXISTS idx_trip_single_open');
+    await db.execute('DROP INDEX IF EXISTS idx_trip_started');
+    await db.execute('''
+      CREATE TABLE trip_v3 (
+        id TEXT PRIMARY KEY,
+        owner_id TEXT,
+        title TEXT NOT NULL CHECK(length(title) > 0),
+        status TEXT NOT NULL CHECK(status IN ('ACTIVE', 'PAUSED', 'ENDED')),
+        time_zone TEXT NOT NULL,
+        started_at INTEGER NOT NULL,
+        ended_at INTEGER,
+        version INTEGER NOT NULL DEFAULT 0,
+        updated_at INTEGER NOT NULL,
+        deleted_at INTEGER,
+        sync_state TEXT NOT NULL DEFAULT 'LOCAL'
+      )
+    ''');
+    await db.execute('''
+      INSERT INTO trip_v3 (
+        id, owner_id, title, status, time_zone, started_at, ended_at,
+        version, updated_at, deleted_at, sync_state
+      )
+      SELECT
+        id, owner_id, title, status, time_zone, started_at, ended_at,
+        version, updated_at, deleted_at, sync_state
+      FROM trip
+    ''');
+    await db.execute('DROP TABLE trip');
+    await db.execute('ALTER TABLE trip_v3 RENAME TO trip');
+    await db.execute(
+      'CREATE INDEX idx_trip_started ON trip(started_at DESC, id)',
+    );
+  }
 }
