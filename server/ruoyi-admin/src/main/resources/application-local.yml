@@ -26,12 +26,13 @@ spring:
   data:
     redis:
       host: ${REDIS_HOST:127.0.0.1}
-      port: ${REDIS_PORT:16379}
+      port: ${REDIS_PORT:6379}
       password: ${REDIS_PASSWORD}
   devtools:
     restart:
       enabled: false
-
+  config:
+    import: optional:file:../.env[.properties]
 token:
   secret: ${TOKEN_SECRET}
 
