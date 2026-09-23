@@ -1,0 +1,61 @@
+name: iOS 未签名构建
+
+on:
+  push:
+    branches:
+      - codex/b01-ios-build
+    paths:
+      - app/**
+      - .github/workflows/ios-unsigned.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios-unsigned:
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: app
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+      - name: 选择 Xcode 16.4
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+      - name: 安装 Flutter 3.44.9
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.44.9
+      - name: 记录构建环境
+        run: |
+          git rev-parse HEAD
+          sw_vers
+          flutter --version
+          dart --version
+          xcodebuild -version
+          pod --version
+      - name: 获取依赖
+        run: flutter pub get
+      - name: 格式检查
+        run: dart format --output=none --set-exit-if-changed lib test
+      - name: 静态分析
+        run: flutter analyze
+      - name: 运行测试
+        run: flutter test
+      - name: iOS 未签名编译
+        run: flutter build ios --release --no-codesign
+      - name: 打包未签名产物
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent build/ios/iphoneos/Runner.app build/ios/unsigned-Runner.app.zip
+          shasum -a 256 build/ios/unsigned-Runner.app.zip
+      - name: 保存未签名产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-unsigned-app
+          path: app/build/ios/unsigned-Runner.app.zip
+          if-no-files-found: error
+          retention-days: 14
