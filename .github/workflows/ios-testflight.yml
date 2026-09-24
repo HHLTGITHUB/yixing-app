@@ -1,0 +1,107 @@
+name: iOS TestFlight 内部测试
+
+on:
+  push:
+    branches:
+      - codex/b02-ios-testflight
+    paths:
+      - app/**
+      - scripts/ios-testflight.sh
+      - .github/workflows/ios-testflight.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios-preflight:
+    runs-on: macos-26
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+        working-directory: app
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 选择 Xcode 26.6
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
+      - name: 安装 Flutter 3.44.9
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.44.9
+      - name: 记录构建环境
+        run: |
+          git rev-parse HEAD
+          sw_vers
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          flutter --version
+          dart --version
+          pod --version
+      - name: 获取依赖
+        run: flutter pub get
+      - name: 格式检查
+        run: dart format --output=none --set-exit-if-changed lib test
+      - name: 静态分析
+        run: flutter analyze
+      - name: 运行正式测试
+        run: flutter test
+      - name: iOS 未签名编译
+        run: flutter build ios --release --no-codesign
+      - name: 打包并校验未签名产物
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent build/ios/iphoneos/Runner.app build/ios/unsigned-xcode26-Runner.app.zip
+          shasum -a 256 build/ios/unsigned-xcode26-Runner.app.zip
+      - name: 保存未签名产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-unsigned-xcode26
+          path: app/build/ios/unsigned-xcode26-Runner.app.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  ios-testflight:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/b02-ios-testflight' && github.repository == 'HHLTGITHUB/yixing-app'
+    needs: ios-preflight
+    runs-on: macos-26
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: app
+    steps:
+      - name: 检出受信任分支
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 选择 Xcode 26.6
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
+      - name: 安装 Flutter 3.44.9
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.44.9
+      - name: 签名、导出、核验并上传
+        env:
+          IOS_BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID }}
+          IOS_TEAM_ID: ${{ vars.IOS_TEAM_ID }}
+          IOS_PROFILE_NAME: ${{ vars.IOS_PROFILE_NAME }}
+          IOS_DISTRIBUTION_P12_BASE64: ${{ secrets.IOS_DISTRIBUTION_P12_BASE64 }}
+          IOS_DISTRIBUTION_P12_PASSWORD: ${{ secrets.IOS_DISTRIBUTION_P12_PASSWORD }}
+          IOS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+          ASC_API_KEY_P8_BASE64: ${{ secrets.ASC_API_KEY_P8_BASE64 }}
+          ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+        run: bash ../scripts/ios-testflight.sh
+      - name: 保留 IPA、校验值和构建记录
+        if: ${{ always() && hashFiles('app/build/ios/testflight/*.ipa') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-testflight-${{ github.run_number }}-${{ github.run_attempt }}
+          path: app/build/ios/testflight/
+          if-no-files-found: error
+          retention-days: 7
