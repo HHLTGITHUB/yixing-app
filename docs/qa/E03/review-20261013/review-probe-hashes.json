@@ -1,0 +1,14 @@
+[
+  {
+    "source": "docs/qa/E03/review-20261013/e03-main-recovery-probes.dart",
+    "target": "qa_e03_main_recovery_test.dart",
+    "sourceSha256": "E3EAADA323DC9EA747EDB6A10A1373D08C94BBA1744BE730B0DCF1549D4EA8B2",
+    "copySha256": "E3EAADA323DC9EA747EDB6A10A1373D08C94BBA1744BE730B0DCF1549D4EA8B2"
+  },
+  {
+    "source": "docs/qa/E03/review-20261013/e03-main-create-failure-probe.dart",
+    "target": "qa_e03_main_create_failure_test.dart",
+    "sourceSha256": "667A15B95F2E98B1A26A7ECAC1293A276DE443DD70DE9C0C1C91F701EFE9EF4C",
+    "copySha256": "667A15B95F2E98B1A26A7ECAC1293A276DE443DD70DE9C0C1C91F701EFE9EF4C"
+  }
+]

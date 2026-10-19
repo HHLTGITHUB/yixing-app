@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-19",
+  "status": "E05 Windows 本地功能范围独立复审通过",
+  "exits": {
+    "adapted.exit.txt": 0,
+    "adb.exit.txt": 0,
+    "apk-0.exit.txt": 0,
+    "apk-1.exit.txt": 0,
+    "boundary.exit.txt": 0,
+    "cover.exit.txt": 0,
+    "default.exit.txt": 0,
+    "diff-check.exit.txt": 0,
+    "e05.exit.txt": 0,
+    "finish-first.exit.txt": 1,
+    "first.exit.txt": 0,
+    "independent.exit.txt": 0,
+    "latest.exit.txt": 0,
+    "original.exit.txt": 1,
+    "race.exit.txt": 0,
+    "refresh.exit.txt": 0,
+    "windows.exit.txt": 0
+  },
+  "changed": [
+    "conductor/tracks.md",
+    "docs/agent-handoff.md",
+    "开发计划.md"
+  ],
+  "missingReportLinks": [],
+  "stagedUnchanged": true
+}

@@ -1,0 +1,83 @@
+--- 修复前/app/lib/features/media/data/video_import_service.dart
+
++++ 修复后/app/lib/features/media/data/video_import_service.dart
+
+@@ -357,15 +357,17 @@
+
+         await _clearQuietly();
+         return existing;
+       }
++      // 已失效的原目标先结算副本，不消费系统选择器结果或开始读取素材
++      await repository.validateTarget(journal.tripId, journal.eventId);
+       if (journal.source == null) {
+         final lost = recoverEnabled ? await picker.recoverLostVideo() : null;
+         if (lost == null) {
+           await store.clearJournal();
+           return null;
+         }
+-        return _selected(journal, lost.path);
+-      }
+-      return _save(journal);
++        return await _selected(journal, lost.path);
++      }
++      return await _save(journal);
+     } catch (error) {
+       if (_invalidTarget(error)) {
+         if (await _cleanOwned(journal)) await _clearQuietly();
+@@ -543,6 +545,9 @@
+
+         } catch (_) {
+           cleanupSettled = false;
+         }
++      } else if (_invalidTarget(error)) {
++        // 父校验可能先于 ownedPath 登记失败，仍须按原日志确认副本结算
++        cleanupSettled = await _cleanOwned(journal);
+       }
+       final code = error is VideoImportException
+           ? error.code
+@@ -586,15 +591,15 @@
+
+       (error is VideoImportException && error.code == 'operation_conflict');
+   Future<bool> _cleanOwned(VideoImportJournal journal) async {
+     final path = journal.localPath;
+-    if (path != null && path == await store.videoPath(journal.id)) {
+-      try {
++    try {
++      if (path != null && path == await store.videoPath(journal.id)) {
+         if (!await repository.isPathReferenced(path) &&
+             await File(path).exists()) {
+           await File(path).delete();
+         }
+-      } catch (_) {
+-        return false;
+-      }
++      }
++    } catch (_) {
++      return false;
+     }
+     return true;
+   }
+--- 修复前/app/lib/features/media/data/video_playback_lease.dart
+
++++ 修复后/app/lib/features/media/data/video_playback_lease.dart
+
+@@ -12,6 +12,8 @@
+
+   final VideoPlayerController Function() _create;
+   static Future<void>? _tail;
+   static VideoPlaybackLease? _current;
++  // 创建失败时上游 dispose 可能永远等待，释放预算独立于初始化预算
++  static const _releaseTimeout = Duration(seconds: 3);
+   VideoPlayerController? controller;
+   bool active = true;
+   bool _releaseFailed = false;
+@@ -86,7 +88,7 @@
+
+     final owned = controller;
+     if (owned != null) {
+       try {
+-        await owned.dispose();
++        await owned.dispose().timeout(_releaseTimeout);
+       } catch (_) {
+         // 平台未确认释放时保留占用，不能把异常当成成功再创建另一个播放器
+         _releaseFailed = true;

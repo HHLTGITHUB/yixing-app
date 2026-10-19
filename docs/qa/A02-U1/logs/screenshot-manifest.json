@@ -1,0 +1,240 @@
+{
+  "active-390-1.0-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "5aa53ff829a772e29892d15575e7d952a1d51c42d790825447688feb94afe88d"
+  },
+  "active-390-1.0.png": {
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "984fb102f0cc6708121e73d8bc9a7a6f2ff9d39656e24daaab625d9c35254d50"
+  },
+  "comparison-02-home.png": {
+    "size": [
+      830,
+      940
+    ],
+    "sha256": "287c058d590a9c6c20618eb920b328bf01a2445da12a242e5d4a69eb8cd5cf8e"
+  },
+  "conflict-390-1.0-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "893f066e69b5832800c4f2c81617f586a45411ed76d3dea2b2df9c47905a8d3b"
+  },
+  "conflict-390-1.0.png": {
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "d7adc05944a8723aad2464f29317dcfe6c03b06de7369c41a065a77449da57e9"
+  },
+  "create-form-390-1.0-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "0da4053863994a0263a2f11f6dacd05329b27e165e7651cb1d687668a23e67b5"
+  },
+  "create-form-390-1.0.png": {
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "adbe7d58a968ecf4a000085c225a192fd4509a90ffec189b07aadcdbb08b8ffd"
+  },
+  "delete-dialog-390-1.0-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "53bee4ac64e0574bbf2b7bb52114ac27adc0d107778ee90f69ea719b1c1dce6e"
+  },
+  "delete-dialog-390-1.0.png": {
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "93bdc7d1158ba46885ca94f98706bf99040cea349650b0e4070d9d02ef063d8f"
+  },
+  "empty-390-1.0-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "d76c1e9eee7f6c07a5fdfc01cb8055fe66da83af84a93d8676036e3a2f079efb"
+  },
+  "empty-390-1.0.png": {
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "33a6ce6b07bfbb0af76e100a06aeacd69cc1c68d798d4f5699c87913c3e8d51f"
+  },
+  "error-390-1.0-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "98740cf0746a410cdc9d18b61a92740639bc9cf67034fc5c31fafc916558d4a0"
+  },
+  "error-390-1.0.png": {
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "bc10e5718e8d480b21fa0306ab49a919326ac4ff0c31a46801fa547796f71c87"
+  },
+  "error-retry-390-1.0-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "7c4c378bb0834c8c5e17e1cc505988e7452a780740477222aed5f666486adcb5"
+  },
+  "error-retry-390-1.0.png": {
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "33a6ce6b07bfbb0af76e100a06aeacd69cc1c68d798d4f5699c87913c3e8d51f"
+  },
+  "history-390-1.0-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "8b5c5119e523286fd089d56e721b813c3be465087347a65d2dc9da50cf7ab1b9"
+  },
+  "history-390-1.0.png": {
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "44f82c82828b8d7b81947f98e9ddb3fa05cd4c8622ed5e37a7d70943e91904e6"
+  },
+  "history-detail-390-1.0-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "97a33c414a620f65b01954ac33f00d16f1e56803efebec32d174ef1fa3b31925"
+  },
+  "history-detail-390-1.0.png": {
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "58484de34783d8dfb834b174d9476d20fdab5b3b4a611ad836a40fdb3491bfea"
+  },
+  "loading-390-1.0-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "ccc7fd92d122e8e0b9f51532ab02d1e1880ed3ad621c6efea4fc60fd5099efad"
+  },
+  "loading-390-1.0.png": {
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "4b1c9ec6c594ecaba763890104e44ba1d5eeb35a40a4218981578fdaaac99650"
+  },
+  "paused-390-1.0-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "348f56c66725f447e074440458babb21566b18fd99676de843fe38b8855393b6"
+  },
+  "paused-390-1.0.png": {
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "cf39bc114c9e7b7a6627d3e9f2a40e904961dbc08d0c34879977b444d7707720"
+  },
+  "paused-long-360-1.3-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "98a41e47078bcc093baf7d2759ebaf00c840d56376570e14d9ab2038de44fcfd"
+  },
+  "paused-long-360-1.3.png": {
+    "size": [
+      360,
+      844
+    ],
+    "sha256": "55193281a48bf23f3cc2edef19365d3fb57ca59b205ce920a11ba94aef4023f4"
+  },
+  "paused-long-scrolled-360-1.3-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "b21ff70725b1a5f06157b7ab60c68788dc5d459ce74ff1f6513a1d8903afe1fc"
+  },
+  "paused-long-scrolled-360-1.3.png": {
+    "size": [
+      360,
+      844
+    ],
+    "sha256": "3d7515be2cdf945cc6a90ca6f7d578744e306d3388793feedf38e6d0c2400612"
+  },
+  "profile-390-1.0-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "2dec3c6a4d921cc96d991a2fbe1c3117ca3a0549e0968549142bea8125bad054"
+  },
+  "profile-390-1.0.png": {
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "858f5f59dbdabf9ee7e198cffb1c71366972f76cda81f8ad9415c7fccb86ea1a"
+  },
+  "states-overview.png": {
+    "size": [
+      1000,
+      970
+    ],
+    "sha256": "c2c655e39abd27b433115a3cb70f5561fb62b37a7ebf021b4e58a472ff4cb681"
+  },
+  "timeline-390-1.0-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "099615640230e57b2687f1f87299fa76380a26e5a3880ba3aba53186aafc8f01"
+  },
+  "timeline-390-1.0.png": {
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "e55a86d849406f1aa525762fe2c3e97fa88d1439c3d71d94015590234f22b577"
+  },
+  "tracks-390-1.0-device.png": {
+    "size": [
+      720,
+      1440
+    ],
+    "sha256": "0ee22e34fc34d9902f26bc3e4c41c2e74913e36a895ad1e59d86fced35d6bac1"
+  },
+  "tracks-390-1.0.png": {
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "5b06536fb1a794b322b4b37d903cce3a6d1a5a1d667e7e4092ab094833551fcb"
+  }
+}

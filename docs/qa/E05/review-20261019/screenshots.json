@@ -1,0 +1,164 @@
+[
+  {
+    "file": "trip-confirm-390-844-1.0.png",
+    "sha256": "d247ab6936131c5b64a893a9e74973deac5943df61b9d73079ed0dccdc69e2c0",
+    "bytes": 53191,
+    "pixels": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "trip-deleted-390-844-1.0.png",
+    "sha256": "3c40d3bf3ce528068461dd91bff4afb2e61e7917826885a4d7a19ee67b4d59ef",
+    "bytes": 41580,
+    "pixels": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "event-confirm-390-844-1.0.png",
+    "sha256": "42c83f55f148c0432fe49197b3ae05ecafef23b92f21626a7eaca3e9d858dbeb",
+    "bytes": 56078,
+    "pixels": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "event-deleted-pending-390-844-1.0.png",
+    "sha256": "7661433d983a3f30979571b8c0508fde5db98608d7d6effb557cc38a4d1688cb",
+    "bytes": 47496,
+    "pixels": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "journal-cover-invalid-390-844-1.0.png",
+    "sha256": "7661433d983a3f30979571b8c0508fde5db98608d7d6effb557cc38a4d1688cb",
+    "bytes": 47496,
+    "pixels": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "cleanup-failed-390-844-1.0.png",
+    "sha256": "c1e61282ed9b6eb204a31dbeacb6cf17e9d43b75e504d859f080adaf00a67e74",
+    "bytes": 35221,
+    "pixels": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "cleanup-success-390-844-1.0.png",
+    "sha256": "154c772fe50027b0935989dab683969cff78eb5c643ae8c3f36af102128ca018",
+    "bytes": 33935,
+    "pixels": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "cover-invalid-390-844-1.0.png",
+    "sha256": "94e043f2fa4b3eddfb0568dabdd8559e7e17847ab289fcce036c8b948fa41455",
+    "bytes": 40635,
+    "pixels": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "empty-records-390-844-1.0.png",
+    "sha256": "e45e5eb17e5619f1ea7284bd8b51bbfaf48bda7987d6de00ed310086a161733c",
+    "bytes": 34439,
+    "pixels": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "trip-confirm-360-800-1.3.png",
+    "sha256": "c93022e77b1fac8262ddceee24371e66b891dda2f62d05e7b94073abd5070159",
+    "bytes": 53933,
+    "pixels": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "trip-deleted-360-800-1.3.png",
+    "sha256": "26bd3e46db92b81baf4ee7ec61a5d713ae487a49172bd70429ee12e7d76df44f",
+    "bytes": 43938,
+    "pixels": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "event-confirm-360-800-1.3.png",
+    "sha256": "a104193f4bf5ce7bdd676dcff316c9c6d5b412a2af06b087314f02ee74cff951",
+    "bytes": 56470,
+    "pixels": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "event-deleted-pending-360-800-1.3.png",
+    "sha256": "d9971bdaa00cf667d24730cddf3575e5f9506066e1822b76b3024ccd7bc55955",
+    "bytes": 52771,
+    "pixels": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "journal-cover-invalid-360-800-1.3.png",
+    "sha256": "d9971bdaa00cf667d24730cddf3575e5f9506066e1822b76b3024ccd7bc55955",
+    "bytes": 52771,
+    "pixels": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "cleanup-failed-360-800-1.3.png",
+    "sha256": "74f4f672f5786706adf1a3ae49cd2b51d7a16bb4fae0f8e16346813807e947d7",
+    "bytes": 40349,
+    "pixels": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "cleanup-success-360-800-1.3.png",
+    "sha256": "299d4d5438d6f71b9e36539865cbb975492e60bde3f102ba69e123b272d186bc",
+    "bytes": 39943,
+    "pixels": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "cover-invalid-360-800-1.3.png",
+    "sha256": "ff76da28f469c88520080a8fd79dcca7be091fa7e769b453e5c2463494ac4268",
+    "bytes": 42926,
+    "pixels": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "empty-records-360-800-1.3.png",
+    "sha256": "222f73d5aecfc6b04d116c00144bf042e67741fd23a6f51e79a5d6b9a3bd3e44",
+    "bytes": 39293,
+    "pixels": [
+      360,
+      800
+    ]
+  }
+]

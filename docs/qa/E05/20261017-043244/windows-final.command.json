@@ -1,0 +1,13 @@
+{
+  "args": [
+    "D:/yixing-tools/flutter/bin/flutter.bat",
+    "--no-version-check",
+    "run",
+    "-d",
+    "flutter-tester",
+    "-t",
+    "test/support/e05_cleanup_preview.dart",
+    "--dart-define=E05_CAPTURE_DIR=D:/yixing-app/docs/qa/E05/20261017-043244/windows-final"
+  ],
+  "cwd": "D:\\yixing-app\\app"
+}

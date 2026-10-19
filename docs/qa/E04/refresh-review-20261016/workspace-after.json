@@ -1,0 +1,8 @@
+{
+  "changedDuringReview": [
+    "conductor/tracks.md",
+    "docs/agent-handoff.md"
+  ],
+  "unexpectedChanges": [],
+  "stagedUnchanged": true
+}

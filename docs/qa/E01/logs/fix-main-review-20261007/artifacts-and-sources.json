@@ -1,0 +1,238 @@
+{
+  "artifacts": [
+    {
+      "kind": "fixedPath",
+      "path": "D:\\yixing-app\\.runtime\\e01-fix-delivery-20261007\\app-debug.apk",
+      "bytes": 270172028,
+      "sha256": "1487CDD76C47C0F8367A270BE1D11C93A5F7F37EA5A4D06E6F360F70187C8368",
+      "expected": "1487CDD76C47C0F8367A270BE1D11C93A5F7F37EA5A4D06E6F360F70187C8368",
+      "matches": true
+    },
+    {
+      "kind": "workspacePath",
+      "path": "D:\\yixing-app\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+      "bytes": 270172028,
+      "sha256": "1487CDD76C47C0F8367A270BE1D11C93A5F7F37EA5A4D06E6F360F70187C8368",
+      "expected": "1487CDD76C47C0F8367A270BE1D11C93A5F7F37EA5A4D06E6F360F70187C8368",
+      "matches": true
+    },
+    {
+      "kind": "fixedPath",
+      "path": "D:\\yixing-app\\.runtime\\e01-fix-delivery-20261007\\e01-qa-debug.apk",
+      "bytes": 260829250,
+      "sha256": "92D036A8BE6934CA0C8E2CC2DA55A2C221462F7CD4BDDB5CD80A4B291C763359",
+      "expected": "92D036A8BE6934CA0C8E2CC2DA55A2C221462F7CD4BDDB5CD80A4B291C763359",
+      "matches": true
+    },
+    {
+      "kind": "workspacePath",
+      "path": "D:\\yixing-app\\.runtime\\e01-androidqa\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+      "bytes": 260829250,
+      "sha256": "92D036A8BE6934CA0C8E2CC2DA55A2C221462F7CD4BDDB5CD80A4B291C763359",
+      "expected": "92D036A8BE6934CA0C8E2CC2DA55A2C221462F7CD4BDDB5CD80A4B291C763359",
+      "matches": true
+    }
+  ],
+  "productionSources": [
+    {
+      "path": "app/lib\\main.dart",
+      "sha256": "3E6B13B9B9285F909EA7B0A5F8FE76D4749E4A0412A016A71FA286A69D35132E",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\app.dart",
+      "sha256": "96A68EBAEFA4052EA85C201CA5692A53345D54B020AC3BD8B0AD9C13A71590F4",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\core\\utils\\uuid_v4.dart",
+      "sha256": "B72A29A6407AB015AACD3EF1082A3F96B5541208E95C3007DEA06CF8C553D1A0",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\tracking\\data\\tracking_repository.dart",
+      "sha256": "89E3FA2EBD25168BABE382A006D74A767BF38A6A8AA024E14C3181A473E5485D",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\core\\theme\\app_theme.dart",
+      "sha256": "B0935DC8DF5D5C899604C17F2E8C3806F4A7011BD66F285E6311011EA0DB0BE6",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\core\\storage\\app_database.dart",
+      "sha256": "D156D02648F627C0EBCA51F7256709C354312934171290E934B0914CBD6BF701",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\core\\config\\app_config.dart",
+      "sha256": "372AC1F70B40E2069169DE74A546FE37A729FFFEB8917ED162A3EA27B8DE7D0B",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\presentation\\profile_page.dart",
+      "sha256": "C6C112761489E60B12D35E2445DF2C900515D7B5DE0AC17D464335CC7F5FE01A",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\presentation\\privacy_page.dart",
+      "sha256": "D05D42F1844FCE1F2CD492AE7A73BC7FD54343B650C34E1A005DD9D90330D452",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\presentation\\local_record_page.dart",
+      "sha256": "09E4F9160918C0CF3D22DBB6C3308A0F2338D78CC79ED4752FA8D5FE00E1FD15",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\presentation\\authorization_state.dart",
+      "sha256": "3567D13F197AA39FCEEA62E9E54250B2D1B32F9D0EF8CD6CDBDDC2D75621D228",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\presentation\\authorization_page.dart",
+      "sha256": "F2F42DA6C1D7D1F8001D0C7B3113A098DBCCA0884964969F44EEAA6DA94DC072",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\domain\\local_record_summary.dart",
+      "sha256": "AE32A180ACF466D0DFF740C13E7523185D613DF0DA41A23F4127674FF2FF5033",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\media\\presentation\\event_photo_section.dart",
+      "sha256": "12CD493C74C8CBBA82704D8694DE29DD3A378A8111BFB4FB855DA9FE0D4A9173",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\data\\onboarding_store.dart",
+      "sha256": "821584996C8764A6F0C7F638D72BAAF282C300B88B1F3E095AFEA2822BF612D1",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\data\\local_record_repository.dart",
+      "sha256": "E1349B33FB0A10E262DB3437807637E7ABD0C2E1705477FD4B1D2D5617DBC1D9",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\media\\domain\\image_media.dart",
+      "sha256": "77F942EE9B8A5AE0581CCCCC36015CD34C00589AE9F21D053CD8EBCDFE14AEFC",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\media\\domain\\image_import_exception.dart",
+      "sha256": "C907A70DC570A4F931C3E49ECED3CA7CABF2432E6197BFA97740D8781FCF4985",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\map\\presentation\\map_page.dart",
+      "sha256": "C9E4999FCAAED2D944D7516EA3F7FD0586E0E1B314E0B8D6E2ECBC68D800F726",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\media\\data\\media_repository.dart",
+      "sha256": "9624C0D02EB5A3D1BDF21B36796FFAA433D449CD8F3B15D07CBE33D99AFB0BB0",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\media\\data\\local_image_store.dart",
+      "sha256": "299C24FDDCA978F264FE3D01DD007AD252CB3D2BF776533899B2A9F40B1AF31C",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\media\\data\\image_picker_adapter.dart",
+      "sha256": "B618392A0E05EB1734CD14EB6383E6D5A379FA702218E48BF7B9E6D9D64396A6",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\media\\data\\image_import_service.dart",
+      "sha256": "16C7BEF97E89A45B512F704339F56936C58635CF6A6708E07A9BB57216AC58DB",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\map\\data\\map_gateway.dart",
+      "sha256": "011A8C34BBE8227309049A756C9B47E78C28F0DE7CA5197ABA9B53C0E636021D",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\domain\\trip.dart",
+      "sha256": "B23CED1C63F4D5ECBA865A4469F413D303E266996E469FEB716059EF02F13C04",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\domain\\place_event.dart",
+      "sha256": "5C4449621F2A3D9C997A7E8A35C2B7FAFCDF475A8AF3E79F28CC7F264EFB3176",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\domain\\journey_time.dart",
+      "sha256": "8E2AA45A16FCC47C34B1AB97940F262F9E7252586B54DCBAB026C86404272A01",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\data\\trip_repository.dart",
+      "sha256": "869E7471A2BF3F9110C7CCB64FA46BFB5810697CAB25F4FFB8FF8590237FF63B",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\journey_detail_page.dart",
+      "sha256": "8AD7445ADBC96D516BD3A8831196CEBB0773C95BC6E25F38792875C92E024E3B",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\journey_card.dart",
+      "sha256": "A88052B3853BDB361CCBB2F6FE40A97904EFC220598F8E44AF68A08E1043561C",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\data\\place_event_repository.dart",
+      "sha256": "4957411C761AEDCBF34BFE1E544FCAFACC9690E5D98E156EE842E5EE437AE717",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\trip_tab_page.dart",
+      "sha256": "DBA056CA61E4728CE574A26089C7C2D76BEBBFFFFCF781150B8DB96263917CE9",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\trip_selection.dart",
+      "sha256": "9F4FE444B80C12724D46A2FD93E0F8F97EED235F3CA864368C2C34EB4044211D",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\place_event_detail_page.dart",
+      "sha256": "D98D83E669CFAEADB92D75BA5DB58E1416EE5B5C67688E5DFC703C457CFEC932",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\place_timeline_page.dart",
+      "sha256": "9A1B0435D74F7C27EEC04C8C94C1456A1DA1208F85E61FE85EE8466C5B55B65E",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\new_journey_page.dart",
+      "sha256": "47C222D30B9F54D2BF2B300134F3D992249C57E26EF921ED06C1C8A47461975F",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\place_event_form_page.dart",
+      "sha256": "819EC9246CCB8075D8679DC4C159B0EC705440DC1EA9D07C36E48E563731E1FA",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\journey_tracking_card.dart",
+      "sha256": "398FB6C7E6C28ACBCD0D2A04583622703B678E75E5AD306617CA7AC46863C1E4",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\journey_list_page.dart",
+      "sha256": "A4B686E3967793220FAA70283EE9B1F6E589E60ED82E05B940EA5F152DF325F6",
+      "matches": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\journeys_page.dart",
+      "sha256": "B3157268E47117A981B593FCC97CE3FD2F400E87973440FF8AC4DC5F2DC556F5",
+      "matches": true
+    }
+  ]
+}

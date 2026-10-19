@@ -1,0 +1,456 @@
+{
+  "date": "2026-10-19",
+  "status": "E05 Windows 本地功能范围独立复审通过",
+  "artifacts": [
+    {
+      "path": "docs/qa/E05/review-20261019/adapted.command.json",
+      "bytes": 555,
+      "sha256": "868da69dcd0d61353280049f4c4171ae079eb267f0f25d4b1f3c138482fd1cc8"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/adapted.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/adapted.log",
+      "bytes": 3954,
+      "sha256": "4f1fcb46c8d84f339682600c75b753fc73177a5df73a1b4697ae3fda6454aced"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/adb.command.json",
+      "bytes": 140,
+      "sha256": "bbec86ce550db4e3b03e460aae0e69bfa00e99499aa5d57d99c18ce43eecfd56"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/adb.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/adb.log",
+      "bytes": 28,
+      "sha256": "bbfcc7239a6f1be3544814ebdc6bcc9b66bf5b1f0b03baa3340808f19265a630"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/apk-0.command.json",
+      "bytes": 228,
+      "sha256": "7f395d63a5e372fa0a823185dff1598754158cfa4bc9a82aa54a7f37915037f6"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/apk-0.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/apk-0.log",
+      "bytes": 5434,
+      "sha256": "7e7a0be441a65ea5041501e0cd9f3fcca1acb00cef4d24d8ad15080692e939b8"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/apk-1.command.json",
+      "bytes": 231,
+      "sha256": "8111aa9f2e9c233c0aafa0a2eb34e74a859ed2a2d4259f2a7c6e85ad25814b77"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/apk-1.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/apk-1.log",
+      "bytes": 6229,
+      "sha256": "98b1c3ab9af7b56216632251e2f2514d3489149accfc4fac147686ca487dfe43"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/audit-after.json",
+      "bytes": 416285,
+      "sha256": "bc63ec432bab2b7819a47b1bca0da7e96e7781f7474a9127d9be93619c10e0f9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/audit-before.json",
+      "bytes": 393698,
+      "sha256": "640068c13ba579f9cd1b06019a4e62f169097365034600c2afa19ce5737f2375"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/audit.py",
+      "bytes": 4727,
+      "sha256": "336c8239661640cf668e4ae872db85985dad32a7432cdf73b6878d965092d736"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/boundary.command.json",
+      "bytes": 280,
+      "sha256": "dfde6b0f523982c54c1584fc18aebf1fb95172ee266c085ce90ec911bd1cff6b"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/boundary.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/boundary.log",
+      "bytes": 638,
+      "sha256": "416764f46b628818b0598cc89607a8987a94f721f45443f4f2bf9403a4731d25"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/cover.command.json",
+      "bytes": 281,
+      "sha256": "b0332dec1cb851f74aa40760dbb597467e795f7630121ed7223ca803dc10e145"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/cover.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/cover.log",
+      "bytes": 378,
+      "sha256": "cad487562418ac88a1bec438454703c2f475b2e937c7e4f37936b167b4e71f9e"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/default.command.json",
+      "bytes": 171,
+      "sha256": "2423a9c3ca69bb6ddafef3a4c788f079fb36dd221ab20186b3d90824db532825"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/default.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/default.log",
+      "bytes": 62707,
+      "sha256": "b9c85fea50f9324393843777049e655a18f02d4634c627f63b1e84c4b67c2c88"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/diff-check.command.json",
+      "bytes": 95,
+      "sha256": "bc0eea4b6f14dd0573df625207b168daae239b448f5d6eeaf02737aaefa6846e"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/diff-check.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/diff-check.log",
+      "bytes": 2668,
+      "sha256": "79175b4dafb5aa7890b018f3274953e2382ec00ec1df9e335ca824dda101a41f"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/e05.command.json",
+      "bytes": 313,
+      "sha256": "44c7e85ffed3167d05a9fb650f35925c5d937eb58b2e7d89abe4051ad8a7cd7d"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/e05.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/e05.log",
+      "bytes": 3583,
+      "sha256": "086c29282a950801ff009c2f82392e7e89b24e98f569cc7dbb071f5aea35df8c"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/extra-audit.json",
+      "bytes": 15542,
+      "sha256": "5cf7e0e0f8ac57ba3491f8661d2ffc49afb7ff3661cd0f36352086835f36c17d"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/extra_audit.py",
+      "bytes": 2737,
+      "sha256": "8d8b85b935149c885ff64b0c0ece6a676d7957fd08141f90c71a721f0479909f"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/finish-first.exit.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/finish-first.log",
+      "bytes": 649,
+      "sha256": "f4c33320350067a78fcfb127ed1841429afecd68d6573312cb502d595074df40"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/finish.py",
+      "bytes": 2560,
+      "sha256": "5a6704c29ef537e4e800596d3f152dd4d5f6cf8461673d84a6b69774fb6fddc7"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/first.command.json",
+      "bytes": 393,
+      "sha256": "14dacf57ece23c448b7849a5b39770d592623e831ff9786cf6e9e5ea972e7575"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/first.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/first.log",
+      "bytes": 1664,
+      "sha256": "e33892ab88a98cd67813e22446b45e867789fdaabd1bdbeab763c7994f77c6a9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/git-status-before.txt",
+      "bytes": 5528,
+      "sha256": "5ea2cecc2fb2e03feacdeff504706279cca380281eebfd1fc9ec0865c5925bba"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/independent.command.json",
+      "bytes": 280,
+      "sha256": "79581d64c6019b2ce47efadbe3aaae4ebadee28702221892ca329cff5a22c904"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/independent.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/independent.log",
+      "bytes": 785,
+      "sha256": "79fcb045dc32674aa7d7dc59051b08c89cf21da002162564f5b8d1743f4a8dfb"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/independent_test.dart",
+      "bytes": 10177,
+      "sha256": "dd19194c6de9e759e089be0acb267068e9cfd6f50c94a40dbfa5ac9326c0a73c"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/latest.command.json",
+      "bytes": 296,
+      "sha256": "081fed5d6d6b0907b02e1352b84319b6232f415a9634cc68340e38ef0208661d"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/latest.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/latest.log",
+      "bytes": 1208,
+      "sha256": "073f04a14c951a041da22d9dbf89a9eb9c86943e1c2b71911982045bf6debc02"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/original.command.json",
+      "bytes": 562,
+      "sha256": "7b175f5e5652c04da9c77227f7c7ecbe9ce7790faa74f56022787dec6308d4c2"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/original.exit.txt",
+      "bytes": 1,
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/original.log",
+      "bytes": 8106,
+      "sha256": "2af0aab972d5702ce3d75ed01d0d46e41c510ab204a88355658e1a6d3dd6cc3d"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/production.diff",
+      "bytes": 18296,
+      "sha256": "9445a971cf8d482869df3898722926f5aec030023696df5f1e7c03b9e0d6afbc"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/race.command.json",
+      "bytes": 282,
+      "sha256": "d4d8d0469bf3c586d4cb1d97016d503b6d46ffee1ba49b2756c9836a7244c45f"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/race.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/race.log",
+      "bytes": 589,
+      "sha256": "2c2b47472f9cf09522d2b9681386e51416efcb192564cd155bb9e953b64b8246"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/refresh.command.json",
+      "bytes": 291,
+      "sha256": "b5eb03cf73b2635219001613f519ea9f15c94fb3fe3d9b5a3206c54a3b042474"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/refresh.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/refresh.log",
+      "bytes": 759,
+      "sha256": "a493558e45bb28992b482234d88dd2caadbdc4fe2505071e2265b8b5b23847a3"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/report.md",
+      "bytes": 13518,
+      "sha256": "5c777470b0925c3207a8f5b36b0bb4ca21e1cad563c46bba07f8a43e0d2abbcf"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/run.py",
+      "bytes": 2093,
+      "sha256": "2be0c0df5d372b8fff989a127e3dba1bf9541f7a9213ac9b7e7f74f4eca9a877"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/screenshots.json",
+      "bytes": 3781,
+      "sha256": "a75f4cab5063acf7bf4783a37019fe369a8e81d193f5dcf29ca90622fd1d133c"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/staged-before.patch",
+      "bytes": 915,
+      "sha256": "28b1038b2d2d43a1e3e2b976704586424b04225b808e7a0b41954af822dafa8d"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/status-before/conductor/tracks.md",
+      "bytes": 27189,
+      "sha256": "9a4c66c5889e90f3a76c0330e2b88969108085a69ac5131d2f6b963628d382fb"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/status-before/docs/agent-handoff.md",
+      "bytes": 25866,
+      "sha256": "1a62312083e2c6619e404d84a81df96a2b7b96a62b1badba93996fef7f8ab457"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/status-before/开发计划.md",
+      "bytes": 97732,
+      "sha256": "6d3e0df59205ebad18df323851777782c8d251e6761f714c1a3cfc4ae3a905c1"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/status-update.diff",
+      "bytes": 16479,
+      "sha256": "944ffa00b394208384b9604b8af75bffc58e99ed7d1b05c3c42c9a4d0e6dec99"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/update_status.py",
+      "bytes": 4398,
+      "sha256": "1094af6abca5ba7eaf34a9d52262cb6c03a3d98c8a36e84c4482c3b876a234eb"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/validation-summary.json",
+      "bytes": 742,
+      "sha256": "5d922e9b79e992c8c35428b4a00fd0cbbf36eaaedbee3777eec33de0ba7a3e78"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/cleanup-failed-360-800-1.3.png",
+      "bytes": 40349,
+      "sha256": "74f4f672f5786706adf1a3ae49cd2b51d7a16bb4fae0f8e16346813807e947d7"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/cleanup-failed-390-844-1.0.png",
+      "bytes": 35221,
+      "sha256": "c1e61282ed9b6eb204a31dbeacb6cf17e9d43b75e504d859f080adaf00a67e74"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/cleanup-success-360-800-1.3.png",
+      "bytes": 39943,
+      "sha256": "299d4d5438d6f71b9e36539865cbb975492e60bde3f102ba69e123b272d186bc"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/cleanup-success-390-844-1.0.png",
+      "bytes": 33935,
+      "sha256": "154c772fe50027b0935989dab683969cff78eb5c643ae8c3f36af102128ca018"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/cover-invalid-360-800-1.3.png",
+      "bytes": 42926,
+      "sha256": "ff76da28f469c88520080a8fd79dcca7be091fa7e769b453e5c2463494ac4268"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/cover-invalid-390-844-1.0.png",
+      "bytes": 40635,
+      "sha256": "94e043f2fa4b3eddfb0568dabdd8559e7e17847ab289fcce036c8b948fa41455"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/empty-records-360-800-1.3.png",
+      "bytes": 39293,
+      "sha256": "222f73d5aecfc6b04d116c00144bf042e67741fd23a6f51e79a5d6b9a3bd3e44"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/empty-records-390-844-1.0.png",
+      "bytes": 34439,
+      "sha256": "e45e5eb17e5619f1ea7284bd8b51bbfaf48bda7987d6de00ed310086a161733c"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/event-confirm-360-800-1.3.png",
+      "bytes": 56470,
+      "sha256": "a104193f4bf5ce7bdd676dcff316c9c6d5b412a2af06b087314f02ee74cff951"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/event-confirm-390-844-1.0.png",
+      "bytes": 56078,
+      "sha256": "42c83f55f148c0432fe49197b3ae05ecafef23b92f21626a7eaca3e9d858dbeb"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/event-deleted-pending-360-800-1.3.png",
+      "bytes": 52771,
+      "sha256": "d9971bdaa00cf667d24730cddf3575e5f9506066e1822b76b3024ccd7bc55955"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/event-deleted-pending-390-844-1.0.png",
+      "bytes": 47496,
+      "sha256": "7661433d983a3f30979571b8c0508fde5db98608d7d6effb557cc38a4d1688cb"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/evidence.json",
+      "bytes": 4264,
+      "sha256": "3c3799d85123d1d01a0359ca0ac6bf4e15b82e4c4a23a8949ec2a7db9ed5f43c"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/journal-cover-invalid-360-800-1.3.png",
+      "bytes": 52771,
+      "sha256": "d9971bdaa00cf667d24730cddf3575e5f9506066e1822b76b3024ccd7bc55955"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/journal-cover-invalid-390-844-1.0.png",
+      "bytes": 47496,
+      "sha256": "7661433d983a3f30979571b8c0508fde5db98608d7d6effb557cc38a4d1688cb"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/trip-confirm-360-800-1.3.png",
+      "bytes": 53933,
+      "sha256": "c93022e77b1fac8262ddceee24371e66b891dda2f62d05e7b94073abd5070159"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/trip-confirm-390-844-1.0.png",
+      "bytes": 53191,
+      "sha256": "d247ab6936131c5b64a893a9e74973deac5943df61b9d73079ed0dccdc69e2c0"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/trip-deleted-360-800-1.3.png",
+      "bytes": 43938,
+      "sha256": "26bd3e46db92b81baf4ee7ec61a5d713ae487a49172bd70429ee12e7d76df44f"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows/trip-deleted-390-844-1.0.png",
+      "bytes": 41580,
+      "sha256": "3c40d3bf3ce528068461dd91bff4afb2e61e7917826885a4d7a19ee67b4d59ef"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows.command.json",
+      "bytes": 346,
+      "sha256": "2d6938897952d943464dbe3ced57b2c04be9ec5e013c8dee646f5775cd589718"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/windows.log",
+      "bytes": 715,
+      "sha256": "c8c7e6554c09993689561e8d1eabd6aef9525dcad1cd964fca99fcb417b18fc5"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/workspace-after.json",
+      "bytes": 422217,
+      "sha256": "1181c72bc00f3e6666a1e6b2f457dc3287e5c5887bc6449bdc57a327f7fbd682"
+    },
+    {
+      "path": "docs/qa/E05/review-20261019/workspace-before.json",
+      "bytes": 422217,
+      "sha256": "46a5a30ec2d6a00300a0b4e63e9edad36eb1c71a95ef54e3650b4dbb51d268ef"
+    }
+  ]
+}

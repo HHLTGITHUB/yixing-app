@@ -1,0 +1,140 @@
+--- 修复前/app/lib/features/journeys/presentation/journey_cover.dart
++++ 修复后/app/lib/features/journeys/presentation/journey_cover.dart
+@@ -15,8 +15,13 @@
+   Widget build(BuildContext context) {
+     final media = item?.cover;
+     if (media != null) {
+-      // 新查询投影重新核对原图状态，普通重建与追加分页仍复用当前需求
+-      return PhotoThumbnail(key: ObjectKey(item), media: media, cache: cache);
++      // 新投影明确重校验文件，普通重建与追加分页仍复用当前需求
++      return PhotoThumbnail(
++        key: ObjectKey(item),
++        media: media,
++        cache: cache,
++        revalidateFileState: true,
++      );
+     }
+     return DecoratedBox(
+       decoration: BoxDecoration(
+--- 修复前/app/lib/features/media/presentation/photo_thumbnail.dart
++++ 修复后/app/lib/features/media/presentation/photo_thumbnail.dart
+@@ -11,11 +11,14 @@
+   const PhotoThumbnail({
+     required this.media,
+     required this.cache,
++    this.revalidateFileState = false,
+     this.onTap,
+     super.key,
+   });
+   final ImageMedia media;
+   final ThumbnailCache cache;
++  // 只有明确读取新封面投影才开启，E02 普通照片保留原请求复用约定
++  final bool revalidateFileState;
+   final VoidCallback? onTap;
+ 
+   @override
+@@ -34,6 +37,9 @@
+     _pixelsReady = false;
+     if (!_displayed) return;
+     final request = widget.cache.requestThumbnail(widget.media);
++    if (widget.revalidateFileState) {
++      widget.cache.revalidateThumbnail(request, widget.media);
++    }
+     _thumbnail = request.future;
+     _provider = _CachedThumbnailProvider(request, widget.cache, widget.media);
+   }
+@@ -70,7 +76,8 @@
+     super.didUpdateWidget(oldWidget);
+     if (oldWidget.media.id != widget.media.id ||
+         oldWidget.media.localPath != widget.media.localPath ||
+-        oldWidget.cache != widget.cache) {
++        oldWidget.cache != widget.cache ||
++        oldWidget.revalidateFileState != widget.revalidateFileState) {
+       _requestThumbnail();
+     }
+   }
+--- 修复前/app/lib/features/media/data/thumbnail_cache.dart
++++ 修复后/app/lib/features/media/data/thumbnail_cache.dart
+@@ -19,8 +19,11 @@
+ 
+ /// 组件持有显示需求，释放不会撤销其他组件或明确的后台读取
+ final class ThumbnailRequest {
+-  ThumbnailRequest._(this.future);
+-  final Future<CachedThumbnail> future;
++  ThumbnailRequest._(this._future, this._reusedWork);
++  Future<CachedThumbnail> _future;
++  Future<CachedThumbnail> get future => _future;
++  final bool _reusedWork;
++  bool _revalidationStarted = false;
+   bool _active = true;
+   bool get active => _active;
+   final Set<void Function()> _cancellations = {};
+@@ -140,11 +143,21 @@
+   }
+ 
+   /// 通过既有 get 保留注入约定，登记发生在同步排队阶段，不跨 await
+-  ThumbnailRequest requestThumbnail(ImageMedia media) {
++  ThumbnailRequest requestThumbnail(ImageMedia media) =>
++      _requestThumbnail(media);
++
++  /// 普通请求和明确重校验共用需求登记，避免后续校验变成不可释放的后台读取
++  ThumbnailRequest _requestThumbnail(ImageMedia media) {
++    final key = '${media.id}/${media.localPath}/$specification';
++    final previous = _pending[key];
+     final future = get(media);
+-    final request = ThumbnailRequest._(future);
+-    final key = '${media.id}/${media.localPath}/$specification';
+     final work = _pending[key];
++    final request = ThumbnailRequest._(
++      future,
++      work == null ||
++          !identical(work.future, future) ||
++          identical(previous, work),
++    );
+     if (work != null && identical(work.future, future)) {
+       work.directUses--;
+       work.viewers++;
+@@ -159,6 +172,43 @@
+       });
+     }
+     return request;
++  }
++
++  /// E04 的新查询投影明确要求刷新，普通照片请求不改变既有复用语义
++  /// 在需求交给显示管线前调用，同一句柄只接入一次后续校验
++  void revalidateThumbnail(ThumbnailRequest request, ImageMedia media) {
++    if (!request.active ||
++        !request._reusedWork ||
++        request._revalidationStarted) {
++      return;
++    }
++    request._revalidationStarted = true;
++    request._future = _revalidateAfter(request.future, request, media);
++    // 覆盖或销毁后仍可能完成串行等待，取消结果不报未处理异步错误
++    unawaited(
++      request.future.then<void>((_) {}, onError: (Object _, StackTrace _) {}),
++    );
++  }
++
++  /// 旧任务结束后才重新读取文件，既不沿用旧状态，也不并发写同一派生路径
++  Future<CachedThumbnail> _revalidateAfter(
++    Future<CachedThumbnail> previous,
++    ThumbnailRequest request,
++    ImageMedia media,
++  ) async {
++    try {
++      await previous;
++    } catch (_) {
++      // 旧失败同样不能代表刷新后的文件，当前需求仍有效时只重校验一次
++    }
++    if (!request.active) throw _cancelledRequest;
++    final key = '${media.id}/${media.localPath}/$specification';
++    if (identical(_pending[key]?.future, previous)) _pending.remove(key);
++    final refreshed = _requestThumbnail(media);
++    request._cancellations.add(refreshed.release);
++    final result = await refreshed.future;
++    if (!request.active) throw _cancelledRequest;
++    return result;
+   }
+ 
+   /// 预览只返回当前照片的有界像素，由页面在切换及销毁时释放

@@ -20,7 +20,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('还没有已结束的旅程'), findsOneWidget);
-    await tester.tap(find.text('创建一段旅程'));
+    await tester.tap(find.text('开始旅程'));
     await tester.pumpAndSettle();
     expect(find.text('当前仅保存旅程信息，尚未记录位置'), findsOneWidget);
 
@@ -57,9 +57,11 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('创建一段旅程'), findsOneWidget);
+    expect(find.text('开始旅程'), findsOneWidget);
     expect(find.widgetWithText(ListTile, '测试旅程'), findsOneWidget);
 
+    await tester.ensureVisible(find.widgetWithText(ListTile, '测试旅程'));
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ListTile, '测试旅程'));
     await tester.pumpAndSettle();
     expect(find.text('旅程摘要'), findsOneWidget);
@@ -75,7 +77,7 @@ void main() {
     await tester.pumpWidget(_testApp(database));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('创建一段旅程'));
+    await tester.tap(find.text('开始旅程'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('创建旅程'));
     await tester.pumpAndSettle();
@@ -91,7 +93,7 @@ void main() {
     await tester.pumpWidget(_testApp(database));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('创建一段旅程'));
+    await tester.tap(find.text('开始旅程'));
     await tester.pumpAndSettle();
     final title = List.filled(61, '🧳').join();
     await tester.enterText(find.byType(TextField), title);
@@ -108,7 +110,7 @@ void main() {
     final database = await _openWidgetDatabase();
     await tester.pumpWidget(_testApp(database));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('创建一段旅程'));
+    await tester.tap(find.text('开始旅程'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), '不能丢失的输入');
 
@@ -150,7 +152,7 @@ void main() {
     expect(find.text('检测到多段未结束旅程，请逐一确认并结束多余旅程'), findsOneWidget);
     expect(find.text('旧暂停旅程'), findsOneWidget);
     expect(find.text('旧进行旅程'), findsOneWidget);
-    expect(find.text('创建一段旅程'), findsNothing);
+    expect(find.text('开始旅程'), findsNothing);
     await tester.tap(find.text('旧暂停旅程'));
     await tester.pumpAndSettle();
     expect(find.text('继续旅程'), findsOneWidget);
@@ -163,6 +165,8 @@ void main() {
     await database.connection.insert('trip', _testTrip('旧版摘要', 'ENDED'));
 
     await tester.pumpWidget(_testApp(database));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('旧版摘要'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('旧版摘要'));
     await tester.pumpAndSettle();
@@ -190,6 +194,23 @@ void main() {
     expect(find.text('进行中'), findsOneWidget);
     expect((await repository.getCurrent())?.status, TripStatus.active);
   });
+
+  testWidgets('首页地图入口返回后原旅程状态保持不变', (tester) async {
+    final database = await _openWidgetDatabase();
+    addTearDown(database.close);
+    final repository = TripRepository(database.connection);
+    await repository.create('地图入口测试旅程');
+    await tester.pumpWidget(_testApp(database, repository: repository));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('打开地图'));
+    await tester.pumpAndSettle();
+    expect(find.text('地图'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('地图入口测试旅程'), findsOneWidget);
+    expect((await repository.getCurrent())?.status, TripStatus.active);
+  });
 }
 
 Future<AppDatabase> _openWidgetDatabase() => AppDatabase.open(
@@ -199,6 +220,7 @@ Future<AppDatabase> _openWidgetDatabase() => AppDatabase.open(
 
 YixingApp _testApp(AppDatabase database, {TripRepository? repository}) =>
     YixingApp(
+      hasSeenOnboarding: true,
       repository: repository ?? TripRepository(database.connection),
       eventRepository: PlaceEventRepository(database.connection),
       localRecordRepository: LocalRecordRepository(database.connection),

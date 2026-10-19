@@ -1,0 +1,146 @@
+[
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/empty-390-1.0.png",
+    "width": 390,
+    "height": 844,
+    "sizeMatches": true,
+    "sha256": "21598ADA2C574A3704CD84AA728185CFD92735895C2EC53E3819B6A1BD6E05DF",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/empty-photos-390-1.0.png",
+    "width": 390,
+    "height": 844,
+    "sizeMatches": true,
+    "sha256": "3F1E4B43EB136EFF9FF7D7BAEF3014CC4F1B3E401B65D095A476C314926E69AA",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/photos-390-1.0.png",
+    "width": 390,
+    "height": 844,
+    "sizeMatches": true,
+    "sha256": "51176F00AABD39533FD28AD0C5E08B149C04A0F892901DC3E97C7811DD5F5871",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/photos-grid-390-1.0.png",
+    "width": 390,
+    "height": 844,
+    "sizeMatches": true,
+    "sha256": "A07355C16A861D9FDDA1BB49AFC0483469A7F904EBB69EB20F65ED31F6A218E6",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/photos-last-row-390-1.0.png",
+    "width": 390,
+    "height": 844,
+    "sizeMatches": true,
+    "sha256": "C7E9DE8A7B59D93C237E33B8E94D9879AB8F3376AB0393CCEA06EA1737D88290",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/detail-bottom-390-1.0.png",
+    "width": 390,
+    "height": 844,
+    "sizeMatches": true,
+    "sha256": "A07355C16A861D9FDDA1BB49AFC0483469A7F904EBB69EB20F65ED31F6A218E6",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/read-error-390-1.0.png",
+    "width": 390,
+    "height": 844,
+    "sizeMatches": true,
+    "sha256": "8DD84D5F8062B129ED55CC4719E31D8D9539B0B6813F6736BBA231C571C34568",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/files-error-390-1.0.png",
+    "width": 390,
+    "height": 844,
+    "sizeMatches": true,
+    "sha256": "7C51751058D2C679B259ED59204D94D09EFDF7F4C2A4F3499D1CDA3E7ED552F4",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/import-error-390-1.0.png",
+    "width": 390,
+    "height": 844,
+    "sizeMatches": true,
+    "sha256": "31A72E376F3E8D822B56495BC75CC63C9683305E7A685118F6A458031C1AEBE8",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/empty-360-1.3.png",
+    "width": 360,
+    "height": 800,
+    "sizeMatches": true,
+    "sha256": "8E6B29AED68D848FE3A89B1FBFA9DC5666CCE8C06450AD10E007DEFE5364B224",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/empty-photos-360-1.3.png",
+    "width": 360,
+    "height": 800,
+    "sizeMatches": true,
+    "sha256": "362530026404F8A122600B0D5BB296DDDB75BA08CDA3FEC6AD14BB44BD77B29A",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/photos-360-1.3.png",
+    "width": 360,
+    "height": 800,
+    "sizeMatches": true,
+    "sha256": "6BC18B23709841C540AF4120054E28021189422E8AF7D212D7CE0A7548C14219",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/photos-grid-360-1.3.png",
+    "width": 360,
+    "height": 800,
+    "sizeMatches": true,
+    "sha256": "AFDDA8AA65AB74D56FDEADC344424A29BD3D73F19283C5492FC78C7CBAAAF2B3",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/photos-last-row-360-1.3.png",
+    "width": 360,
+    "height": 800,
+    "sizeMatches": true,
+    "sha256": "C0168A9DF3C9F4AC648EF8D140FC3CF1C0902118CC7943E5480642D98C618919",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/detail-bottom-360-1.3.png",
+    "width": 360,
+    "height": 800,
+    "sizeMatches": true,
+    "sha256": "AFDDA8AA65AB74D56FDEADC344424A29BD3D73F19283C5492FC78C7CBAAAF2B3",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/read-error-360-1.3.png",
+    "width": 360,
+    "height": 800,
+    "sizeMatches": true,
+    "sha256": "08DAAB40284DC1FD92A4388A139007977E760109D63FF2B105D93082754345CC",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/files-error-360-1.3.png",
+    "width": 360,
+    "height": 800,
+    "sizeMatches": true,
+    "sha256": "A9781A0F09416D5267C8B8C14EBDC72D9F4C11077421F8015AEC562ECCF9F170",
+    "hashMatches": true
+  },
+  {
+    "file": "D:/yixing-app/docs/qa/E01/screenshots/import-error-360-1.3.png",
+    "width": 360,
+    "height": 800,
+    "sizeMatches": true,
+    "sha256": "5478D0D060F6F4B793DD34C7E846452D04D636A58608814E39D5FDCDC3CDFE2D",
+    "hashMatches": true
+  }
+]

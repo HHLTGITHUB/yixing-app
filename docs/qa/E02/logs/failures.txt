@@ -1,0 +1,13 @@
+E02 失败与诊断记录（2026-10-08）
+1. 改前 git branch --show-current：本机 Git 不支持该选项，改用 symbolic-ref --short HEAD，分支/HEAD 已保存
+2. 首次 format 路径：在 app 工作目录误用 app/lib 前缀，未写文件；从根目录重跑正确路径
+3. analyze-first/second：遗漏 tripStatusLabel 导入、ScrollCacheExtent 需从 rendering 导入、若干新代码风格提示；已修正
+4. e02-media-first/second：缓存 whenComplete 返回自身 Future 导致等待环，测试超时后中止；隔离诊断确认 decode/encode 可完成，改为块回调只移除 key。字节缓冲输入继续保留，未将文件内容当故障根因
+5. existing-page-tests-third：同时 Flutter 测试占用 Windows sqlite3.dll，退出 1；后续串行执行 Flutter 命令
+6. targeted-first：新测试漏异常类型导入；E01 原图片错误管线计数断言失败。改为缓存图片 provider 统一走 Image 错误管线、不重复解码坏原图，原测试与断言均保留
+7. targeted-pages-second/e02-pages-third：新增排序页面真实 IO/页面返回等待、pageBack 在路由场景识别不当、长列表夹具同分钟循环导致测试目标不是最后事件。修正保存返回保护、事件时间夹具和系统返回操作，未删减产品断言
+8. visual-first：未等解码队列，预览仍在加载就点击下一张；visual-second：虚拟列表估计最大范围变化导致加载更多按钮尚未进入视口。截图脚本等待真实像素，并重复定位当前最大范围。最终运行 34 张完成且无 Flutter 异常
+9. inspect-screenshots 首次：终端 cp1252 无法输出中文，清单已生成但 print 报错；设置 stdout UTF-8 后脚本退出 0
+10. 原 U1 探针原样 0/2：当前已有首访引导，旧夹具未跳过而无法找到底部导航。原文件和全部业务断言保持不动，副本仅加 hasSeenOnboarding:true 后 2/2
+11. full-check-delivery：收尾新增缓存显示前文件移除用例在固定 0.6 秒等待后进入 fakeAsync pumpAndSettle，270 通过/1失败。改用真实 IO zone 按帧与 pendingImageCount 收敛，原断言全部保留，单项重跑通过；最终全量结果另见 delivery-final 日志
+12. Android 首轮构建：SDK XML 工具版本提示，构建退出 0，未升级工具链。首轮 APK 单独保存到 .runtime/e02-pre-final-20261008，交付以最终重建固定副本为准

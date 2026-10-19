@@ -1,0 +1,400 @@
+{
+  "date": "2026-10-07",
+  "system": "Windows NT 10.0.26200.0",
+  "flutter": "3.44.9",
+  "dart": "3.12.2",
+  "engine": "Windows Flutter flutter-tester（flutter run，非 widget golden）",
+  "font": "C:/Windows/Fonts/msyh.ttc，本机加载为 Roboto，不分发",
+  "stylePlatform": "Android override",
+  "devicePixelRatio": 1,
+  "safeArea": {
+    "top": 24,
+    "bottom": 34
+  },
+  "sources": [
+    {
+      "path": "C:\\Users\\xuxuelin\\AppData\\Local\\Temp\\yixing-e01-visual-a57559b5/source-0.png",
+      "size": [
+        1600,
+        1200
+      ],
+      "bytes": 46132,
+      "source": "本入口 Canvas 自绘测试图 0，无第三方图片",
+      "sha256": "44b8abd7601273528e1a9b3348895fcac4c6d1dd37fe387af1259505fccaff10"
+    },
+    {
+      "path": "C:\\Users\\xuxuelin\\AppData\\Local\\Temp\\yixing-e01-visual-a57559b5/source-1.png",
+      "size": [
+        1600,
+        1200
+      ],
+      "bytes": 47026,
+      "source": "本入口 Canvas 自绘测试图 1，无第三方图片",
+      "sha256": "2f1a61cc4b9efe0f1368a5dc88946caa87cfd707379cc376a49f44fa54e4afab"
+    },
+    {
+      "path": "C:\\Users\\xuxuelin\\AppData\\Local\\Temp\\yixing-e01-visual-a57559b5/source-2.png",
+      "size": [
+        1600,
+        1200
+      ],
+      "bytes": 46710,
+      "source": "本入口 Canvas 自绘测试图 2，无第三方图片",
+      "sha256": "bebeb4ac5ee1b1633d33153ff93ab01399b3edb0facca799756963e02fad31b6"
+    },
+    {
+      "path": "C:\\Users\\xuxuelin\\AppData\\Local\\Temp\\yixing-e01-visual-a57559b5/source-3.png",
+      "size": [
+        1600,
+        1200
+      ],
+      "bytes": 45962,
+      "source": "本入口 Canvas 自绘测试图 3，无第三方图片",
+      "sha256": "180cfdbb1a3e305463aff272b88fca1d4f41eaf05acd01d0faee053e93721df5"
+    }
+  ],
+  "captures": [
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/empty-390-1.0.png",
+      "scene": "empty",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/37ec719c-b50f-45f7-8e54-5ee6fe076b1f",
+      "viewport": [
+        390.0,
+        844.0
+      ],
+      "size": [
+        390,
+        844
+      ],
+      "textScale": 1.0,
+      "devicePixelRatio": 1,
+      "scrollOffset": 0.0,
+      "databasePhotoCount": 0,
+      "sha256": "21598ada2c574a3704cd84aa728185cfd92735895c2ec53e3819b6a1bd6e05df",
+      "bytes": 45006
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/empty-photos-390-1.0.png",
+      "scene": "empty",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/37ec719c-b50f-45f7-8e54-5ee6fe076b1f",
+      "viewport": [
+        390.0,
+        844.0
+      ],
+      "size": [
+        390,
+        844
+      ],
+      "textScale": 1.0,
+      "devicePixelRatio": 1,
+      "scrollOffset": 33.0,
+      "databasePhotoCount": 0,
+      "sha256": "3f1e4b43eb136eff9ff7d7baef3014cc4f1b3e401b65d095a476c314926e69aa",
+      "bytes": 44729
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/photos-390-1.0.png",
+      "scene": "photos",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/41d90d57-33de-4ede-b539-f001415c813d",
+      "viewport": [
+        390.0,
+        844.0
+      ],
+      "size": [
+        390,
+        844
+      ],
+      "textScale": 1.0,
+      "devicePixelRatio": 1,
+      "scrollOffset": 0.0,
+      "databasePhotoCount": 4,
+      "sha256": "51176f00aabd39533fd28ad0c5e08b149c04a0f892901dc3e97c7811dd5f5871",
+      "bytes": 52005
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/photos-grid-390-1.0.png",
+      "scene": "photos",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/41d90d57-33de-4ede-b539-f001415c813d",
+      "viewport": [
+        390.0,
+        844.0
+      ],
+      "size": [
+        390,
+        844
+      ],
+      "textScale": 1.0,
+      "devicePixelRatio": 1,
+      "scrollOffset": 119.0,
+      "databasePhotoCount": 4,
+      "sha256": "a07355c16a861d9fdda1bb49afc0483469a7f904ebb69eb20f65ed31f6a218e6",
+      "bytes": 47189
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/photos-last-row-390-1.0.png",
+      "scene": "photos",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/41d90d57-33de-4ede-b539-f001415c813d",
+      "viewport": [
+        390.0,
+        844.0
+      ],
+      "size": [
+        390,
+        844
+      ],
+      "textScale": 1.0,
+      "devicePixelRatio": 1,
+      "scrollOffset": 106.0,
+      "databasePhotoCount": 4,
+      "sha256": "c7e9de8a7b59d93c237e33b8e94d9879ab8f3376ab0393ccea06ea1737d88290",
+      "bytes": 47223
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/detail-bottom-390-1.0.png",
+      "scene": "photos",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/41d90d57-33de-4ede-b539-f001415c813d",
+      "viewport": [
+        390.0,
+        844.0
+      ],
+      "size": [
+        390,
+        844
+      ],
+      "textScale": 1.0,
+      "devicePixelRatio": 1,
+      "scrollOffset": 119.0,
+      "databasePhotoCount": 4,
+      "sha256": "a07355c16a861d9fdda1bb49afc0483469a7f904ebb69eb20f65ed31f6a218e6",
+      "bytes": 47189
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/read-error-390-1.0.png",
+      "scene": "read-error",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/62d238d3-6cf8-4ad2-9303-688b9f5df85d",
+      "viewport": [
+        390.0,
+        844.0
+      ],
+      "size": [
+        390,
+        844
+      ],
+      "textScale": 1.0,
+      "devicePixelRatio": 1,
+      "scrollOffset": 109.0,
+      "databasePhotoCount": 4,
+      "sha256": "8dd84d5f8062b129ed55cc4719e31d8d9539b0b6813f6736bba231c571c34568",
+      "bytes": 38580
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/files-error-390-1.0.png",
+      "scene": "files-error",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/bd0a9f60-69f4-4d23-aa52-0c7e661c110d",
+      "viewport": [
+        390.0,
+        844.0
+      ],
+      "size": [
+        390,
+        844
+      ],
+      "textScale": 1.0,
+      "devicePixelRatio": 1,
+      "scrollOffset": 119.0,
+      "databasePhotoCount": 4,
+      "sha256": "7c51751058d2c679b259ed59204d94d09efdf7f4c2a4f3499d1cda3e7ed552f4",
+      "bytes": 44731
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/import-error-390-1.0.png",
+      "scene": "import-error",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/f068d73f-c468-43fc-8cad-2717efc929c4",
+      "viewport": [
+        390.0,
+        844.0
+      ],
+      "size": [
+        390,
+        844
+      ],
+      "textScale": 1.0,
+      "devicePixelRatio": 1,
+      "scrollOffset": 119.0,
+      "databasePhotoCount": 4,
+      "sha256": "31a72e376f3e8d822b56495bc75cc63c9683305e7a685118f6a458031c1aebe8",
+      "bytes": 47161
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/empty-360-1.3.png",
+      "scene": "empty",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/37ec719c-b50f-45f7-8e54-5ee6fe076b1f",
+      "viewport": [
+        360.0,
+        800.0
+      ],
+      "size": [
+        360,
+        800
+      ],
+      "textScale": 1.3,
+      "devicePixelRatio": 1,
+      "scrollOffset": 0.0,
+      "databasePhotoCount": 0,
+      "sha256": "8e6b29aed68d848fe3a89b1fbfa9dc5666cce8c06450ad10e007defe5364b224",
+      "bytes": 46054
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/empty-photos-360-1.3.png",
+      "scene": "empty",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/37ec719c-b50f-45f7-8e54-5ee6fe076b1f",
+      "viewport": [
+        360.0,
+        800.0
+      ],
+      "size": [
+        360,
+        800
+      ],
+      "textScale": 1.3,
+      "devicePixelRatio": 1,
+      "scrollOffset": 233.0,
+      "databasePhotoCount": 0,
+      "sha256": "362530026404f8a122600b0d5bb296dddb75ba08cda3fec6ad14bb44bd77b29a",
+      "bytes": 40569
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/photos-360-1.3.png",
+      "scene": "photos",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/41d90d57-33de-4ede-b539-f001415c813d",
+      "viewport": [
+        360.0,
+        800.0
+      ],
+      "size": [
+        360,
+        800
+      ],
+      "textScale": 1.3,
+      "devicePixelRatio": 1,
+      "scrollOffset": 0.0,
+      "databasePhotoCount": 4,
+      "sha256": "6bc18b23709841c540af4120054e28021189422e8af7d212d7ce0a7548c14219",
+      "bytes": 49649
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/photos-grid-360-1.3.png",
+      "scene": "photos",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/41d90d57-33de-4ede-b539-f001415c813d",
+      "viewport": [
+        360.0,
+        800.0
+      ],
+      "size": [
+        360,
+        800
+      ],
+      "textScale": 1.3,
+      "devicePixelRatio": 1,
+      "scrollOffset": 304.0,
+      "databasePhotoCount": 4,
+      "sha256": "afdda8aa65ab74d56fdeadc344424a29bd3d73f19283c5492fc78c7cbaaaf2b3",
+      "bytes": 44173
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/photos-last-row-360-1.3.png",
+      "scene": "photos",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/41d90d57-33de-4ede-b539-f001415c813d",
+      "viewport": [
+        360.0,
+        800.0
+      ],
+      "size": [
+        360,
+        800
+      ],
+      "textScale": 1.3,
+      "devicePixelRatio": 1,
+      "scrollOffset": 236.0,
+      "databasePhotoCount": 4,
+      "sha256": "c0168a9df3c9f4ac648ef8d140fc3cf1c0902118cc7943e5480642d98c618919",
+      "bytes": 47751
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/detail-bottom-360-1.3.png",
+      "scene": "photos",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/41d90d57-33de-4ede-b539-f001415c813d",
+      "viewport": [
+        360.0,
+        800.0
+      ],
+      "size": [
+        360,
+        800
+      ],
+      "textScale": 1.3,
+      "devicePixelRatio": 1,
+      "scrollOffset": 304.0,
+      "databasePhotoCount": 4,
+      "sha256": "afdda8aa65ab74d56fdeadc344424a29bd3d73f19283c5492fc78c7cbaaaf2b3",
+      "bytes": 44173
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/read-error-360-1.3.png",
+      "scene": "read-error",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/62d238d3-6cf8-4ad2-9303-688b9f5df85d",
+      "viewport": [
+        360.0,
+        800.0
+      ],
+      "size": [
+        360,
+        800
+      ],
+      "textScale": 1.3,
+      "devicePixelRatio": 1,
+      "scrollOffset": 310.0,
+      "databasePhotoCount": 4,
+      "sha256": "08daab40284dc1fd92a4388a139007977e760109d63ff2b105d93082754345cc",
+      "bytes": 37972
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/files-error-360-1.3.png",
+      "scene": "files-error",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/bd0a9f60-69f4-4d23-aa52-0c7e661c110d",
+      "viewport": [
+        360.0,
+        800.0
+      ],
+      "size": [
+        360,
+        800
+      ],
+      "textScale": 1.3,
+      "devicePixelRatio": 1,
+      "scrollOffset": 304.0,
+      "databasePhotoCount": 4,
+      "sha256": "a9781a0f09416d5267c8b8c14ebdc72d9f4c11077421f8015aec562eccf9f170",
+      "bytes": 42685
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E01/screenshots/import-error-360-1.3.png",
+      "scene": "import-error",
+      "path": "/journeys/56204d8f-faf9-4805-9a92-ca5c7b55fd78/events/f068d73f-c468-43fc-8cad-2717efc929c4",
+      "viewport": [
+        360.0,
+        800.0
+      ],
+      "size": [
+        360,
+        800
+      ],
+      "textScale": 1.3,
+      "devicePixelRatio": 1,
+      "scrollOffset": 304.0,
+      "databasePhotoCount": 4,
+      "sha256": "5478d0d060f6f4b793dd34c7e846452d04d636a58608814e39d5fdcdc3cdfe2d",
+      "bytes": 43686
+    }
+  ]
+}

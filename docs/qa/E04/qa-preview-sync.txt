@@ -1,0 +1,1 @@
+仅同步未编译进 Android 入口的 Windows 截图脚本；修正自制测试事件时间，原副本保留 .runtime/e04-qa-preview-before-sync.dart。Android 入口为 test/support/e04_android_preview.dart，生产库与页面代码未改。

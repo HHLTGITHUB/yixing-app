@@ -1,0 +1,26 @@
+[
+  {
+    "kind": "production",
+    "bytes": 270172375,
+    "licensePresent": true,
+    "licenseMatches": true,
+    "kernelBytes": 85232976,
+    "kernelHasVideoPage": true,
+    "kernelHasVideoImport": true,
+    "nativeBridgeInDex": true,
+    "videoPluginInDex": true,
+    "qaFixturesIncluded": false
+  },
+  {
+    "kind": "qa",
+    "bytes": 270816193,
+    "licensePresent": true,
+    "licenseMatches": true,
+    "kernelBytes": 85252328,
+    "kernelHasVideoPage": true,
+    "kernelHasVideoImport": true,
+    "nativeBridgeInDex": true,
+    "videoPluginInDex": true,
+    "qaFixturesIncluded": true
+  }
+]

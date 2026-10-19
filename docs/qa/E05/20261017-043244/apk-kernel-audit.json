@@ -1,0 +1,20 @@
+[
+  {
+    "label": "formal",
+    "apk": "D:\\yixing-app\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+    "package": "com.yixing.app",
+    "bytes": 270172375,
+    "kernelSha256": "bbff0d94bbcb84c226bb9a4231fdb9c6b3a57859357839d900635a0525e821a8",
+    "cleanupSymbol": true,
+    "accessSymbol": true
+  },
+  {
+    "label": "qa",
+    "apk": "D:\\yixing-app\\.runtime\\e05-20261017-043244\\androidqa\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+    "package": "com.yixing.app.e05qa",
+    "bytes": 238590191,
+    "kernelSha256": "e31ed415c9b66b4817b9bd41d02e7d3618fa311aa075c45b9e7e52daff52b32e",
+    "cleanupSymbol": true,
+    "accessSymbol": true
+  }
+]

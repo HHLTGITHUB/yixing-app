@@ -1,0 +1,19 @@
+{
+  "sourceCount": 236,
+  "changedCurrentSourceRecords": [
+    "conductor/tracks.md",
+    "docs/agent-handoff.md",
+    "开发计划.md"
+  ],
+  "fixedSourcesAndApksPreserved": true,
+  "productionAndOfficialTestsUnchangedDuringReview": true,
+  "errors": [],
+  "brokenReportLinks": [],
+  "diffCheckExit": 0,
+  "gitHead": "26a39921539ce9571fe49dcd11b22ee92a52ac3b",
+  "expectedStatusDocuments": [
+    "conductor/tracks.md",
+    "docs/agent-handoff.md",
+    "开发计划.md"
+  ]
+}

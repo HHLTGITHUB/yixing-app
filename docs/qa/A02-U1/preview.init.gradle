@@ -1,0 +1,10 @@
+gradle.beforeProject { p ->
+    if (p.path == ':app') {
+        p.plugins.withId('com.android.application') {
+            p.extensions.getByName('androidComponents').finalizeDsl { android ->
+                android.defaultConfig.applicationId = 'com.yixing.a02u1preview'
+                android.defaultConfig.resValue('string', 'amap_android_key', '')
+            }
+        }
+    }
+}

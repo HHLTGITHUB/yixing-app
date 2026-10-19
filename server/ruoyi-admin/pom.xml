@@ -61,6 +61,27 @@
             <artifactId>ruoyi-generator</artifactId>
         </dependency>
 
+      <!-- 引入 Agent 模块，加载 AI 配置和工具 -->
+      <dependency>
+        <groupId>com.ruoyi</groupId>
+        <artifactId>ruoyi-agent</artifactId>
+        <version>${ruoyi.version}</version>
+      </dependency>
+
+
+      <dependency>
+        <groupId>org.springframework.ai</groupId>
+        <artifactId>spring-ai-model</artifactId>
+        <version>1.1.2</version>
+        <scope>compile</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.ai</groupId>
+        <artifactId>spring-ai-client-chat</artifactId>
+        <version>1.1.2</version>
+        <scope>compile</scope>
+      </dependency>
+
     </dependencies>
 
     <build>
@@ -79,15 +100,15 @@
                     </execution>
                 </executions>
             </plugin>
-            <plugin>   
-                <groupId>org.apache.maven.plugins</groupId>   
-                <artifactId>maven-war-plugin</artifactId>   
-                <version>3.1.0</version>   
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.1.0</version>
                 <configuration>
                     <failOnMissingWebXml>false</failOnMissingWebXml>
                     <warName>${project.artifactId}</warName>
-                </configuration>   
-           </plugin>   
+                </configuration>
+           </plugin>
         </plugins>
         <finalName>${project.artifactId}</finalName>
     </build>

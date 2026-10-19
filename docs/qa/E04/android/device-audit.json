@@ -1,0 +1,25 @@
+{
+  "package": "com.yixing.app.e04qa",
+  "installedSha256": "ddfae0c7f3d4c51a70fb39de265c61d5510fdc9f4d77bdbffe116d0aaf45bc20",
+  "fixedQaSha256": "ddfae0c7f3d4c51a70fb39de265c61d5510fdc9f4d77bdbffe116d0aaf45bc20",
+  "apkMatches": true,
+  "initialDataTar": "D:\\yixing-app\\.runtime\\e04-device-installed-20261014\\app-data.tar",
+  "afterDataTar": "D:\\yixing-app\\.runtime\\e04-device-after-20261014\\app-data.tar",
+  "dataBytes": 2560,
+  "dataMatches": true,
+  "dataSha256": "891406eb29f4462e0440cb79752d99c6179366993f4176e9865d4501001218e3",
+  "dataMembers": [
+    ".",
+    "./cache",
+    "./code_cache"
+  ],
+  "databasePresent": false,
+  "initializationTimeouts": 3,
+  "validAndroidScreenshots": 0,
+  "functionalResult": "未取得有效 Flutter 页面，设备交互与原生数据库运行不计通过",
+  "settingsAfter": {
+    "font_scale": "1.0",
+    "user_rotation": "0",
+    "accelerometer_rotation": "1"
+  }
+}

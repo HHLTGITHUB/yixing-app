@@ -1,0 +1,212 @@
+[
+  {
+    "routeInformationProviderUri": "/authorization?firstUse=1",
+    "scale": 1.0,
+    "database": ":memory:",
+    "file": "D:\\yixing-app\\docs\\qa\\A02-U3\\screenshots\\fix-20261003\\first-use-390-1.0.png",
+    "permissions": "unknown; 未注入授权成功",
+    "platform": "Windows flutter-tester",
+    "sha256": "C1D438D2A2260C70D4B71109A97440572702120BEDDF9B198DD45068EF62EA2C",
+    "bytes": 65823,
+    "size": [
+      390,
+      844
+    ],
+    "visualInspection": "已逐张查看"
+  },
+  {
+    "routeInformationProviderUri": "/authorization?firstUse=1",
+    "scale": 1.0,
+    "database": ":memory:",
+    "file": "D:\\yixing-app\\docs\\qa\\A02-U3\\screenshots\\fix-20261003\\first-use-bottom-390-1.0.png",
+    "permissions": "unknown; 未注入授权成功",
+    "platform": "Windows flutter-tester",
+    "sha256": "83778FE5E47A21C3C446DBD82DD5263E6E385DA1306087239E4FF91C267B6944",
+    "bytes": 51776,
+    "size": [
+      390,
+      844
+    ],
+    "visualInspection": "已逐张查看"
+  },
+  {
+    "routeInformationProviderUri": "/journeys",
+    "scale": 1.0,
+    "database": ":memory:",
+    "file": "D:\\yixing-app\\docs\\qa\\A02-U3\\screenshots\\fix-20261003\\continued-home-390-1.0.png",
+    "permissions": "unknown; 未注入授权成功",
+    "platform": "Windows flutter-tester",
+    "sha256": "BEFAB3D2A619E5FEDD919EEED38958499650941FAB157DAEF9E06E4AC2DBC03D",
+    "bytes": 42102,
+    "size": [
+      390,
+      844
+    ],
+    "visualInspection": "已逐张查看"
+  },
+  {
+    "routeInformationProviderUri": "/journeys",
+    "scale": 1.0,
+    "database": ":memory:",
+    "file": "D:\\yixing-app\\docs\\qa\\A02-U3\\screenshots\\fix-20261003\\skipped-home-390-1.0.png",
+    "permissions": "unknown; 未注入授权成功",
+    "platform": "Windows flutter-tester",
+    "sha256": "BEFAB3D2A619E5FEDD919EEED38958499650941FAB157DAEF9E06E4AC2DBC03D",
+    "bytes": 42102,
+    "size": [
+      390,
+      844
+    ],
+    "visualInspection": "已逐张查看"
+  },
+  {
+    "routeInformationProviderUri": "/me",
+    "scale": 1.0,
+    "database": ":memory:",
+    "file": "D:\\yixing-app\\docs\\qa\\A02-U3\\screenshots\\fix-20261003\\profile-after-skip-390-1.0.png",
+    "permissions": "unknown; 未注入授权成功",
+    "platform": "Windows flutter-tester",
+    "sha256": "FCBF0193AED6E66A861AB00456C8470FC22BC5F4649C22C97B88EA298A60E9F9",
+    "bytes": 40866,
+    "size": [
+      390,
+      844
+    ],
+    "visualInspection": "已逐张查看"
+  },
+  {
+    "routeInformationProviderUri": "/me",
+    "scale": 1.0,
+    "database": ":memory:",
+    "file": "D:\\yixing-app\\docs\\qa\\A02-U3\\screenshots\\fix-20261003\\reopened-authorization-390-1.0.png",
+    "permissions": "unknown; 未注入授权成功",
+    "platform": "Windows flutter-tester",
+    "sha256": "C325916CFBE394055ACC423CB63808D185551218DA89AEC4A56C7F792A3ACEA0",
+    "bytes": 66395,
+    "size": [
+      390,
+      844
+    ],
+    "visualInspection": "已逐张查看"
+  },
+  {
+    "routeInformationProviderUri": "/me",
+    "scale": 1.0,
+    "database": ":memory:",
+    "file": "D:\\yixing-app\\docs\\qa\\A02-U3\\screenshots\\fix-20261003\\returned-profile-390-1.0.png",
+    "permissions": "unknown; 未注入授权成功",
+    "platform": "Windows flutter-tester",
+    "sha256": "FCBF0193AED6E66A861AB00456C8470FC22BC5F4649C22C97B88EA298A60E9F9",
+    "bytes": 40866,
+    "size": [
+      390,
+      844
+    ],
+    "visualInspection": "已逐张查看"
+  },
+  {
+    "routeInformationProviderUri": "/authorization?firstUse=1",
+    "scale": 1.3,
+    "database": ":memory:",
+    "file": "D:\\yixing-app\\docs\\qa\\A02-U3\\screenshots\\fix-20261003\\first-use-360-1.3.png",
+    "permissions": "unknown; 未注入授权成功",
+    "platform": "Windows flutter-tester",
+    "sha256": "C1579A12C8A101BD57DC0A113D3182C005D840667ABAB2D8C8825B5739F83098",
+    "bytes": 62211,
+    "size": [
+      360,
+      800
+    ],
+    "visualInspection": "已逐张查看"
+  },
+  {
+    "routeInformationProviderUri": "/authorization?firstUse=1",
+    "scale": 1.3,
+    "database": ":memory:",
+    "file": "D:\\yixing-app\\docs\\qa\\A02-U3\\screenshots\\fix-20261003\\first-use-bottom-360-1.3.png",
+    "permissions": "unknown; 未注入授权成功",
+    "platform": "Windows flutter-tester",
+    "sha256": "0E75B6E3E572E4E44958BE4BF052286095A0EA9C735DA588D37724C4238B6EF7",
+    "bytes": 49845,
+    "size": [
+      360,
+      800
+    ],
+    "visualInspection": "已逐张查看"
+  },
+  {
+    "routeInformationProviderUri": "/journeys",
+    "scale": 1.3,
+    "database": ":memory:",
+    "file": "D:\\yixing-app\\docs\\qa\\A02-U3\\screenshots\\fix-20261003\\continued-home-360-1.3.png",
+    "permissions": "unknown; 未注入授权成功",
+    "platform": "Windows flutter-tester",
+    "sha256": "EAD901438C7976ADB92B55742AD35B4747D86830FD22A449F6D15C721A708AAE",
+    "bytes": 46262,
+    "size": [
+      360,
+      800
+    ],
+    "visualInspection": "已逐张查看"
+  },
+  {
+    "routeInformationProviderUri": "/journeys",
+    "scale": 1.3,
+    "database": ":memory:",
+    "file": "D:\\yixing-app\\docs\\qa\\A02-U3\\screenshots\\fix-20261003\\skipped-home-360-1.3.png",
+    "permissions": "unknown; 未注入授权成功",
+    "platform": "Windows flutter-tester",
+    "sha256": "EAD901438C7976ADB92B55742AD35B4747D86830FD22A449F6D15C721A708AAE",
+    "bytes": 46262,
+    "size": [
+      360,
+      800
+    ],
+    "visualInspection": "已逐张查看"
+  },
+  {
+    "routeInformationProviderUri": "/me",
+    "scale": 1.3,
+    "database": ":memory:",
+    "file": "D:\\yixing-app\\docs\\qa\\A02-U3\\screenshots\\fix-20261003\\profile-after-skip-360-1.3.png",
+    "permissions": "unknown; 未注入授权成功",
+    "platform": "Windows flutter-tester",
+    "sha256": "38EC12C1E1C6A4963C7F25CC40B3F0C03868F23B8E93FF858418E24353909B15",
+    "bytes": 41232,
+    "size": [
+      360,
+      800
+    ],
+    "visualInspection": "已逐张查看"
+  },
+  {
+    "routeInformationProviderUri": "/me",
+    "scale": 1.3,
+    "database": ":memory:",
+    "file": "D:\\yixing-app\\docs\\qa\\A02-U3\\screenshots\\fix-20261003\\reopened-authorization-360-1.3.png",
+    "permissions": "unknown; 未注入授权成功",
+    "platform": "Windows flutter-tester",
+    "sha256": "E16AD23F18A5E5F494B0484A8C450F04C62B8451F10AB85EFEB28E825BA04C11",
+    "bytes": 62922,
+    "size": [
+      360,
+      800
+    ],
+    "visualInspection": "已逐张查看"
+  },
+  {
+    "routeInformationProviderUri": "/me",
+    "scale": 1.3,
+    "database": ":memory:",
+    "file": "D:\\yixing-app\\docs\\qa\\A02-U3\\screenshots\\fix-20261003\\returned-profile-360-1.3.png",
+    "permissions": "unknown; 未注入授权成功",
+    "platform": "Windows flutter-tester",
+    "sha256": "38EC12C1E1C6A4963C7F25CC40B3F0C03868F23B8E93FF858418E24353909B15",
+    "bytes": 41232,
+    "size": [
+      360,
+      800
+    ],
+    "visualInspection": "已逐张查看"
+  }
+]

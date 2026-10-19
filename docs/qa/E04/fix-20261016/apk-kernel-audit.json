@@ -1,0 +1,38 @@
+[
+  {
+    "label": "old-formal",
+    "files": [
+      {
+        "path": "assets/flutter_assets/kernel_blob.bin",
+        "bytes": 85341288,
+        "sha256": "4a05d194ecff0d12e640ab0f0b951cc90327c249fa33a56759630ee260eb2054",
+        "revalidationSymbol": false,
+        "optionSymbol": false
+      }
+    ]
+  },
+  {
+    "label": "new-formal",
+    "files": [
+      {
+        "path": "assets/flutter_assets/kernel_blob.bin",
+        "bytes": 85347800,
+        "sha256": "8ab9881cb53a9a3cdf45d4ff9c8c2efc4fe3520b2842e27a98aff19e3d9a0a83",
+        "revalidationSymbol": true,
+        "optionSymbol": true
+      }
+    ]
+  },
+  {
+    "label": "new-isolated",
+    "files": [
+      {
+        "path": "assets/flutter_assets/kernel_blob.bin",
+        "bytes": 85358632,
+        "sha256": "31472d3ea5321fec930aacac6686d42744d1fa4576ef73d03b733d7552d46854",
+        "revalidationSymbol": true,
+        "optionSymbol": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,1062 @@
+[
+  {
+    "path": "大纲.md",
+    "bytes": 22101,
+    "sha256": "EC1FB3A29273151E7E96DF7E4E189EEEFD59A3CBDB3511C166621B6E0ABC5B71"
+  },
+  {
+    "path": "技术架构路线图.md",
+    "bytes": 23375,
+    "sha256": "80703EB9E37AF2E26F2697C6ADCE083AAB385D195AF1AF39D3FC4C240C78BC17"
+  },
+  {
+    "path": "开发计划.md",
+    "bytes": 89211,
+    "sha256": "0E7F31C6FDD7C7AAF9A2D5A03AE627FC5057FAB9251DDF58F0480041F2325AB4"
+  },
+  {
+    "path": "app/analysis_options.yaml",
+    "bytes": 144,
+    "sha256": "124B1A50C5A69ACEAF2BC87CC278EF4D1FA7B9D46B7A24F33AE0A54B9FF5D71B"
+  },
+  {
+    "path": "app/android\\.gitignore",
+    "bytes": 267,
+    "sha256": "C9AF75DBC2C8AA867476A09426C80B178C4AEED8B9393AE48503EEDFA3273D71"
+  },
+  {
+    "path": "app/android\\app\\build.gradle.kts",
+    "bytes": 2065,
+    "sha256": "AA155E020BD4A0D36353FF2F3F53B50823BB5335E6028F6A9CA41D2A19667224"
+  },
+  {
+    "path": "app/android\\app\\src\\androidTest\\AndroidManifest.xml",
+    "bytes": 215,
+    "sha256": "E6F9FB9427566B41D10054984BDAF47A451480248202C7752C8E8BC4D74BC792"
+  },
+  {
+    "path": "app/android\\app\\src\\androidTest\\kotlin\\com\\yixing\\app\\TrackingInstrumentation.kt",
+    "bytes": 6200,
+    "sha256": "31967EA8B558C737DC52D92B256A028A9509ECE59961F096A11763E77866D57B"
+  },
+  {
+    "path": "app/android\\app\\src\\debug\\AndroidManifest.xml",
+    "bytes": 385,
+    "sha256": "B01A4541A8144C15BC617BAB7EB267C99FA1476368FBBDA5A12CDBF4E316A34C"
+  },
+  {
+    "path": "app/android\\app\\src\\main\\AndroidManifest.xml",
+    "bytes": 3270,
+    "sha256": "A6BDD5C4D2D0515571BA8D7546AF7CC353264A5A6EEA47553730AB8F1758BBC0"
+  },
+  {
+    "path": "app/android\\app\\src\\main\\java\\io\\flutter\\plugins\\GeneratedPluginRegistrant.java",
+    "bytes": 2057,
+    "sha256": "55BA9430DF1BE1E7C7142108F7698C3D24AEE72F9FAF14759E30C17B92D88BCD"
+  },
+  {
+    "path": "app/android\\app\\src\\main\\kotlin\\com\\yixing\\app\\MainActivity.kt",
+    "bytes": 22138,
+    "sha256": "B32B5777C876990F3DACA9F6D1D651201DC3EA09873F14A6B2D171DF52D8189C"
+  },
+  {
+    "path": "app/android\\app\\src\\main\\kotlin\\com\\yixing\\app\\TrackingService.kt",
+    "bytes": 16886,
+    "sha256": "3DEF2BF2E8724779B6FA40A721AD60DB8BE5E3638561CE91FDF033E8036A19FC"
+  },
+  {
+    "path": "app/android\\app\\src\\main\\kotlin\\com\\yixing\\app\\TrackingStore.kt",
+    "bytes": 8424,
+    "sha256": "591942665BEE6A3A39A87BA46B9F23D23FEC0795B0040E5313F6A91584955D1E"
+  },
+  {
+    "path": "app/android\\app\\src\\main\\kotlin\\com\\yixing\\app\\VideoMediaBridge.kt",
+    "bytes": 6454,
+    "sha256": "C34C251AF9FD8DB942210DF5C403D39CA6A237A172B917AF70483593ADC90751"
+  },
+  {
+    "path": "app/android\\app\\src\\main\\res\\drawable-v21\\launch_background.xml",
+    "bytes": 450,
+    "sha256": "DCA312EC77DE83E43EF70A825C299B51451247286C29167D62F19165750B8793"
+  },
+  {
+    "path": "app/android\\app\\src\\main\\res\\drawable\\launch_background.xml",
+    "bytes": 446,
+    "sha256": "2DF60E2CFBEE873CE2858088CF003E6B93498F2F568476DA437610467EA1A9D7"
+  },
+  {
+    "path": "app/android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher.png",
+    "bytes": 5739,
+    "sha256": "5B0F07BFA7412DB97FCE4CB0A3A072A043BF0F5082862E32E09FC2141A0CE83B"
+  },
+  {
+    "path": "app/android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+    "bytes": 2800,
+    "sha256": "EE8AA449F2E81F7D387D68C4E89E5F14614382F065C06AA2E3C9C929AD36125B"
+  },
+  {
+    "path": "app/android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher.png",
+    "bytes": 9538,
+    "sha256": "5DD5E0D8BE90ED7F4E94040FB138AE72841B67777EAD2DAC04CEC61736889D43"
+  },
+  {
+    "path": "app/android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher.png",
+    "bytes": 18796,
+    "sha256": "592E2CFD62CDC44875481FBF3C8FC4797F0542245C12256B4B59B74F7E64A19F"
+  },
+  {
+    "path": "app/android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+    "bytes": 30305,
+    "sha256": "245127F11A91D32B4CA9B4D8A094AAF8E6B6CAE8327A2D74D1B62D35C1468A65"
+  },
+  {
+    "path": "app/android\\app\\src\\main\\res\\values-night\\styles.xml",
+    "bytes": 1013,
+    "sha256": "EA763597DC1A84C8034251CAEE98D7753E0FBF57340FFC94677427DE4B537516"
+  },
+  {
+    "path": "app/android\\app\\src\\main\\res\\values\\styles.xml",
+    "bytes": 1014,
+    "sha256": "CCA15A99B59380A548BF6A890F7CA5380EE509B1F9BBB2F5F9EC3589FA25C2F7"
+  },
+  {
+    "path": "app/android\\app\\src\\profile\\AndroidManifest.xml",
+    "bytes": 385,
+    "sha256": "B01A4541A8144C15BC617BAB7EB267C99FA1476368FBBDA5A12CDBF4E316A34C"
+  },
+  {
+    "path": "app/android\\build.gradle.kts",
+    "bytes": 737,
+    "sha256": "6650D0F33140D80911A02BE15EA83F632A49A0C4C2A802379D8150364BB40DA3"
+  },
+  {
+    "path": "app/android\\gradle.properties",
+    "bytes": 535,
+    "sha256": "641FBF49A52A5B050222558A5E6EBA268910E3CAB11974FB03C0E32DD2DE5CF2"
+  },
+  {
+    "path": "app/android\\gradle\\wrapper\\gradle-wrapper.jar",
+    "bytes": 53636,
+    "sha256": "16CAEAF66D57A0D1D2087FEF6A97EFA62DE8DA69AFA5B908F40DB35AFC4342DA"
+  },
+  {
+    "path": "app/android\\gradle\\wrapper\\gradle-wrapper.properties",
+    "bytes": 206,
+    "sha256": "C53E9FD90C73EEF9384B4C767A5EC3EFB4A7A52371850EDB87065D2B2DA519F9"
+  },
+  {
+    "path": "app/android\\gradlew",
+    "bytes": 4971,
+    "sha256": "EC56C02543666D92D9AC5AE7FCC48F88CE4DE0DEB8B7F9B39928CA46F68C1B2B"
+  },
+  {
+    "path": "app/android\\gradlew.bat",
+    "bytes": 2404,
+    "sha256": "C13C6E91B9A517783976DE213D46398C661EA9E17651376D7301E839EAEDCC62"
+  },
+  {
+    "path": "app/android\\settings.gradle.kts",
+    "bytes": 797,
+    "sha256": "D6B16579D5F6A6066CC22323C4E34ADB82020F7B75378BFFED7F0358BC949CE3"
+  },
+  {
+    "path": "app/android\\yixing_android.iml",
+    "bytes": 1630,
+    "sha256": "C8E0091EDECA4E766E9DCF948E59C86A0427381FB5E31768AE396EEDDE5F1DFC"
+  },
+  {
+    "path": "app/assets\\licenses\\androidx-media3-LICENSE.txt",
+    "bytes": 11358,
+    "sha256": "CFC7749B96F63BD31C3C42B5C471BF756814053E847C10F3EB003417BC523D30"
+  },
+  {
+    "path": "app/ios\\.gitignore",
+    "bytes": 603,
+    "sha256": "E85B4DB8BA6ED14708E5F7D3C60336E5A3067CE11329B84AA8BA5D98603EE253"
+  },
+  {
+    "path": "app/ios\\Flutter\\AppFrameworkInfo.plist",
+    "bytes": 744,
+    "sha256": "E51CFA76FCA1AE586244B43BF97423577315D2906394C1E7768EF43B8D23E161"
+  },
+  {
+    "path": "app/ios\\Flutter\\Debug.xcconfig",
+    "bytes": 31,
+    "sha256": "C0D1DA54718E75F2028962B689258ECC741ABF7CDAED50483AA5225264D0A7D7"
+  },
+  {
+    "path": "app/ios\\Flutter\\ephemeral\\flutter_lldb_helper.py",
+    "bytes": 1276,
+    "sha256": "05CFE3977FDEE593EFAD2049A4F62D374E55C69CEDC8AABEEE5566B37ACB8384"
+  },
+  {
+    "path": "app/ios\\Flutter\\ephemeral\\flutter_lldbinit",
+    "bytes": 108,
+    "sha256": "EAEC5F5268E3A5024D9703046F4097701107D574D0DE7A2D8D81F0BF4644A333"
+  },
+  {
+    "path": "app/ios\\Flutter\\ephemeral\\flutter_native_integration.env",
+    "bytes": 447,
+    "sha256": "85DAE6005AC03D78C52678AA78223F73C991F85FD6A48CB98456827DE26B32FC"
+  },
+  {
+    "path": "app/ios\\Flutter\\ephemeral\\Packages\\FlutterGeneratedPluginSwiftPackage\\Package.swift",
+    "bytes": 596,
+    "sha256": "321BEFEBD4D1220F0BD926AA54FA8F16216F6FB4E8C723017D6CDA2F67F8373C"
+  },
+  {
+    "path": "app/ios\\Flutter\\ephemeral\\Packages\\FlutterGeneratedPluginSwiftPackage\\Sources\\FlutterGeneratedPluginSwiftPackage\\FlutterGeneratedPluginSwiftPackage.swift",
+    "bytes": 38,
+    "sha256": "8518FB048C29925943B03DE7F45C9D5232C0B46D2CC97D36F83FF501E1FFB9BA"
+  },
+  {
+    "path": "app/ios\\Flutter\\flutter_export_environment.sh",
+    "bytes": 636,
+    "sha256": "7130819875711ADA291D1FFA55B389FC88F62F08A7EE4DCF499877D8D700CDF4"
+  },
+  {
+    "path": "app/ios\\Flutter\\Generated.xcconfig",
+    "bytes": 597,
+    "sha256": "F4FBC034BB31EE3063077D31EBEAA33066E32DF58EEC1690CCA512EB59219220"
+  },
+  {
+    "path": "app/ios\\Flutter\\Release.xcconfig",
+    "bytes": 31,
+    "sha256": "C0D1DA54718E75F2028962B689258ECC741ABF7CDAED50483AA5225264D0A7D7"
+  },
+  {
+    "path": "app/ios\\Runner.xcodeproj\\project.pbxproj",
+    "bytes": 26216,
+    "sha256": "2A3C0D84B69064E58C46997E39043A97830914FE19EB08940216CBD5BF95964E"
+  },
+  {
+    "path": "app/ios\\Runner.xcodeproj\\project.xcworkspace\\contents.xcworkspacedata",
+    "bytes": 142,
+    "sha256": "AC28B35C2B940210BEC0FFF8E424B07FD0EFE9112AB178A10533583F251A386C"
+  },
+  {
+    "path": "app/ios\\Runner.xcodeproj\\project.xcworkspace\\xcshareddata\\IDEWorkspaceChecks.plist",
+    "bytes": 246,
+    "sha256": "D557C2C32FC6258EC28981FA45DC847B76C9968BEB90A2E26D13EF9C4EA45C30"
+  },
+  {
+    "path": "app/ios\\Runner.xcodeproj\\project.xcworkspace\\xcshareddata\\WorkspaceSettings.xcsettings",
+    "bytes": 234,
+    "sha256": "DD64C0308AB2971C456871B990B24A008BDC3ECE09833E8DBE9675E33A496E74"
+  },
+  {
+    "path": "app/ios\\Runner.xcodeproj\\xcshareddata\\xcschemes\\Runner.xcscheme",
+    "bytes": 4836,
+    "sha256": "A46C0D064503DB8BF9F452B492C61FDF76F9FEBB8894005FE30B2FACEC21E550"
+  },
+  {
+    "path": "app/ios\\Runner.xcworkspace\\contents.xcworkspacedata",
+    "bytes": 159,
+    "sha256": "706A4C812F2A1E220E6785C27580020D58048E2AE4D30D1280F3C43344CE6B38"
+  },
+  {
+    "path": "app/ios\\Runner.xcworkspace\\xcshareddata\\IDEWorkspaceChecks.plist",
+    "bytes": 246,
+    "sha256": "D557C2C32FC6258EC28981FA45DC847B76C9968BEB90A2E26D13EF9C4EA45C30"
+  },
+  {
+    "path": "app/ios\\Runner.xcworkspace\\xcshareddata\\WorkspaceSettings.xcsettings",
+    "bytes": 234,
+    "sha256": "DD64C0308AB2971C456871B990B24A008BDC3ECE09833E8DBE9675E33A496E74"
+  },
+  {
+    "path": "app/ios\\Runner\\AppDelegate.swift",
+    "bytes": 4657,
+    "sha256": "08685DD30B170F98817366A34D3B61E99DB4CF66DB92B6AC2591AD9C88431126"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Contents.json",
+    "bytes": 2641,
+    "sha256": "5F8B941B774BDE4496D73347C1F79CBDD786BB76FBDAB9ED1F3F0CB78A0FB0D3"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-1024x1024@1x.png",
+    "bytes": 285274,
+    "sha256": "DE0EB5CE33B4FCF8B6B5476BA7D1F197671D42797EF3EA02CB9AE72CF6B3999C"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-20x20@1x.png",
+    "bytes": 694,
+    "sha256": "BAB844CE80F8DC23A74FC844C3E5D93ACBD96555936B3F0125E2455F8ECC7550"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-20x20@2x.png",
+    "bytes": 2012,
+    "sha256": "C21920EA6451CDF3FFA9805FE832821D828C826B6EF7DD681521D667350EC7CF"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-20x20@3x.png",
+    "bytes": 4151,
+    "sha256": "B7555A5B25D403434487F4374F0CE1D96CEF52570FD2AE72A9904BC7594394AF"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-29x29@1x.png",
+    "bytes": 1183,
+    "sha256": "A63EACF75122F86E5773A2E147D6BC3B179324167B9355BBDCE4A0C029637008"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-29x29@2x.png",
+    "bytes": 3907,
+    "sha256": "1A5ED4BB6663F3362F9D9EEFF77D0D0E59D398A4EA970F2EAB8609FAE7F4250A"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-29x29@3x.png",
+    "bytes": 7994,
+    "sha256": "647635D84C263B121715F451ED8240A608EB159877E9B584D37382DB9E28C34B"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-40x40@1x.png",
+    "bytes": 2012,
+    "sha256": "C21920EA6451CDF3FFA9805FE832821D828C826B6EF7DD681521D667350EC7CF"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-40x40@2x.png",
+    "bytes": 6889,
+    "sha256": "4521D1A44385A62531F113359884C808688CF47051F956A649B10F325EF027E1"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-40x40@3x.png",
+    "bytes": 13885,
+    "sha256": "09D37FA5B960F77B2D9E2626AC29E1DCAC97B6A9651E6AED9D08A3077F137897"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-60x60@2x.png",
+    "bytes": 13885,
+    "sha256": "09D37FA5B960F77B2D9E2626AC29E1DCAC97B6A9651E6AED9D08A3077F137897"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-60x60@3x.png",
+    "bytes": 27013,
+    "sha256": "51934EC76C920DD4CD64DC1A348F783B84FBE29365CD62C92AEE612DFADFA1B2"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-76x76@1x.png",
+    "bytes": 6281,
+    "sha256": "D6E1C85456D9431EF65D918D00311534BCC9597132ED8856A8ECA2A09A3F628A"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-76x76@2x.png",
+    "bytes": 20533,
+    "sha256": "DF599B239D4C2FED5707B21BC589555FF48DE1ECAA488411FB928041ADB9FFB6"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-83.5x83.5@2x.png",
+    "bytes": 23958,
+    "sha256": "E64F3F1CEED048617FEAB9C8A70AD0B555D781C1A5A7B2ABA9E6DBB59913DFBE"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\Contents.json",
+    "bytes": 414,
+    "sha256": "FBD112A9F3B541A1D811F71AC8E4FE68B6176687D973A5F4D99B7AA4A722E94E"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\LaunchImage.png",
+    "bytes": 68,
+    "sha256": "93AE7D494FAD0FB30CBF3AE746A39C4BC7A0F8BBF87FBB587A3F3C01F3C5CE20"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\LaunchImage@2x.png",
+    "bytes": 68,
+    "sha256": "93AE7D494FAD0FB30CBF3AE746A39C4BC7A0F8BBF87FBB587A3F3C01F3C5CE20"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\LaunchImage@3x.png",
+    "bytes": 68,
+    "sha256": "93AE7D494FAD0FB30CBF3AE746A39C4BC7A0F8BBF87FBB587A3F3C01F3C5CE20"
+  },
+  {
+    "path": "app/ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\README.md",
+    "bytes": 340,
+    "sha256": "853AC958E2416FE2540F6F61165283A3618B71A7BA5F85F65AC41C2158DFCD21"
+  },
+  {
+    "path": "app/ios\\Runner\\Base.lproj\\LaunchScreen.storyboard",
+    "bytes": 2414,
+    "sha256": "BC3644FBB251FF1E18DE25A4932C927850AE1A025BE3DD1447940429633FE4B2"
+  },
+  {
+    "path": "app/ios\\Runner\\Base.lproj\\Main.storyboard",
+    "bytes": 1631,
+    "sha256": "DCEA4686C02065E56217FD19FCFB73D7509B41872E7486126149D47A18559363"
+  },
+  {
+    "path": "app/ios\\Runner\\GeneratedPluginRegistrant.h",
+    "bytes": 378,
+    "sha256": "A5F88CC6415D2E639D2CB549348B84E02A7FDD0261603B0063ABEF6FA11F075A"
+  },
+  {
+    "path": "app/ios\\Runner\\GeneratedPluginRegistrant.m",
+    "bytes": 965,
+    "sha256": "80C586E3C2C436E5B8ECE98E8555C9065BB76B2ADA385E930124D2F3E55B5A0C"
+  },
+  {
+    "path": "app/ios\\Runner\\Info.plist",
+    "bytes": 2448,
+    "sha256": "31101F3ABCD1D4BBFDCB61D57FAFC256A4335A7015C082BE52B6BCD11F2A01EA"
+  },
+  {
+    "path": "app/ios\\Runner\\Runner-Bridging-Header.h",
+    "bytes": 39,
+    "sha256": "EFE657D8B27F7F8595A0D416BFFB33FE7D93BD2869D81F7353B556C439D7A1A7"
+  },
+  {
+    "path": "app/ios\\Runner\\SceneDelegate.swift",
+    "bytes": 82,
+    "sha256": "EDCE811C671CA0A6CCB14753E14E16DEB0D89A0ADF4F1B685E362D87D8F4C366"
+  },
+  {
+    "path": "app/ios\\RunnerTests\\RunnerTests.swift",
+    "bytes": 297,
+    "sha256": "C0E04141287EB7F9C9F3D31CF5BE8CB626A9EA71351206C9121578E8B8F480C3"
+  },
+  {
+    "path": "app/lib\\app.dart",
+    "bytes": 14754,
+    "sha256": "0EC0FB6CB9ADE928908C8AE4CB7B4D5E9A88733DF4BFF5ADEEA46F679A58E855"
+  },
+  {
+    "path": "app/lib\\core\\config\\app_config.dart",
+    "bytes": 271,
+    "sha256": "372AC1F70B40E2069169DE74A546FE37A729FFFEB8917ED162A3EA27B8DE7D0B"
+  },
+  {
+    "path": "app/lib\\core\\storage\\app_database.dart",
+    "bytes": 14387,
+    "sha256": "8258CB8981D2D35D7C0ED15D81C47E17E92EB5D68027761EC4722417D40E2F45"
+  },
+  {
+    "path": "app/lib\\core\\theme\\app_theme.dart",
+    "bytes": 2454,
+    "sha256": "B0935DC8DF5D5C899604C17F2E8C3806F4A7011BD66F285E6311011EA0DB0BE6"
+  },
+  {
+    "path": "app/lib\\core\\utils\\uuid_v4.dart",
+    "bytes": 556,
+    "sha256": "B72A29A6407AB015AACD3EF1082A3F96B5541208E95C3007DEA06CF8C553D1A0"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\data\\place_event_repository.dart",
+    "bytes": 16717,
+    "sha256": "4957411C761AEDCBF34BFE1E544FCAFACC9690E5D98E156EE842E5EE437AE717"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\data\\trip_repository.dart",
+    "bytes": 14796,
+    "sha256": "869E7471A2BF3F9110C7CCB64FA46BFB5810697CAB25F4FFB8FF8590237FF63B"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\domain\\journey_time.dart",
+    "bytes": 3047,
+    "sha256": "8E2AA45A16FCC47C34B1AB97940F262F9E7252586B54DCBAB026C86404272A01"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\domain\\place_event.dart",
+    "bytes": 3656,
+    "sha256": "5C4449621F2A3D9C997A7E8A35C2B7FAFCDF475A8AF3E79F28CC7F264EFB3176"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\domain\\trip.dart",
+    "bytes": 1375,
+    "sha256": "B23CED1C63F4D5ECBA865A4469F413D303E266996E469FEB716059EF02F13C04"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\presentation\\journey_card.dart",
+    "bytes": 3011,
+    "sha256": "A88052B3853BDB361CCBB2F6FE40A97904EFC220598F8E44AF68A08E1043561C"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\presentation\\journey_detail_page.dart",
+    "bytes": 32497,
+    "sha256": "BDEAC4725DE2685A4FDABE343F169389DBD43756600B33139236EA44A0CB01FF"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\presentation\\journey_list_page.dart",
+    "bytes": 6461,
+    "sha256": "A4B686E3967793220FAA70283EE9B1F6E589E60ED82E05B940EA5F152DF325F6"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\presentation\\journey_tracking_card.dart",
+    "bytes": 7297,
+    "sha256": "398FB6C7E6C28ACBCD0D2A04583622703B678E75E5AD306617CA7AC46863C1E4"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\presentation\\journeys_page.dart",
+    "bytes": 14713,
+    "sha256": "B3157268E47117A981B593FCC97CE3FD2F400E87973440FF8AC4DC5F2DC556F5"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\presentation\\new_journey_page.dart",
+    "bytes": 2945,
+    "sha256": "47C222D30B9F54D2BF2B300134F3D992249C57E26EF921ED06C1C8A47461975F"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\presentation\\place_event_detail_page.dart",
+    "bytes": 14441,
+    "sha256": "E313A0CAB6EA7DBE6F0DD0BC7AFA288C4D01B1ECF34FB0C127C52B4E59210242"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\presentation\\place_event_form_page.dart",
+    "bytes": 17508,
+    "sha256": "819EC9246CCB8075D8679DC4C159B0EC705440DC1EA9D07C36E48E563731E1FA"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\presentation\\place_timeline_page.dart",
+    "bytes": 28532,
+    "sha256": "2725FCEB1DEB516DC141F42507B95E9B2826A0EEB03339DA05E270122913C6FB"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\presentation\\trip_selection.dart",
+    "bytes": 461,
+    "sha256": "9F4FE444B80C12724D46A2FD93E0F8F97EED235F3CA864368C2C34EB4044211D"
+  },
+  {
+    "path": "app/lib\\features\\journeys\\presentation\\trip_tab_page.dart",
+    "bytes": 11410,
+    "sha256": "42BA09E91A376E291F13FF97CDFF0D295BF05C882D8025F5616BC57FD0AB9464"
+  },
+  {
+    "path": "app/lib\\features\\map\\data\\map_gateway.dart",
+    "bytes": 2621,
+    "sha256": "011A8C34BBE8227309049A756C9B47E78C28F0DE7CA5197ABA9B53C0E636021D"
+  },
+  {
+    "path": "app/lib\\features\\map\\presentation\\map_page.dart",
+    "bytes": 18694,
+    "sha256": "C9E4999FCAAED2D944D7516EA3F7FD0586E0E1B314E0B8D6E2ECBC68D800F726"
+  },
+  {
+    "path": "app/lib\\features\\media\\data\\image_import_service.dart",
+    "bytes": 20088,
+    "sha256": "DEBCF6DE7A0ADB87936FAD14EC27A1FD3B341E62B736B5ABC152AC1192FC40E7"
+  },
+  {
+    "path": "app/lib\\features\\media\\data\\image_picker_adapter.dart",
+    "bytes": 2423,
+    "sha256": "B618392A0E05EB1734CD14EB6383E6D5A379FA702218E48BF7B9E6D9D64396A6"
+  },
+  {
+    "path": "app/lib\\features\\media\\data\\local_image_store.dart",
+    "bytes": 4650,
+    "sha256": "299C24FDDCA978F264FE3D01DD007AD252CB3D2BF776533899B2A9F40B1AF31C"
+  },
+  {
+    "path": "app/lib\\features\\media\\data\\media_licenses.dart",
+    "bytes": 442,
+    "sha256": "7B2D2F90D01EBC44A26C5C846AC264056CAC9D34F118B66F164856AC966182B8"
+  },
+  {
+    "path": "app/lib\\features\\media\\data\\media_picker_gate.dart",
+    "bytes": 241,
+    "sha256": "7D2A7CA0DCB2C3D69277166F9B7999A0F51E45C385318C83D1C2778FF98FEC54"
+  },
+  {
+    "path": "app/lib\\features\\media\\data\\media_repository.dart",
+    "bytes": 17219,
+    "sha256": "F06F15CFB0D949682E9EF08C212D550FF4F66794A3A1E4EA90D97A5997C11585"
+  },
+  {
+    "path": "app/lib\\features\\media\\data\\thumbnail_cache.dart",
+    "bytes": 13478,
+    "sha256": "70D7F8A6C89A772BF1E39D93FC088F3AE49B0CB8C82B16257F00326D4FB55246"
+  },
+  {
+    "path": "app/lib\\features\\media\\data\\video_cover_cache.dart",
+    "bytes": 5711,
+    "sha256": "D01AC97EBA7537BCEFEE348FF3435A7428EE03D18F895D69D358EB9C7BF3FF92"
+  },
+  {
+    "path": "app/lib\\features\\media\\data\\video_import_service.dart",
+    "bytes": 21574,
+    "sha256": "2B441FA9812DD11B6750505503470EE453DFBC50F285804A964C5FD9F9611ED4"
+  },
+  {
+    "path": "app/lib\\features\\media\\data\\video_platform.dart",
+    "bytes": 1852,
+    "sha256": "8B2349EAD20F480971EE79876BE6690585F8596D2ABFD5F142515114E9893C0B"
+  },
+  {
+    "path": "app/lib\\features\\media\\data\\video_playback_lease.dart",
+    "bytes": 3380,
+    "sha256": "E314A69E5F352323C9A1202792B97B3E86D7B4937E4EF67C9BE640B51D29D61E"
+  },
+  {
+    "path": "app/lib\\features\\media\\domain\\image_import_exception.dart",
+    "bytes": 294,
+    "sha256": "C907A70DC570A4F931C3E49ECED3CA7CABF2432E6197BFA97740D8781FCF4985"
+  },
+  {
+    "path": "app/lib\\features\\media\\domain\\image_media.dart",
+    "bytes": 1245,
+    "sha256": "7C4348EA7A7C0D0BDEE4AD1ECB2669B236AC32A9E2619564C9DF7C0BF660A9B4"
+  },
+  {
+    "path": "app/lib\\features\\media\\domain\\video_import_exception.dart",
+    "bytes": 207,
+    "sha256": "241775E1088F600209D21463DABB5E3B6C623948C5DA5724D9F9D01F05779EEF"
+  },
+  {
+    "path": "app/lib\\features\\media\\domain\\video_media.dart",
+    "bytes": 2977,
+    "sha256": "76994B7A504F1E7E6132EB5F6EAC3F0FF37267F0984B409AD8A9FB601ACCCA9C"
+  },
+  {
+    "path": "app/lib\\features\\media\\presentation\\event_photo_section.dart",
+    "bytes": 12695,
+    "sha256": "DE86F8FD4AC232D0CDCC970B428FCBA665CE59C34770ED9F0568D078691CAB69"
+  },
+  {
+    "path": "app/lib\\features\\media\\presentation\\event_video_section.dart",
+    "bytes": 8346,
+    "sha256": "8A6DE409F89A8A32E447672DC9F8E3AD8A1B12AA52D4AC368917EC2BE120BA76"
+  },
+  {
+    "path": "app/lib\\features\\media\\presentation\\photo_order_page.dart",
+    "bytes": 8490,
+    "sha256": "92278E191751A4E6E16F38507FB74294C2E15080079BEA4110F382F10B92EA76"
+  },
+  {
+    "path": "app/lib\\features\\media\\presentation\\photo_preview_page.dart",
+    "bytes": 7191,
+    "sha256": "994DA92EA423061D7A64443B7366198346300BDC80BFD75562C787DD0B554DA9"
+  },
+  {
+    "path": "app/lib\\features\\media\\presentation\\photo_thumbnail.dart",
+    "bytes": 9673,
+    "sha256": "07FB1F896D1780C817C06F847755A335354946470C810E59263786FE1AED2283"
+  },
+  {
+    "path": "app/lib\\features\\media\\presentation\\video_cover.dart",
+    "bytes": 4017,
+    "sha256": "AB0DF28F134F8A8BB45E8E2030F8C548F6A9A29493385643D88F80F97462A967"
+  },
+  {
+    "path": "app/lib\\features\\media\\presentation\\video_playback_page.dart",
+    "bytes": 9341,
+    "sha256": "05DDC7F776758ACA10731768D592CC947FAC559CAD6C0B71745D22D96679E49E"
+  },
+  {
+    "path": "app/lib\\features\\profile\\data\\local_record_repository.dart",
+    "bytes": 1342,
+    "sha256": "E1349B33FB0A10E262DB3437807637E7ABD0C2E1705477FD4B1D2D5617DBC1D9"
+  },
+  {
+    "path": "app/lib\\features\\profile\\data\\onboarding_store.dart",
+    "bytes": 712,
+    "sha256": "821584996C8764A6F0C7F638D72BAAF282C300B88B1F3E095AFEA2822BF612D1"
+  },
+  {
+    "path": "app/lib\\features\\profile\\domain\\local_record_summary.dart",
+    "bytes": 676,
+    "sha256": "AE32A180ACF466D0DFF740C13E7523185D613DF0DA41A23F4127674FF2FF5033"
+  },
+  {
+    "path": "app/lib\\features\\profile\\presentation\\authorization_page.dart",
+    "bytes": 15907,
+    "sha256": "B2FBFB4CE3679AF68318188AED343AD7CEB67BC9561EC2BC1EBD153496603BFC"
+  },
+  {
+    "path": "app/lib\\features\\profile\\presentation\\authorization_state.dart",
+    "bytes": 3678,
+    "sha256": "3567D13F197AA39FCEEA62E9E54250B2D1B32F9D0EF8CD6CDBDDC2D75621D228"
+  },
+  {
+    "path": "app/lib\\features\\profile\\presentation\\local_record_page.dart",
+    "bytes": 4381,
+    "sha256": "09E4F9160918C0CF3D22DBB6C3308A0F2338D78CC79ED4752FA8D5FE00E1FD15"
+  },
+  {
+    "path": "app/lib\\features\\profile\\presentation\\privacy_page.dart",
+    "bytes": 4248,
+    "sha256": "71FC4CFFC4B09E602B7ACDDF55107D11EE0941069CB61139BF6DD1FBC0869A9A"
+  },
+  {
+    "path": "app/lib\\features\\profile\\presentation\\profile_page.dart",
+    "bytes": 4633,
+    "sha256": "C6C112761489E60B12D35E2445DF2C900515D7B5DE0AC17D464335CC7F5FE01A"
+  },
+  {
+    "path": "app/lib\\features\\tracking\\data\\tracking_repository.dart",
+    "bytes": 8894,
+    "sha256": "89E3FA2EBD25168BABE382A006D74A767BF38A6A8AA024E14C3181A473E5485D"
+  },
+  {
+    "path": "app/lib\\main.dart",
+    "bytes": 3356,
+    "sha256": "EF14B23FF3C4F6DCA47F9AF56257F1AF5C8B2E41989AE09EC190D7334F73304D"
+  },
+  {
+    "path": "app/pubspec.lock",
+    "bytes": 21381,
+    "sha256": "43A9F07020661EBD0CF22DE6F82D166AF583FC2B9E2DBA66780203742E023F28"
+  },
+  {
+    "path": "app/pubspec.yaml",
+    "bytes": 872,
+    "sha256": "11527093AB79C600E1BD0F9B0F85BF8DB55120E0A4B3F37338282D5DDF6AB6EB"
+  },
+  {
+    "path": "app/test/e03_latest_journal_fix_test.dart",
+    "bytes": 9109,
+    "sha256": "3BF819404E49668F124FDA5112D866D39B10AAF98D38B0BDCF93C5BBF9E72F08"
+  },
+  {
+    "path": "app/test\\a02_u1_test.dart",
+    "bytes": 28155,
+    "sha256": "7FDF35AE8B6DA4EA778AC3757974E87CE885F423E54B559A082DB0B7E782DA1A"
+  },
+  {
+    "path": "app/test\\a02_u2_test.dart",
+    "bytes": 30712,
+    "sha256": "6251D3605CE73AFFEB5BBB742A600835E4948A6597103DB36A9B77D28D501016"
+  },
+  {
+    "path": "app/test\\a02_u3_test.dart",
+    "bytes": 24621,
+    "sha256": "BF6CE5C7A94B9B0E64C7417331A57222C132FA9D38790E7BA3DC075410A87A01"
+  },
+  {
+    "path": "app/test\\app_test.dart",
+    "bytes": 10196,
+    "sha256": "7176372B34B2AA58BBEC320197CAF33F0E48851C5F1814C1F63E06B2CD62A90A"
+  },
+  {
+    "path": "app/test\\c07_test.dart",
+    "bytes": 28131,
+    "sha256": "161017E4525FC9ECC0962BEF9B3EC784D0296EC51E62D59B329604E4936688D5"
+  },
+  {
+    "path": "app/test\\database_test.dart",
+    "bytes": 25846,
+    "sha256": "00C21AEE3BD7BEA3437590E45E1675CCCD3C6E3C1C0D6639B2903B8478761BD4"
+  },
+  {
+    "path": "app/test\\e01_media_test.dart",
+    "bytes": 30424,
+    "sha256": "334E9C86EDAAD5B9554F56D3C81D22CF2C176DB2FC72E973CD353272347CDF90"
+  },
+  {
+    "path": "app/test\\e01_page_test.dart",
+    "bytes": 27295,
+    "sha256": "DFD8840F0C9A8A5C11939C721108ED18383F94733606E60D6A397EDF6BB359AC"
+  },
+  {
+    "path": "app/test\\e02_fix_test.dart",
+    "bytes": 15916,
+    "sha256": "B55EF5B74944C01DB696CDA48F17B8EF0C8A454D030E755AE1D26A22C70A7111"
+  },
+  {
+    "path": "app/test\\e02_media_test.dart",
+    "bytes": 13535,
+    "sha256": "5104ABFC3F9BFF0C40E1BAC11E20340F3CA55769520E99056EE41C119F12EC16"
+  },
+  {
+    "path": "app/test\\e02_page_test.dart",
+    "bytes": 20067,
+    "sha256": "5D54E3571BFDA97C646FE55469FB01E27BB145A0876A2000E8B0923F6DDE76BF"
+  },
+  {
+    "path": "app/test\\e02_rotation_test.dart",
+    "bytes": 15070,
+    "sha256": "361C4181185D303CCB8E33C809833AC40927CDF3D2F4DAC2B696F24EA28B7D64"
+  },
+  {
+    "path": "app/test\\e03_dispose_timeout_test.dart",
+    "bytes": 1746,
+    "sha256": "B77940661FF06E827D3581096FBC28542A1A7F9E2F32E2F8D780FE926CBE5362"
+  },
+  {
+    "path": "app/test\\e03_init_release_failure_test.dart",
+    "bytes": 1353,
+    "sha256": "BE70713EF9146C892B271384617C5786C3DF6730802202FD155EE3A7BA4E4CA1"
+  },
+  {
+    "path": "app/test\\e03_media_test.dart",
+    "bytes": 24687,
+    "sha256": "67A4B16078483FF5263F83B5A5395718002BC98EF32D98B23781B6D603C9D87A"
+  },
+  {
+    "path": "app/test\\e03_page_test.dart",
+    "bytes": 3763,
+    "sha256": "BC26FF22FEC11F389BCCF08C00B2D81AF0213C8D51051AAE28A692D293AB88F9"
+  },
+  {
+    "path": "app/test\\e03_platform_create_failure_test.dart",
+    "bytes": 3443,
+    "sha256": "282416493B9D3526A1F4365702B4E6BED6F430E4DCD440222EE803A7D78E4C15"
+  },
+  {
+    "path": "app/test\\e03_playback_test.dart",
+    "bytes": 13059,
+    "sha256": "06CA2AD35BD9F0242CF141E165DF738EC0BBBC1485DBCD0D1F3D30EB12067547"
+  },
+  {
+    "path": "app/test\\e03_recovery_fix_test.dart",
+    "bytes": 8803,
+    "sha256": "EFB1DB71B3F448F2CF3FC3B81E28529C2E14F7F71536AC011BB27FE2191D74C9"
+  },
+  {
+    "path": "app/test\\e03_release_failure_test.dart",
+    "bytes": 1259,
+    "sha256": "EB462BCFB2090B7AC64A1AD23AC1130D82B976D6820E04F1B2B4C0D246B2C3A0"
+  },
+  {
+    "path": "app/test\\map_page_test.dart",
+    "bytes": 15551,
+    "sha256": "BEBD8670C11F0AB44A191D77ED3A1856F043521146DBFF074A4AB1AEE2A1EE93"
+  },
+  {
+    "path": "app/test\\place_event_app_test.dart",
+    "bytes": 25757,
+    "sha256": "CE89C83265E062B0EA8060EF27E227D68822C9F3288F12F984BCA977CC9993F6"
+  },
+  {
+    "path": "app/test\\place_event_repository_test.dart",
+    "bytes": 21843,
+    "sha256": "94B79075CE630513CEFF5F27143863BEDAC8BA7511C1A9425A8E90D63E2F1406"
+  },
+  {
+    "path": "app/test\\support\\a02_u1_preview.dart",
+    "bytes": 9833,
+    "sha256": "A4EA9A85DD74F8E23A28D8D9D62FD70663D69BA4D33A54CED83F26B19CEABEAF"
+  },
+  {
+    "path": "app/test\\support\\a02_u2_preview.dart",
+    "bytes": 12168,
+    "sha256": "88701959E953FE452617821CB3A707EBB7735D9DCC27157827117694C4414921"
+  },
+  {
+    "path": "app/test\\support\\a02_u3_first_use_preview.dart",
+    "bytes": 7517,
+    "sha256": "F697BEA1385DC45E2CD74DA26E7FDC36254883DE4FCB02F3305DF531D69419C8"
+  },
+  {
+    "path": "app/test\\support\\a02_u3_preview.dart",
+    "bytes": 12521,
+    "sha256": "1A8BD7AA9F7B1CB99F4E9774BFCB4EA3861C43A843D7FDEBE2B785A615431BCA"
+  },
+  {
+    "path": "app/test\\support\\e01_android_preview.dart",
+    "bytes": 4913,
+    "sha256": "36E4EBE190D9A3C0CBB1E6C4D833AB073914D9EFA545B8A997799209FC22BCDA"
+  },
+  {
+    "path": "app/test\\support\\e01_preview.dart",
+    "bytes": 17506,
+    "sha256": "12D52693281F45CA80D2BC2EAD7A003494A032878A72B68812738DD9561F492C"
+  },
+  {
+    "path": "app/test\\support\\e02_android_preview.dart",
+    "bytes": 5143,
+    "sha256": "AA8EC14A3DDAB9CB3E0EC9259BEE508F2AE30A01B45F2AC9951A63A3E2360E8D"
+  },
+  {
+    "path": "app/test\\support\\e02_fixture.dart",
+    "bytes": 3811,
+    "sha256": "EE66D9A21ADB0D0548BBA27A662023FDC40DDE685775FC7974FD48F56B550E12"
+  },
+  {
+    "path": "app/test\\support\\e02_preview.dart",
+    "bytes": 23594,
+    "sha256": "18DB98360D2B0722F96902334A5F97F6277385491F68A3C26F006430405411F2"
+  },
+  {
+    "path": "app/test\\support\\e03_android_preview.dart",
+    "bytes": 9587,
+    "sha256": "0A3D82F08FC2EBA8854BC09E4D9B447C89E5737050732639DCD9F9EAEA24B3F6"
+  },
+  {
+    "path": "app/test\\support\\e03_fixture.dart",
+    "bytes": 2607,
+    "sha256": "10C4BF0F926A67FDD94F747C24B71028561F35F136302AA7333AF470B07C1953"
+  },
+  {
+    "path": "app/test\\support\\e03_preview.dart",
+    "bytes": 11386,
+    "sha256": "9E397A62A723AAA1A4B069A4A75969684469749468ADDF0DBC46760171B3037E"
+  },
+  {
+    "path": "app/test\\tracking_recovery_test.dart",
+    "bytes": 19254,
+    "sha256": "215C65F9822EAD42A675446598F84A48F9FD13533058E2F9AE518465E21F91ED"
+  },
+  {
+    "path": "app/test\\tracking_repository_test.dart",
+    "bytes": 5260,
+    "sha256": "D84D2D4B2C0243E37B17F45FE8CA0290EA8604AE569AB9A1F5BD5C90C3E7CC7D"
+  },
+  {
+    "path": "conductor/tech-stack.md",
+    "bytes": 4642,
+    "sha256": "3930A55A16CEFC530B38B97EC6C8532E9E6DFCE6E090B19486567FA755D36AA3"
+  },
+  {
+    "path": "conductor/tracks.md",
+    "bytes": 19466,
+    "sha256": "AF09A6C1ABC66853BAE9957C4C07EEC8C25728EFAA5B33C264ED33C2515E7902"
+  },
+  {
+    "path": "docs/agent-handoff.md",
+    "bytes": 18381,
+    "sha256": "BC0CA3C8FE9180F456DF3CEC235E30A7771EB4E6D1C382622EF9A748D4D848AF"
+  },
+  {
+    "path": "docs/open-source.md",
+    "bytes": 13057,
+    "sha256": "BAA42F00A55357E97B7F740771B782CD087557B1F54B38AC3415A44ED807E53D"
+  },
+  {
+    "path": "docs/qa/e01-main-review-probes.dart",
+    "bytes": 7913,
+    "sha256": "63A2C0A485C63F46F56B2A529793FE63A8BC2DE3B8ACAE409C1E6BE7513D1E54"
+  },
+  {
+    "path": "docs/qa/e02-fix-review-probes.dart",
+    "bytes": 5660,
+    "sha256": "00BAE9C93D6CA07141DE249B87521502A5F3FCD7078637C2F0425C00079F93F5"
+  },
+  {
+    "path": "docs/qa/e02-review-probes.dart",
+    "bytes": 8204,
+    "sha256": "87AEA4F992CA6A16FE2F6A27E22DF24DEFBC070B22541275F268AD989735FF36"
+  },
+  {
+    "path": "docs/qa/E02/probes/a02-u1-compatible-probes.dart",
+    "bytes": 4359,
+    "sha256": "1B6540FBBD0EB39B51E2E3030B902EAD780B8ACB93948A8651399A1903624123"
+  },
+  {
+    "path": "docs/qa/E03-checks.md",
+    "bytes": 23818,
+    "sha256": "629FE1CFE58BA44BE596ECA06BBA80D053EF1F824CAAC0F1A0BBFBAE7B6BAFED"
+  },
+  {
+    "path": "docs/qa/E03-fix-checks.md",
+    "bytes": 13721,
+    "sha256": "2F88487F96FAE9CF62D4BD9A90CAD8500CA3A74434C67AD580C36892913CE66F"
+  },
+  {
+    "path": "docs/qa/E03-fix-review.md",
+    "bytes": 9201,
+    "sha256": "6831E45ECBB81C2E8E04840FCFA4B0B02F7C694C3AC50FBF7F814FFBA48FC6DF"
+  },
+  {
+    "path": "docs/qa/E03-journal-fix-checks.md",
+    "bytes": 9706,
+    "sha256": "26A8E21C736E17E2C36EDA5B61836ECE1612833BDF439FA9120E6ADE352C25E9"
+  },
+  {
+    "path": "docs/qa/E03-review.md",
+    "bytes": 11572,
+    "sha256": "7B589FD9DE73F2BA2D78C3C2EA62A6FBA4E519BF7FEA32CB6E11E2E1257B8A12"
+  },
+  {
+    "path": "docs/qa/E03/build-android-qa.ps1",
+    "bytes": 2925,
+    "sha256": "FA0935A17B40835038AE05D76786C7C3DA1BE6A3CC608B4BC363765A6A6B95E8"
+  },
+  {
+    "path": "docs/qa/E03/fix-20261013\\android-evidence.py",
+    "bytes": 2079,
+    "sha256": "317D05FF8E0940E9DB18D6E6A599008DE28B343B34FDD57D7E6F1A541B2F3145"
+  },
+  {
+    "path": "docs/qa/E03/fix-20261013\\audit-delivery.py",
+    "bytes": 4570,
+    "sha256": "31AC3BE9F063199D388CB4B47110E32FC0E948A17F7352217DBDB93CC5C9E8F6"
+  },
+  {
+    "path": "docs/qa/E03/fix-20261013\\device-audit.py",
+    "bytes": 4274,
+    "sha256": "2CC55E2B77C087A5B12041AF65D60724156BC2520575D16D666CD2BF7632C79B"
+  },
+  {
+    "path": "docs/qa/E03/fix-20261013\\freeze-delivery.ps1",
+    "bytes": 4102,
+    "sha256": "D4DA32B6CA74C42BFEF6CD667D2EA24910128E18D2EA249CFF9DEF7CE783FEDB"
+  },
+  {
+    "path": "docs/qa/E03/fix-20261013\\play-smoke.py",
+    "bytes": 1253,
+    "sha256": "C424433FEDF7238CD2D3ED03F5A2723B6CBD4936038E0FE3834BE2D90D78547F"
+  },
+  {
+    "path": "docs/qa/E03/fix-20261013\\run-probes.ps1",
+    "bytes": 2061,
+    "sha256": "DD156ABFD9DAF1532A4A7BB91B3022684C63956B7730643CC71452B7E86D9FF4"
+  },
+  {
+    "path": "docs/qa/E03/fix-20261013\\save-baseline.ps1",
+    "bytes": 2601,
+    "sha256": "3D649957B7E4D10A75D4996C1C3BF2FAC0ECE6AFEE7CF86A6B4C550E26F36F4D"
+  },
+  {
+    "path": "docs/qa/E03/fix-review-20261014\\audit-review.py",
+    "bytes": 6350,
+    "sha256": "FDD500490C19C44EACF6B39268DFC23C9387935B78E0AF738A28521E5C9D761E"
+  },
+  {
+    "path": "docs/qa/E03/fix-review-20261014\\e03-latest-journal-probes.dart",
+    "bytes": 4519,
+    "sha256": "2F4BC312F064E59C0B17C3C63648B687DDF08DF0EE558E628609EA10DC0961A6"
+  },
+  {
+    "path": "docs/qa/E03/fix-review-20261014\\run-probes.ps1",
+    "bytes": 2442,
+    "sha256": "55CF08DB4A14D22B7AAEE0A67BB7F7641FB6DFC336F30069ADD5C55669C82C76"
+  },
+  {
+    "path": "docs/qa/E03/journal-fix-20261014\\audit-delivery.py",
+    "bytes": 3955,
+    "sha256": "99E52038CA72566512FF161DFBFA97902FCFA25B4825F3B7ED7CEF701F6E0F60"
+  },
+  {
+    "path": "docs/qa/E03/journal-fix-20261014\\device-audit.py",
+    "bytes": 3236,
+    "sha256": "F4663DFD2CB4A0AC501D4F99AEDB7A22F824B049D827E251B6CD0631436A1B29"
+  },
+  {
+    "path": "docs/qa/E03/journal-fix-20261014\\freeze-delivery.ps1",
+    "bytes": 3398,
+    "sha256": "45980BC0D7A1617272CD7D68F38045EF034BD91D99003D740F29F70484A3740B"
+  },
+  {
+    "path": "docs/qa/E03/journal-fix-20261014\\run-probes.ps1",
+    "bytes": 2245,
+    "sha256": "E4B01494DB6173C1102FF112811041D372D35ACF7AEDD8AF0F627F504A534CB2"
+  },
+  {
+    "path": "docs/qa/E03/journal-fix-20261014\\save-baseline.ps1",
+    "bytes": 2397,
+    "sha256": "2B4E00535738048384A0F0E783919E39D0D007D11002A57D852CA59772790F99"
+  },
+  {
+    "path": "docs/qa/E03/review-20261013\\e03-main-create-failure-probe.dart",
+    "bytes": 3397,
+    "sha256": "667A15B95F2E98B1A26A7ECAC1293A276DE443DD70DE9C0C1C91F701EFE9EF4C"
+  },
+  {
+    "path": "docs/qa/E03/review-20261013\\e03-main-recovery-probes-initial.dart",
+    "bytes": 5046,
+    "sha256": "19052A2B467D3120E8D3ED3CDEB40DB790F8AE3C91925A65AD78E43B0D8C1F2F"
+  },
+  {
+    "path": "docs/qa/E03/review-20261013\\e03-main-recovery-probes.dart",
+    "bytes": 5482,
+    "sha256": "E3EAADA323DC9EA747EDB6A10A1373D08C94BBA1744BE730B0DCF1549D4EA8B2"
+  },
+  {
+    "path": "docs/qa/E03/review-20261013\\run-review-probes.ps1",
+    "bytes": 2620,
+    "sha256": "6749D1D9273EF01440BD7516D08626C462514B3905AA791E10D313D2A3226C0E"
+  },
+  {
+    "path": "scripts/app.ps1",
+    "bytes": 1368,
+    "sha256": "CB553AF8313A92CB54FF993714EBB1E5050A3F75C1720AF8E59E0AE0D8F225A2"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "size": "Physical size: 1080x2400",
+  "density": "Physical density: 420",
+  "fontScale": "1.0",
+  "android": "15",
+  "sdk": "35",
+  "model": "sdk_gphone64_x86_64",
+  "rotation": "0",
+  "autoRotate": "1",
+  "packageBefore": ""
+}

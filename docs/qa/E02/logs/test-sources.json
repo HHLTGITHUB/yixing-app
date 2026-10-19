@@ -1,0 +1,42 @@
+[
+  {
+    "path": "C:\\Users\\xuxuelin\\AppData\\Local\\Temp\\yixing-e02-visual-cf2892e9/source-0.png",
+    "size": [
+      1600,
+      1200
+    ],
+    "bytes": 46132,
+    "source": "本入口 Canvas 自绘测试图 0，无第三方图片",
+    "sha256": "44b8abd7601273528e1a9b3348895fcac4c6d1dd37fe387af1259505fccaff10"
+  },
+  {
+    "path": "C:\\Users\\xuxuelin\\AppData\\Local\\Temp\\yixing-e02-visual-cf2892e9/source-1.png",
+    "size": [
+      1600,
+      1200
+    ],
+    "bytes": 47026,
+    "source": "本入口 Canvas 自绘测试图 1，无第三方图片",
+    "sha256": "2f1a61cc4b9efe0f1368a5dc88946caa87cfd707379cc376a49f44fa54e4afab"
+  },
+  {
+    "path": "C:\\Users\\xuxuelin\\AppData\\Local\\Temp\\yixing-e02-visual-cf2892e9/source-2.png",
+    "size": [
+      1600,
+      1200
+    ],
+    "bytes": 46710,
+    "source": "本入口 Canvas 自绘测试图 2，无第三方图片",
+    "sha256": "bebeb4ac5ee1b1633d33153ff93ab01399b3edb0facca799756963e02fad31b6"
+  },
+  {
+    "path": "C:\\Users\\xuxuelin\\AppData\\Local\\Temp\\yixing-e02-visual-cf2892e9/source-3.png",
+    "size": [
+      1600,
+      1200
+    ],
+    "bytes": 45962,
+    "source": "本入口 Canvas 自绘测试图 3，无第三方图片",
+    "sha256": "180cfdbb1a3e305463aff272b88fca1d4f41eaf05acd01d0faee053e93721df5"
+  }
+]

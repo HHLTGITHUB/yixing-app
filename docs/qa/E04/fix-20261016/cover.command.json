@@ -1,0 +1,12 @@
+{
+  "cwd": "D:\\yixing-app\\app",
+  "command": [
+    "D:/yixing-tools/flutter/bin/flutter.bat",
+    "--no-version-check",
+    "test",
+    "--concurrency=1",
+    "--reporter",
+    "expanded",
+    "D:\\yixing-app\\docs\\qa\\E04\\review-20261015\\cover_return_test.dart"
+  ]
+}

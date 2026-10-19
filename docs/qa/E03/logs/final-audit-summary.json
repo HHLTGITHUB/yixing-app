@@ -1,0 +1,12 @@
+{
+  "changedCount": 25,
+  "missingCount": 0,
+  "oldTests": 17,
+  "unexpectedOldTestChanges": [],
+  "fixedSourceMismatch": [],
+  "apkPathsMatch": true,
+  "installedMatches": true,
+  "validWindows": 17,
+  "validAndroid": 78,
+  "invalidAttempts": 0
+}

@@ -1,0 +1,9 @@
+{
+  "command": "pwsh -NoProfile -File .\\scripts\\app.ps1 -Action apk",
+  "exit_code": 0,
+  "apk": "D:\\yixing-app\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+  "bytes": 255534760,
+  "sha256": "6ab3fe1d56cc187d3fbaa75447eb31ce8b2177772703a3e2b676a5f7322c98da",
+  "installed": false,
+  "device_operations": "未验证，无连接设备"
+}

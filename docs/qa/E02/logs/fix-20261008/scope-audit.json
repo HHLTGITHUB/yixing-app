@@ -1,0 +1,32 @@
+{
+  "baselineFiles": 158,
+  "changedOriginals": [
+    "开发计划.md",
+    "app/lib\\features\\journeys\\presentation\\place_timeline_page.dart",
+    "app/lib\\features\\media\\data\\thumbnail_cache.dart",
+    "app/lib\\features\\media\\presentation\\photo_preview_page.dart",
+    "app/lib\\features\\media\\presentation\\photo_thumbnail.dart",
+    "conductor/tracks.md",
+    "docs/qa/E02-checks.md"
+  ],
+  "missingOriginals": [],
+  "originalTestFiles": 15,
+  "originalTestsUnchanged": true,
+  "originalReviewUnchanged": true,
+  "originalProbesUnchanged": true,
+  "artifacts": [
+    {
+      "kind": "production",
+      "fixedMatch": true,
+      "workspaceMatch": true
+    },
+    {
+      "kind": "isolated-qa",
+      "fixedMatch": true,
+      "workspaceMatch": true
+    }
+  ],
+  "sourceDifferenceAfterBuild": [],
+  "sourceCount": 71,
+  "temporaryProbes": []
+}

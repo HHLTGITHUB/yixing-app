@@ -1,0 +1,452 @@
+[
+  {
+    "path": "docs/qa/E04/fix-20261015/adapted.command.json",
+    "bytes": 558,
+    "sha256": "1a42075f98ef5107fc0d35a840f4cd526ec9b003c1dcec201eb33364ab193e4d"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/adapted.exit.txt",
+    "bytes": 1,
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/adapted.log",
+    "bytes": 3954,
+    "sha256": "c7a5e5e2c8a2562148a15cfb3fae51720fcc3b974eb7137a0a01a96584ff304b"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/adb-devices.command.json",
+    "bytes": 138,
+    "sha256": "8524f0ef574342f0b680f2be313bb9733c6e05020b256ed09df787855016c3e7"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/adb-devices.exit.txt",
+    "bytes": 1,
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/adb-devices.log",
+    "bytes": 28,
+    "sha256": "bbfcc7239a6f1be3544814ebdc6bcc9b66bf5b1f0b03baa3340808f19265a630"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/apks.json",
+    "bytes": 610,
+    "sha256": "e13ed8f50702ccc453121684f5a8c7687ae993ed37f2fdb21e457e62ded4b7ef"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/audit.json",
+    "bytes": 7315,
+    "sha256": "71e7a30e70f6b2908bfa0ff2e0ffffd167cddea5785ba87eb5ebfcca92142edf"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/build-android-qa.ps1",
+    "bytes": 2403,
+    "sha256": "a66f4b372306553525ed90c253c22e181d948e0f60be276fc30a2e1c4011ad2b"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/cover-after.command.json",
+    "bytes": 284,
+    "sha256": "ac55436ed0671632be5814e813bc9b0cfb68ac9e812fa37b2270d978eb2cdaf6"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/cover-after.exit.txt",
+    "bytes": 1,
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/cover-after.log",
+    "bytes": 378,
+    "sha256": "cad487562418ac88a1bec438454703c2f475b2e937c7e4f37936b167b4e71f9e"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/cover-before.command.json",
+    "bytes": 284,
+    "sha256": "ac55436ed0671632be5814e813bc9b0cfb68ac9e812fa37b2270d978eb2cdaf6"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/cover-before.exit.txt",
+    "bytes": 1,
+    "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/cover-before.log",
+    "bytes": 2222,
+    "sha256": "2c28f53b82b5b17b286df16851bd6edb5293778443259f819ab552c2bcce4332"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/cover-regressions.command.json",
+    "bytes": 246,
+    "sha256": "261fb63f8e2d0937148fd23d8b34da716db123509e212fac2ada37f57a54993a"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/cover-regressions.exit.txt",
+    "bytes": 1,
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/cover-regressions.log",
+    "bytes": 753,
+    "sha256": "bfa68dbd09783fee8756bbc9f2f0981d869564225665ea0af87cbf005402d6bd"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/cover-tests-initial.dart",
+    "bytes": 8300,
+    "sha256": "5f9a522ccc498d832f1166d01a3e863e5dd84ac3ec316d1c3944ed1d93d5f16d"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/default-check-first.command.json",
+    "bytes": 169,
+    "sha256": "8095e8b3de1c1f9bdcaf34f8a8245c705db0eeaa1f72c213374b996f93e65cce"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/default-check-first.exit.txt",
+    "bytes": 1,
+    "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/default-check-first.log",
+    "bytes": 1902,
+    "sha256": "ebe7755e1caf25bd64fb89cd33011c93e7ddfc5df68fd7d43c420dadfd619e5a"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/default-check-second.command.json",
+    "bytes": 169,
+    "sha256": "8095e8b3de1c1f9bdcaf34f8a8245c705db0eeaa1f72c213374b996f93e65cce"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/default-check-second.exit.txt",
+    "bytes": 1,
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/default-check-second.log",
+    "bytes": 56093,
+    "sha256": "d98f06cf10bee26576bb3c97c01b2c4d751a5dbed5939faded2aba0da6075875"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/diff-check.command.json",
+    "bytes": 93,
+    "sha256": "b3cea5e2dd1fba71003b4f9ae39b2d66f008e48659c161f549663e49b8cb84b5"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/diff-check.exit.txt",
+    "bytes": 1,
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/diff-check.log",
+    "bytes": 3126,
+    "sha256": "bbb605a65ebfa88b43d885ca7b65edf3795451890a9a286da5be1c59e76382de"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/first.command.json",
+    "bytes": 396,
+    "sha256": "8c8ad62c8d2e281aa123670f4c24056c4abcd5e5161c6b88a28e83e39cda3a92"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/first.exit.txt",
+    "bytes": 1,
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/first.log",
+    "bytes": 1664,
+    "sha256": "12a9cd2e1c8e764ee8251458419df97e509e8bd3f87a1cd289cab536cdfe2f4b"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/formal-apk.command.json",
+    "bytes": 167,
+    "sha256": "037b5974b111df185b5147af3e3f21b71c8b1ea5b2367805a9b7cb1320289e1a"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/formal-apk.exit.txt",
+    "bytes": 1,
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/formal-apk.log",
+    "bytes": 1448,
+    "sha256": "0513158abdfbe030401fb0ffdd8c7ad242296d6a50193a5d9844289b42703d03"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/freeze.py",
+    "bytes": 7523,
+    "sha256": "79d5b5616b0bd4459b43d8df71b8ed7a0d01161b3f4db79fe90439a06b9b5ae9"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/git-status-after.txt",
+    "bytes": 5073,
+    "sha256": "acb169ecbacde75fc9e104367ce65e6f6bee28befd585488600cbfde4d6b3ae2"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/handoff.md",
+    "bytes": 4399,
+    "sha256": "5541bfc6de58fbc2e2821ba09bc4a1c8c84e3fe24432246de0be44300d294b1e"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/independent.command.json",
+    "bytes": 283,
+    "sha256": "c4dc1b08406a384ae3973085bcff523c4df975d31a609bc20aa5c35c8f34de29"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/independent.exit.txt",
+    "bytes": 1,
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/independent.log",
+    "bytes": 638,
+    "sha256": "75088ecde8fb709bfd1ce98c639c9b76dbba3bdc153b568c3824ab556114742f"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/isolated-apk.command.json",
+    "bytes": 172,
+    "sha256": "8247fed320fb880b05781ce1bbe4cc63adca1d55cb68006b6099b1ad565b277d"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/isolated-apk.exit.txt",
+    "bytes": 1,
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/isolated-apk.log",
+    "bytes": 1448,
+    "sha256": "ad0481149b09707cd3c188896716160a0f657ce5a16b2bd81dc90a966297ef89"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/isolated-source-comparison.json",
+    "bytes": 17536,
+    "sha256": "04da503e9f5b533ea1e5f1f3ae5ad9428b73bf4af9f0d15c44eec982f50c8c73"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/latest.command.json",
+    "bytes": 299,
+    "sha256": "b056ddf4697b29737a81a6e841ba6f7da80c76cb55d8a44dc241a9918c216678"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/latest.exit.txt",
+    "bytes": 1,
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/latest.log",
+    "bytes": 1208,
+    "sha256": "51b2f260e52dc8bc1c243738485ef0d2f7aad3971dad3c42943f22b39e2f3a24"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/original.command.json",
+    "bytes": 565,
+    "sha256": "c85ce37b7cb278cad99fce4bc6d1d45cdf59117119a07351f9d3b40db5e2467f"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/original.exit.txt",
+    "bytes": 1,
+    "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/original.log",
+    "bytes": 8106,
+    "sha256": "9e038b9f3737e1b4d1d494fdb0ff29196d79091bcd733b3b022bb87b44a9753b"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/plan.md",
+    "bytes": 3402,
+    "sha256": "aa6696338363d237ef0afacbb4a80a756db9d07f5e4547ba95008ecc5b9a30b0"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/preview-initial.dart",
+    "bytes": 11485,
+    "sha256": "7ea3f89cf5093a3a7eee32a8f4174987f3fe18a9acbd48c8a9d96336ff04510c"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/probe-source-hashes.json",
+    "bytes": 2357,
+    "sha256": "baab28427094c6408a427e8f803de48c17368e6773c2abff59213d9052e1ff14"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/production-change.diff",
+    "bytes": 642,
+    "sha256": "39907c8fca8993a420fc05861198df65bca737aa33e2ceccb5fd1874b249abe2"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/run.py",
+    "bytes": 5819,
+    "sha256": "c3be1fc0ee14a9695d44be02214154267e9266bb71d498604ded18b9724abbd1"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/screenshots.json",
+    "bytes": 5731,
+    "sha256": "59b03308c74772654528e13b5b7bbf2f73ecf923060cb0dc552d438ae7cf2894"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/sources.json",
+    "bytes": 40206,
+    "sha256": "701d06a58d339209e288ee0f586caf5897a97fdb7cf35db5425ec98ad79cad9f"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/targeted-first.command.json",
+    "bytes": 399,
+    "sha256": "97fffd5ccbdcfaac093a99be95ed3ea8fa1c5cc7d5298dc792bd2bad96560135"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/targeted-first.exit.txt",
+    "bytes": 1,
+    "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/targeted-first.log",
+    "bytes": 9703,
+    "sha256": "c473c1bfcb0422133a4fcb57a525059565ff0094ff06c9f14ae62eac67b3de78"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/update-status.py",
+    "bytes": 3892,
+    "sha256": "6d3d393cc74ec52bd2047cda03d905adcfef1eadcb902f2a29c6c7919aaa43c4"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/visual-review.md",
+    "bytes": 2043,
+    "sha256": "84bb5684ebd5485cc53bfb6c2bbe8d7f2b2eb27d56e1743514bfbe3a9b248056"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/evidence.json",
+    "bytes": 6360,
+    "sha256": "89d4b0d1b01217420a614b5aa256bcca587d693cd6becacc4a7a2ced71a74bab"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-normal-360-800-1.3.png",
+    "bytes": 45969,
+    "sha256": "e2b427a4d32b4f3609572841e97f1db554e8e0b5d65b445c251ba5957b70f95c"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-normal-390-844-1.0.png",
+    "bytes": 43039,
+    "sha256": "de2572aecb3395663c2be318b530271f8e9eccb6895e96e8bd96ed5d24cd145b"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-refresh-missing-360-800-1.3.png",
+    "bytes": 46956,
+    "sha256": "99e4e27fbe97606faea7b73cd7b8586ac0a8c0668f131bd5ca0d06a903a5ae82"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-refresh-missing-390-844-1.0.png",
+    "bytes": 43954,
+    "sha256": "63c70f2b4b9acb19b66ecb9499aeda2404e88eaacd7a689fe6abdf159da8601e"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-retry-restored-360-800-1.3.png",
+    "bytes": 45969,
+    "sha256": "e2b427a4d32b4f3609572841e97f1db554e8e0b5d65b445c251ba5957b70f95c"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-retry-restored-390-844-1.0.png",
+    "bytes": 43039,
+    "sha256": "de2572aecb3395663c2be318b530271f8e9eccb6895e96e8bd96ed5d24cd145b"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-return-missing-360-800-1.3.png",
+    "bytes": 46956,
+    "sha256": "99e4e27fbe97606faea7b73cd7b8586ac0a8c0668f131bd5ca0d06a903a5ae82"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-return-missing-390-844-1.0.png",
+    "bytes": 43954,
+    "sha256": "63c70f2b4b9acb19b66ecb9499aeda2404e88eaacd7a689fe6abdf159da8601e"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-return-no-cache-360-800-1.3.png",
+    "bytes": 43807,
+    "sha256": "10e54d6e85df2ad104ab7602d8d18304d805364a8d62c00ac96d6c38e02770b2"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-return-no-cache-390-844-1.0.png",
+    "bytes": 39971,
+    "sha256": "88f39aa40b2662521d34a7ca5292f5c7d3a3d5e7e6246c5040ef9f66ef8d8cb9"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-return-restored-360-800-1.3.png",
+    "bytes": 45969,
+    "sha256": "e2b427a4d32b4f3609572841e97f1db554e8e0b5d65b445c251ba5957b70f95c"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-return-restored-390-844-1.0.png",
+    "bytes": 43039,
+    "sha256": "de2572aecb3395663c2be318b530271f8e9eccb6895e96e8bd96ed5d24cd145b"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/home-normal-360-800-1.3.png",
+    "bytes": 55183,
+    "sha256": "ea58e8c654e56a39ea996b33ba5567981c3ef9e88964188ed3dc7c821396d9cc"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/home-normal-390-844-1.0.png",
+    "bytes": 56166,
+    "sha256": "c09c6c0d91a16a40b224ff217c33eb0f03f5646c12759864619c785336a5e3ef"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/home-return-missing-360-800-1.3.png",
+    "bytes": 55651,
+    "sha256": "8d5dd937e479d4ea5929bffb1b0f46c8c64e80fb962ab62bf949ca7bbf49c2c3"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/home-return-missing-390-844-1.0.png",
+    "bytes": 56966,
+    "sha256": "5fe8c7cdfc5f59aa1122db011f06edb621981e44b7b1a440ba389813519fa406"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/home-return-restored-360-800-1.3.png",
+    "bytes": 55183,
+    "sha256": "ea58e8c654e56a39ea996b33ba5567981c3ef9e88964188ed3dc7c821396d9cc"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/home-return-restored-390-844-1.0.png",
+    "bytes": 56166,
+    "sha256": "c09c6c0d91a16a40b224ff217c33eb0f03f5646c12759864619c785336a5e3ef"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/journal-normal-360-800-1.3.png",
+    "bytes": 57275,
+    "sha256": "3d2389eb92f787edd7a77fd9cfb7bf74ff331233f2469b087fdabbd02185501d"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/journal-normal-390-844-1.0.png",
+    "bytes": 50340,
+    "sha256": "93e2cc5875a59699fb9a7bf18a2652986c818e76e515323c6c177e61925ca6e3"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/journal-return-missing-360-800-1.3.png",
+    "bytes": 58063,
+    "sha256": "aa29a05365a61885fd9522f6190711fa45440c9960254bc3b89b0d87a57e97b5"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/journal-return-missing-390-844-1.0.png",
+    "bytes": 51021,
+    "sha256": "141ac424a71b344469c4bb7d335c22604870dc71476e522dadb40a78b9ff7d86"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/journal-return-restored-360-800-1.3.png",
+    "bytes": 57275,
+    "sha256": "3d2389eb92f787edd7a77fd9cfb7bf74ff331233f2469b087fdabbd02185501d"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/journal-return-restored-390-844-1.0.png",
+    "bytes": 50340,
+    "sha256": "93e2cc5875a59699fb9a7bf18a2652986c818e76e515323c6c177e61925ca6e3"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows-preview.command.json",
+    "bytes": 330,
+    "sha256": "63429b0c63b061d9cc212960a083bd26313102bd779fa4d8fa89034447039e6d"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows-preview.exit.txt",
+    "bytes": 1,
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows-preview.log",
+    "bytes": 695,
+    "sha256": "bd1e6cee572d93b01aa1685a6b82da0988e4b80d71b0cd6df9694b47dee412dc"
+  }
+]

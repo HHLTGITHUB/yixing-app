@@ -1,0 +1,12 @@
+{
+  "args": [
+    "D:/yixing-tools/flutter/bin/flutter.bat",
+    "--no-version-check",
+    "test",
+    "--concurrency=1",
+    "--reporter",
+    "expanded",
+    "test/e05_page_test.dart"
+  ],
+  "cwd": "D:\\yixing-app\\app"
+}

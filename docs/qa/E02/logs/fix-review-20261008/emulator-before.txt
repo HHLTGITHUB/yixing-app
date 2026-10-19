@@ -1,0 +1,5 @@
+{
+  "rotation": "0",
+  "accelerometer": "1",
+  "packagePath": "/data/app/~~WqKmpxaAX8T0CuEo8KamlA==/com.yixing.app.e02qa-Zh50e06qp4znWhNIwslZ8w==/base.apk"
+}

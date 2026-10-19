@@ -1,0 +1,26 @@
+[
+  {
+    "path": ".runtime/e05-20261017-043244/work-apk/app/build/app/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+    "sha256": "32c2f16d9aef63609a796db7b7427e20925cdc51b1e71aa48bfacfb792cce978",
+    "bytes": 17133,
+    "instrumentation": true,
+    "reference": "app/build/app/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+    "matches": true
+  },
+  {
+    "path": ".runtime/e05-20261017-043244/work-apk/app/build/app/outputs/apk/debug/app-debug.apk",
+    "sha256": "b312f5479f91712b42385bfa0a783b0c1ce5998b454d96e8677489b7c89e9752",
+    "bytes": 270172375,
+    "instrumentation": false,
+    "reference": ".runtime/e04-refresh-fix-20261016/delivery/yixing-e04-refresh-debug.apk",
+    "matches": true
+  },
+  {
+    "path": ".runtime/e05-20261017-043244/work-apk/app/build/app/outputs/flutter-apk/app-debug.apk",
+    "sha256": "b312f5479f91712b42385bfa0a783b0c1ce5998b454d96e8677489b7c89e9752",
+    "bytes": 270172375,
+    "instrumentation": false,
+    "reference": ".runtime/e04-refresh-fix-20261016/delivery/yixing-e04-refresh-debug.apk",
+    "matches": true
+  }
+]

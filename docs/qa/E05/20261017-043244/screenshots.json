@@ -1,0 +1,373 @@
+[
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/cleanup-failed-360-800-1.3.png",
+    "sha256": "74f4f672f5786706adf1a3ae49cd2b51d7a16bb4fae0f8e16346813807e947d7",
+    "width": 360,
+    "height": 800,
+    "bytes": 40349
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/cleanup-failed-390-844-1.0.png",
+    "sha256": "c1e61282ed9b6eb204a31dbeacb6cf17e9d43b75e504d859f080adaf00a67e74",
+    "width": 390,
+    "height": 844,
+    "bytes": 35221
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/cleanup-success-360-800-1.3.png",
+    "sha256": "299d4d5438d6f71b9e36539865cbb975492e60bde3f102ba69e123b272d186bc",
+    "width": 360,
+    "height": 800,
+    "bytes": 39943
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/cleanup-success-390-844-1.0.png",
+    "sha256": "154c772fe50027b0935989dab683969cff78eb5c643ae8c3f36af102128ca018",
+    "width": 390,
+    "height": 844,
+    "bytes": 33935
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/cover-invalid-360-800-1.3.png",
+    "sha256": "ff76da28f469c88520080a8fd79dcca7be091fa7e769b453e5c2463494ac4268",
+    "width": 360,
+    "height": 800,
+    "bytes": 42926
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/cover-invalid-390-844-1.0.png",
+    "sha256": "b75f8ccb79ca11d1ff232ba1186441f77aedee1f1866eee92ff449c4845edd2e",
+    "width": 390,
+    "height": 844,
+    "bytes": 40602
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/empty-records-360-800-1.3.png",
+    "sha256": "222f73d5aecfc6b04d116c00144bf042e67741fd23a6f51e79a5d6b9a3bd3e44",
+    "width": 360,
+    "height": 800,
+    "bytes": 39293
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/empty-records-390-844-1.0.png",
+    "sha256": "e45e5eb17e5619f1ea7284bd8b51bbfaf48bda7987d6de00ed310086a161733c",
+    "width": 390,
+    "height": 844,
+    "bytes": 34439
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/event-confirm-360-800-1.3.png",
+    "sha256": "a104193f4bf5ce7bdd676dcff316c9c6d5b412a2af06b087314f02ee74cff951",
+    "width": 360,
+    "height": 800,
+    "bytes": 56470
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/event-confirm-390-844-1.0.png",
+    "sha256": "42c83f55f148c0432fe49197b3ae05ecafef23b92f21626a7eaca3e9d858dbeb",
+    "width": 390,
+    "height": 844,
+    "bytes": 56078
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/event-deleted-pending-360-800-1.3.png",
+    "sha256": "cd1e10edd6367a7af6c83acd370d2652d6f27e0ee3737f3f3abf302279c6264e",
+    "width": 360,
+    "height": 800,
+    "bytes": 55146
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/event-deleted-pending-390-844-1.0.png",
+    "sha256": "016df0578804b5f1968d42ff5b15a8e476fd6acff05b21b73efd1dcf4d92c719",
+    "width": 390,
+    "height": 844,
+    "bytes": 50012
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/trip-confirm-360-800-1.3.png",
+    "sha256": "c93022e77b1fac8262ddceee24371e66b891dda2f62d05e7b94073abd5070159",
+    "width": 360,
+    "height": 800,
+    "bytes": 53933
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/trip-confirm-390-844-1.0.png",
+    "sha256": "d247ab6936131c5b64a893a9e74973deac5943df61b9d73079ed0dccdc69e2c0",
+    "width": 390,
+    "height": 844,
+    "bytes": 53191
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/trip-deleted-360-800-1.3.png",
+    "sha256": "26bd3e46db92b81baf4ee7ec61a5d713ae487a49172bd70429ee12e7d76df44f",
+    "width": 360,
+    "height": 800,
+    "bytes": 43938
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-final/trip-deleted-390-844-1.0.png",
+    "sha256": "3c40d3bf3ce528068461dd91bff4afb2e61e7917826885a4d7a19ee67b4d59ef",
+    "width": 390,
+    "height": 844,
+    "bytes": 41580
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-first/event-confirm-390-844-1.0.png",
+    "sha256": "075501c91dde799c154f732bef1cd2a6534d1aa9d4d0feb6235233ac29fb5b3b",
+    "width": 390,
+    "height": 844,
+    "bytes": 55903
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-first/trip-confirm-390-844-1.0.png",
+    "sha256": "d247ab6936131c5b64a893a9e74973deac5943df61b9d73079ed0dccdc69e2c0",
+    "width": 390,
+    "height": 844,
+    "bytes": 53191
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-first/trip-deleted-390-844-1.0.png",
+    "sha256": "a2b460b83a8e215b09c920699279201a5b4b8492a194e3c8e363361953bc057d",
+    "width": 390,
+    "height": 844,
+    "bytes": 41391
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/cleanup-failed-360-800-1.3.png",
+    "sha256": "74f4f672f5786706adf1a3ae49cd2b51d7a16bb4fae0f8e16346813807e947d7",
+    "width": 360,
+    "height": 800,
+    "bytes": 40349
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/cleanup-failed-390-844-1.0.png",
+    "sha256": "c1e61282ed9b6eb204a31dbeacb6cf17e9d43b75e504d859f080adaf00a67e74",
+    "width": 390,
+    "height": 844,
+    "bytes": 35221
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/cleanup-success-360-800-1.3.png",
+    "sha256": "299d4d5438d6f71b9e36539865cbb975492e60bde3f102ba69e123b272d186bc",
+    "width": 360,
+    "height": 800,
+    "bytes": 39943
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/cleanup-success-390-844-1.0.png",
+    "sha256": "154c772fe50027b0935989dab683969cff78eb5c643ae8c3f36af102128ca018",
+    "width": 390,
+    "height": 844,
+    "bytes": 33935
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/cover-invalid-360-800-1.3.png",
+    "sha256": "26a6b8cd795c51f0031da7942e882b75769c42e008c097c257c1a749df6cd2bd",
+    "width": 360,
+    "height": 800,
+    "bytes": 42788
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/cover-invalid-390-844-1.0.png",
+    "sha256": "9378cfbf07ddbf19e7c3e521bb6f15623edc3afeadd8e4b12f203889fde45e27",
+    "width": 390,
+    "height": 844,
+    "bytes": 40382
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/empty-records-360-800-1.3.png",
+    "sha256": "222f73d5aecfc6b04d116c00144bf042e67741fd23a6f51e79a5d6b9a3bd3e44",
+    "width": 360,
+    "height": 800,
+    "bytes": 39293
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/empty-records-390-844-1.0.png",
+    "sha256": "e45e5eb17e5619f1ea7284bd8b51bbfaf48bda7987d6de00ed310086a161733c",
+    "width": 390,
+    "height": 844,
+    "bytes": 34439
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/event-confirm-360-800-1.3.png",
+    "sha256": "a104193f4bf5ce7bdd676dcff316c9c6d5b412a2af06b087314f02ee74cff951",
+    "width": 360,
+    "height": 800,
+    "bytes": 56470
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/event-confirm-390-844-1.0.png",
+    "sha256": "42c83f55f148c0432fe49197b3ae05ecafef23b92f21626a7eaca3e9d858dbeb",
+    "width": 390,
+    "height": 844,
+    "bytes": 56078
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/event-deleted-pending-360-800-1.3.png",
+    "sha256": "d9971bdaa00cf667d24730cddf3575e5f9506066e1822b76b3024ccd7bc55955",
+    "width": 360,
+    "height": 800,
+    "bytes": 52771
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/event-deleted-pending-390-844-1.0.png",
+    "sha256": "7661433d983a3f30979571b8c0508fde5db98608d7d6effb557cc38a4d1688cb",
+    "width": 390,
+    "height": 844,
+    "bytes": 47496
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/journal-cover-invalid-360-800-1.3.png",
+    "sha256": "d9971bdaa00cf667d24730cddf3575e5f9506066e1822b76b3024ccd7bc55955",
+    "width": 360,
+    "height": 800,
+    "bytes": 52771
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/journal-cover-invalid-390-844-1.0.png",
+    "sha256": "7661433d983a3f30979571b8c0508fde5db98608d7d6effb557cc38a4d1688cb",
+    "width": 390,
+    "height": 844,
+    "bytes": 47496
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/trip-confirm-360-800-1.3.png",
+    "sha256": "c93022e77b1fac8262ddceee24371e66b891dda2f62d05e7b94073abd5070159",
+    "width": 360,
+    "height": 800,
+    "bytes": 53933
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/trip-confirm-390-844-1.0.png",
+    "sha256": "d247ab6936131c5b64a893a9e74973deac5943df61b9d73079ed0dccdc69e2c0",
+    "width": 390,
+    "height": 844,
+    "bytes": 53191
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/trip-deleted-360-800-1.3.png",
+    "sha256": "26bd3e46db92b81baf4ee7ec61a5d713ae487a49172bd70429ee12e7d76df44f",
+    "width": 360,
+    "height": 800,
+    "bytes": 43938
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-production-flow/trip-deleted-390-844-1.0.png",
+    "sha256": "3c40d3bf3ce528068461dd91bff4afb2e61e7917826885a4d7a19ee67b4d59ef",
+    "width": 390,
+    "height": 844,
+    "bytes": 41580
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/cleanup-failed-360-800-1.3.png",
+    "sha256": "d38371356f57e37621f2ac5f3c0828a85d43c84ba46d99c347bb68285feca62c",
+    "width": 360,
+    "height": 800,
+    "bytes": 36402
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/cleanup-failed-390-844-1.0.png",
+    "sha256": "8cc39b0bb9d9d873a8ab999a35e6729a5fe4f2ed745ead0ee59bd86005458a08",
+    "width": 390,
+    "height": 844,
+    "bytes": 30758
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/cleanup-success-360-800-1.3.png",
+    "sha256": "d3d44c40928530e51326ea00ece533e6684973b1c7376b3f3baf4793ef70f0f8",
+    "width": 360,
+    "height": 800,
+    "bytes": 34178
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/cleanup-success-390-844-1.0.png",
+    "sha256": "1638c88cc5d2aa8bb54b7f8f7430ef47f4e6591be263de41fe0cbc400fabf9a4",
+    "width": 390,
+    "height": 844,
+    "bytes": 29010
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/cover-invalid-360-800-1.3.png",
+    "sha256": "26a6b8cd795c51f0031da7942e882b75769c42e008c097c257c1a749df6cd2bd",
+    "width": 360,
+    "height": 800,
+    "bytes": 42788
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/cover-invalid-390-844-1.0.png",
+    "sha256": "a317b5f6fd4384b5233a6cea521157e1d9754835c0313ac9a54f7f15f5ddbc3a",
+    "width": 390,
+    "height": 844,
+    "bytes": 39014
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/empty-records-360-800-1.3.png",
+    "sha256": "3f1dac09a264999244b144bebf2db00556e1c297ed230a7ebd0b2d70dea7c5c8",
+    "width": 360,
+    "height": 800,
+    "bytes": 34151
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/empty-records-390-844-1.0.png",
+    "sha256": "b162caa6e399d6412a4e4fb798b94763d944657fc75d7e2d936711cfc6fc74ab",
+    "width": 390,
+    "height": 844,
+    "bytes": 29261
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/event-confirm-360-800-1.3.png",
+    "sha256": "c51ddf530f7fdffef493bd8b8749b8a9e8453d6e4e2c7f24318ec73ca2211f3e",
+    "width": 360,
+    "height": 800,
+    "bytes": 56316
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/event-confirm-390-844-1.0.png",
+    "sha256": "075501c91dde799c154f732bef1cd2a6534d1aa9d4d0feb6235233ac29fb5b3b",
+    "width": 390,
+    "height": 844,
+    "bytes": 55903
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/event-deleted-pending-360-800-1.3.png",
+    "sha256": "cd1e10edd6367a7af6c83acd370d2652d6f27e0ee3737f3f3abf302279c6264e",
+    "width": 360,
+    "height": 800,
+    "bytes": 55146
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/event-deleted-pending-390-844-1.0.png",
+    "sha256": "45c1fee4e420c5c5db919b6fda1ced357602d8755f32a4c10909b9bc375dcd30",
+    "width": 390,
+    "height": 844,
+    "bytes": 50167
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/trip-confirm-360-800-1.3.png",
+    "sha256": "c93022e77b1fac8262ddceee24371e66b891dda2f62d05e7b94073abd5070159",
+    "width": 360,
+    "height": 800,
+    "bytes": 53933
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/trip-confirm-390-844-1.0.png",
+    "sha256": "d247ab6936131c5b64a893a9e74973deac5943df61b9d73079ed0dccdc69e2c0",
+    "width": 390,
+    "height": 844,
+    "bytes": 53191
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/trip-deleted-360-800-1.3.png",
+    "sha256": "0e7ec7a4db99c6ea99394c4239b6eacfaca1ac063e8c234e04d8ae6538684071",
+    "width": 360,
+    "height": 800,
+    "bytes": 43785
+  },
+  {
+    "path": "docs/qa/E05/20261017-043244/windows-second/trip-deleted-390-844-1.0.png",
+    "sha256": "a2b460b83a8e215b09c920699279201a5b4b8492a194e3c8e363361953bc057d",
+    "width": 390,
+    "height": 844,
+    "bytes": 41391
+  }
+]

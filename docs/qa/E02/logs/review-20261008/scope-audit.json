@@ -1,0 +1,17 @@
+{
+  "baselineFiles": 1059,
+  "changedOriginals": [
+    "开发计划.md",
+    "conductor/tracks.md",
+    "docs/qa/E02-checks.md"
+  ],
+  "missingOriginals": [],
+  "applicationChanges": [],
+  "artifactSourceDifferences": [],
+  "temporaryProbes": [],
+  "newReport": "docs/qa/E02-review.md",
+  "newProbes": "docs/qa/e02-review-probes.dart",
+  "status": "E02 待修复，本轮复审未通过（2 项 P2）",
+  "head": "26a39921539ce9571fe49dcd11b22ee92a52ac3b",
+  "branch": "codex/b02-ios-testflight"
+}

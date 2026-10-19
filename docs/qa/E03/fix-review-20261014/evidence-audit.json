@@ -1,0 +1,663 @@
+{
+  "fixedSourceEntries": 201,
+  "fixedSourceMismatches": [],
+  "productionChanges": [
+    "app/lib/features/media/data/video_import_service.dart",
+    "app/lib/features/media/data/video_playback_lease.dart"
+  ],
+  "originalTests": [
+    {
+      "path": "app/test/a02_u1_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/a02_u2_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/a02_u3_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/app_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/c07_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/database_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/e01_media_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/e01_page_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/e02_fix_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/e02_media_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/e02_page_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/e02_rotation_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/e03_init_release_failure_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/e03_media_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/e03_page_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/e03_playback_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/e03_release_failure_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/map_page_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/place_event_app_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/place_event_repository_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/support/a02_u1_preview.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/support/a02_u2_preview.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/support/a02_u3_first_use_preview.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/support/a02_u3_preview.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/support/e01_android_preview.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/support/e01_preview.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/support/e02_android_preview.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/support/e02_fixture.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/support/e02_preview.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/support/e03_android_preview.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/support/e03_fixture.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/support/e03_preview.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/tracking_recovery_test.dart",
+      "unchanged": true
+    },
+    {
+      "path": "app/test/tracking_repository_test.dart",
+      "unchanged": true
+    }
+  ],
+  "apks": [
+    {
+      "kind": "正式 Android debug",
+      "source": "app/build/app/outputs/flutter-apk/app-debug.apk",
+      "fixedPath": "D:\\yixing-app\\.runtime\\e03-fix-delivery-20261013\\yixing-e03-fix-debug.apk",
+      "bytes": 270172375,
+      "sha256": "39E5A52349C69A9DECE787843D345DCF0674EBB7B4F7B10E448935FA8683F935",
+      "workingMatches": true,
+      "fixedMatches": true
+    },
+    {
+      "kind": "隔离 Android debug",
+      "source": ".runtime/e03-androidqa/app/build/app/outputs/flutter-apk/app-debug.apk",
+      "fixedPath": "D:\\yixing-app\\.runtime\\e03-fix-delivery-20261013\\yixing-e03-fix-qa-debug.apk",
+      "bytes": 270816682,
+      "sha256": "992EF349005C9C5EE901A78D2F6000EFEAACD22A8E10CB2C265052A73E6C1D9F",
+      "workingMatches": true,
+      "fixedMatches": true
+    }
+  ],
+  "oldFixedApks": [
+    {
+      "path": ".runtime/e03-delivery-20261012/yixing-e03-debug.apk",
+      "bytes": 270172375,
+      "sha256": "FCD6CE706A7E670E797056B53400CD5AD59EDF8B545420A352AF836228127622",
+      "unchanged": true
+    },
+    {
+      "path": ".runtime/e03-delivery-20261012/yixing-e03-qa-debug.apk",
+      "bytes": 270816193,
+      "sha256": "944CDD1E33554FD49710EDCAD0BF41B9A6D3912D9CC0AF2DF1EFFC1481E32DAA",
+      "unchanged": true
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/qa/E03/windows-final/detail-360-1.3.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/detail-390-1.0.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/detail-return-360-1.3.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/detail-return-390-1.0.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/detail-rotation-return-844-390.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/detail-videos-360-1.3.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/detail-videos-390-1.0.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/import-platform-unavailable-360-1.3.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/import-platform-unavailable-390-1.0.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/playback-platform-unavailable-360-1.3.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/playback-platform-unavailable-390-1.0.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/record-media-counts-360-1.3.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/record-media-counts-390-1.0.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/timeline-360-1.3.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/timeline-390-1.0.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/timeline-video-360-1.3.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/windows-final/timeline-video-390-1.0.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/01-home.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/02-ready-home.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/03-record-counts.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/04-record-ready.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/05-record-media.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/06-v2-home.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/07-detail-first.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/08-detail-ready.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/09-player-loaded.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/10-player-ready.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/11-player-initial-paused.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/12-player-position-advances.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/20-player-before-play.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/21-player-position-first.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/22-player-position-second.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/23-player-paused.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/24-player-pause-holds.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/25-app-background.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/26-player-resumed-paused.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/27-detail-return.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/28-settings-background.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/30-delivery-home.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/31-delivery-record.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/32-delivery-ready.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/33-delivery-home-ready.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/34-delivery-record-counts.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/35-delivery-detail.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/36-system-video-picker.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/37-picker-ready.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/38-picker-cancel.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/39-system-picker-limit.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/42-device-current.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/43-device-recovered.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/44-after-framework-reboot.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/45-recovered-page.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/46-app-recovered.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/47-real-single-import.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/48-single-import-ready.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/49-player-ready.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/50-latest-app-home.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/51-media-count-after-reopen.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/52-final-player-loading.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/53-final-detail-return.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/54-portrait-player.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/55-portrait-ready.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/56-rotation-return.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/57-settings-foreground.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/58-rotation-detail-ready.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/59-detail-portrait-return.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/60-player-for-background.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/61-current-after-playback.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/62-record-after-video.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/63-missing-cover.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/64-missing-video-playback.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/65-missing-playback-confirmed.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/66-record-bottom.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/67-record-timeline-entry.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/68-timeline-current-day.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/69-timeline-video-summary.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/70-timeline-video-open.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/71-timeline-return-same-day.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/72-photos-after-video-rotation.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/final-20-player-before-play.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/final-21-player-position-first.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/final-22-player-position-second.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/final-23-player-paused.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/final-24-player-pause-holds.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/final-25-app-background.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/final-26-player-resumed-paused.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/final-27-detail-return.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/verified-20-player-before-play.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/verified-21-player-position-first.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/verified-22-player-position-second.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/verified-23-player-paused.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/verified-24-player-pause-holds.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/verified-25-app-background.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/verified-26-player-resumed-paused.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/android/verified-27-detail-return.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/01-start.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/02-record.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/03-journey.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/04-place.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/05-player-paused.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/06-player-ready.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/07-playing.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/08-paused.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/09-paused-hold.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/10-foreground.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/11-foreground-ready.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/12-playing-fast-a.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/13-playing-fast-b.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/14-paused-fast-a.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/15-paused-fast-b.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/16-paused-verified.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/17-pause-attempt.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/18-playing.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/19-paused.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/20-paused-hold.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/21-foreground-final.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/22-reopened.png",
+      "matches": true
+    },
+    {
+      "path": "docs/qa/E03/fix-20261013/android/23-reopened-ready.png",
+      "matches": true
+    }
+  ],
+  "deviceReadOnlyExport": true,
+  "deviceMatchesDelivery": {
+    "mediaRows": true,
+    "mediaFiles": true,
+    "databaseVersion": true,
+    "accelerometerRotation": true,
+    "userRotation": true,
+    "installedApkSha256": true
+  }
+}

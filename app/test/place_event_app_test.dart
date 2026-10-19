@@ -25,6 +25,7 @@ void main() {
     final eventRepository = PlaceEventRepository(database.connection);
     await tester.pumpWidget(
       YixingApp(
+        hasSeenOnboarding: true,
         repository: tripRepository,
         eventRepository: eventRepository,
         localRecordRepository: LocalRecordRepository(database.connection),
@@ -32,9 +33,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('测试旅程 trip-ui'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('测试旅程 trip-ui'));
     await tester.pumpAndSettle();
     expect(find.text('旅程摘要'), findsOneWidget);
+    // 图 03 增加顶部地图与状态区，先滚动到原时间线入口再验证业务闭环
+    await tester.ensureVisible(find.text('查看地点时间线'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('查看地点时间线'));
     await tester.pumpAndSettle();
     expect(find.textContaining('还没有地点记录'), findsOneWidget);
@@ -296,13 +302,18 @@ void main() {
     final repository = _ControlledSaveRepository(database.connection);
     await tester.pumpWidget(
       YixingApp(
+        hasSeenOnboarding: true,
         repository: TripRepository(database.connection),
         eventRepository: repository,
         localRecordRepository: LocalRecordRepository(database.connection),
       ),
     );
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('测试旅程 trip-saving'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('测试旅程 trip-saving'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('查看地点时间线'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('查看地点时间线'));
     await tester.pumpAndSettle();
@@ -349,13 +360,18 @@ void main() {
     );
     await tester.pumpWidget(
       YixingApp(
+        hasSeenOnboarding: true,
         repository: TripRepository(database.connection),
         eventRepository: repository,
         localRecordRepository: LocalRecordRepository(database.connection),
       ),
     );
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('测试旅程 trip-save-failure'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('测试旅程 trip-save-failure'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('查看地点时间线'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('查看地点时间线'));
     await tester.pumpAndSettle();

@@ -1,0 +1,21 @@
+{
+  "settings": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": 0,
+        "stdout": "0\r\n",
+        "stderr": ""
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": 0,
+        "stdout": "1\r\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "forceStopped": true
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-03",
+  "baselineCount": 931,
+  "changedExistingFiles": [
+    "docs/qa/A02-U3-review.md",
+    "conductor/tracks.md"
+  ],
+  "unchangedCount": 929,
+  "missing": [],
+  "unexpectedChanges": [],
+  "addedNonIgnoredFiles": [
+    "docs/qa/A02-U3/logs/fix-main-review-20261003/apk.json",
+    "docs/qa/A02-U3/logs/fix-main-review-20261003/scope-audit.json",
+    "docs/qa/A02-U3/logs/fix-main-review-20261003/screenshots.json"
+  ],
+  "sourceAndOriginalTestsUnchanged": true,
+  "originalProbeUnchanged": true,
+  "temporaryProbeRemoved": true,
+  "ignoredPlanEdited": "开发计划.md",
+  "planBackup": ".runtime/a02-u3-fix-main-review-20261003/开发计划.before.md",
+  "head": "26a39921539ce9571fe49dcd11b22ee92a52ac3b",
+  "limits": "Git 非忽略的既有文件哈希核对；规划另存副本，构建缓存和忽略日志不作全工作区断言"
+}

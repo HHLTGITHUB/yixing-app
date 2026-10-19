@@ -1,0 +1,13 @@
+{
+  "beforeCount": 6,
+  "afterCount": 7,
+  "reopenCount": 7,
+  "oldRowsUnchanged": true,
+  "reopenRowsEqual": true,
+  "integrityCheck": [
+    [
+      "ok"
+    ]
+  ],
+  "schemaVersion": 5
+}

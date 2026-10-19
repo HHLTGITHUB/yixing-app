@@ -1,0 +1,14 @@
+--- 修复前/app/lib/features/journeys/presentation/journey_cover.dart
++++ 修复后/app/lib/features/journeys/presentation/journey_cover.dart
+@@ -14,7 +14,10 @@
+   @override
+   Widget build(BuildContext context) {
+     final media = item?.cover;
+-    if (media != null) return PhotoThumbnail(media: media, cache: cache);
++    if (media != null) {
++      // 新查询投影重新核对原图状态，普通重建与追加分页仍复用当前需求
++      return PhotoThumbnail(key: ObjectKey(item), media: media, cache: cache);
++    }
+     return DecoratedBox(
+       decoration: BoxDecoration(
+         color: AppTheme.pale,

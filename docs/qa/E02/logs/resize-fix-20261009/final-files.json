@@ -1,0 +1,22 @@
+{
+  "app/lib/features/media/presentation/photo_thumbnail.dart": {
+    "bytes": 9673,
+    "sha256": "07FB1F896D1780C817C06F847755A335354946470C810E59263786FE1AED2283"
+  },
+  "app/test/e02_rotation_test.dart": {
+    "bytes": 15070,
+    "sha256": "361C4181185D303CCB8E33C809833AC40927CDF3D2F4DAC2B696F24EA28B7D64"
+  },
+  "docs/qa/E02-resize-fix-checks.md": {
+    "bytes": 3730,
+    "sha256": "F5FD811F09EC068FC0C11AB88BC4EF6F9FF497868C5A0FCB2A1FD1C2B3E265CE"
+  },
+  "开发计划.md": {
+    "bytes": 84682,
+    "sha256": "670F4786D0A1E0815CAB8782AC15ABDDFF2E0E6701A5C6C4A22CAAE703F07E3D"
+  },
+  "conductor/tracks.md": {
+    "bytes": 15373,
+    "sha256": "237A954F842A61799EB5BE61DEE65036A750461B4F654FDC599ACB3B80ED7058"
+  }
+}

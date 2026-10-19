@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/app_theme.dart';
 import '../data/local_record_repository.dart';
+import '../../media/data/local_media_cleanup.dart';
 import '../domain/local_record_summary.dart';
 
 class LocalRecordPage extends StatefulWidget {
-  const LocalRecordPage({required this.repository, super.key});
+  const LocalRecordPage({required this.repository, this.cleanup, super.key});
+
+  final LocalMediaCleanup? cleanup;
 
   final LocalRecordRepository repository;
 
@@ -19,6 +23,20 @@ class _LocalRecordPageState extends State<LocalRecordPage> {
   bool _loading = true;
   // 避免较早的读取响应覆盖最近一次概览
   int _requestId = 0;
+  bool _cleaning = false;
+  String? _cleanupNotice;
+
+  Future<void> _retryCleanup() async {
+    if (_cleaning) return;
+    setState(() => _cleaning = true);
+    final result = await widget.cleanup!.run();
+    if (!mounted) return;
+    setState(() {
+      _cleaning = false;
+      _cleanupNotice = result.message;
+    });
+    await _loadSummary(refresh: true);
+  }
 
   @override
   void initState() {
@@ -53,7 +71,7 @@ class _LocalRecordPageState extends State<LocalRecordPage> {
   }
 
   Future<void> _openJourneys() async {
-    await context.push('/journeys');
+    await context.push('/journey-list?tab=me');
     if (!mounted) return;
     await _loadSummary(refresh: true);
   }
@@ -62,7 +80,7 @@ class _LocalRecordPageState extends State<LocalRecordPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('本机记录')),
-      body: _buildBody(context),
+      body: SafeArea(child: _buildBody(context)),
     );
   }
 
@@ -90,20 +108,43 @@ class _LocalRecordPageState extends State<LocalRecordPage> {
 
     final summary = _summary!;
     return ListView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(AppTheme.spacing),
       children: [
-        Text('记录概览', style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 12),
-        if (summary.tripCount == 0 && summary.placeEventCount == 0) ...[
-          const Text('还没有本机记录'),
-          const SizedBox(height: 8),
-        ],
-        _CountRow(label: '未删除旅程', count: summary.tripCount),
-        _CountRow(label: '未结束旅程', count: summary.openTripCount),
-        _CountRow(label: '已结束旅程', count: summary.endedTripCount),
-        _CountRow(label: '未删除地点记录', count: summary.placeEventCount),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text('记录概览', style: Theme.of(context).textTheme.titleLarge),
+                const SizedBox(height: 12),
+                if (summary.tripCount == 0 && summary.placeEventCount == 0) ...[
+                  const Text('还没有本机记录'),
+                  const SizedBox(height: 8),
+                ],
+                _CountRow(label: '未删除旅程', count: summary.tripCount),
+                _CountRow(label: '未结束旅程', count: summary.openTripCount),
+                _CountRow(label: '已结束旅程', count: summary.endedTripCount),
+                _CountRow(label: '未删除地点记录', count: summary.placeEventCount),
+              ],
+            ),
+          ),
+        ),
         const SizedBox(height: 20),
-        const Text('旅程列表最多显示最近 50 段已结束旅程'),
+        if (widget.cleanup != null) ...[
+          const Text('分批检查已删除记录的关联文件；使用中或暂未确认的文件会保留，可再次重试'),
+          const SizedBox(height: 8),
+          Text(
+            _cleanupNotice ??
+                widget.cleanup!.lastResult?.message ??
+                '已删除记录的文件可在这里重试清理，共享文件会保留',
+          ),
+          OutlinedButton.icon(
+            onPressed: _cleaning ? null : _retryCleanup,
+            icon: const Icon(Icons.cleaning_services_outlined),
+            label: Text(_cleaning ? '正在清理' : '重试文件清理'),
+          ),
+        ],
         const SizedBox(height: 8),
         OutlinedButton.icon(
           onPressed: _openJourneys,

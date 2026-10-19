@@ -1,0 +1,14 @@
+[
+  {
+    "path": "D:\\yixing-app\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+    "hashMatches": false,
+    "bytes": 231340988,
+    "sha256": "EA5F17430D9A4D7CBD3D1D1D8D4C3DD366E3FC859EFC74C7D143CBE4EA27E536"
+  },
+  {
+    "path": "D:\\yixing-app\\.runtime\\e01-androidqa\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+    "hashMatches": true,
+    "bytes": 260828029,
+    "sha256": "A7B403B90309E1A906ADDEA8DE644EAF5BDED5F32C1C3EF4D0DD89982A7D1015"
+  }
+]

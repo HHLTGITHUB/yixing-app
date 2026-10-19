@@ -401,7 +401,17 @@ void main() {
     expect(find.text('1'), findsNWidgets(3));
     await tester.tap(find.text('查看旅程'));
     await tester.pumpAndSettle();
-    expect(find.text('这里只显示最近 50 段已结束旅程'), findsOneWidget);
+    // E04 已移除 50 条限制，保留真实旅程和事件总数的原验收语义
+    expect(find.text('共 1 段可查看旅程 · 1 个地点事件'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('山海旅程'),
+      450,
+      scrollable: find.byWidgetPredicate(
+        (widget) =>
+            widget is Scrollable && widget.axisDirection == AxisDirection.down,
+      ),
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('山海旅程'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('删除旅程'));
@@ -501,12 +511,12 @@ void main() {
     await tester.tap(find.text('数据与隐私'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('旅程、地点、备忘录和评价保存在本机'), findsOneWidget);
+    expect(find.textContaining('旅程、地点、备忘录、评价和明确开启后的轨迹保存在本机'), findsOneWidget);
     expect(find.textContaining('没有 APP 登录、云同步或云备份'), findsOneWidget);
     expect(find.textContaining('更换设备不会自动带走这些记录'), findsOneWidget);
     expect(find.textContaining('清除应用数据'), findsOneWidget);
     expect(find.textContaining('导出与恢复尚未开放'), findsOneWidget);
-    expect(find.textContaining('没有开始采集位置'), findsOneWidget);
+    expect(find.textContaining('单独查看地图不会保存轨迹'), findsOneWidget);
     expect(find.textContaining('没有上传照片或视频'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -532,7 +542,8 @@ void main() {
           ),
         ),
         GoRoute(
-          path: '/journeys',
+          // U1 后首页和真实旅程列表分离，失效深链回到图 05 路径
+          path: '/journey-list',
           builder: (_, _) => const Scaffold(body: Text('旅程列表')),
         ),
       ],
@@ -545,6 +556,7 @@ void main() {
     await tester.tap(find.text('返回旅程列表'));
     await tester.pumpAndSettle();
     expect(find.text('旅程列表'), findsOneWidget);
+    expect(router.routeInformationProvider.value.uri.path, '/journey-list');
     expect(tester.takeException(), isNull);
   });
 
@@ -560,7 +572,8 @@ void main() {
     await _confirmJourneyDelete(tester);
 
     expect(tester.takeException(), isNull);
-    expect(router.routeInformationProvider.value.uri.path, '/journeys');
+    expect(router.routeInformationProvider.value.uri.path, '/journey-list');
+    expect(find.text('过往旅程'), findsOneWidget);
     expect(find.text('旅程摘要'), findsNothing);
     expect(
       (await _rowsFor(
@@ -579,6 +592,8 @@ void main() {
     final delayedDatabase = _WaitingDatabase(database.connection);
     final repository = TripRepository(delayedDatabase);
     await _mountApp(tester, database, repository: repository);
+    await tester.ensureVisible(find.text('waiting-trip'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('waiting-trip'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('删除旅程'));
@@ -656,6 +671,7 @@ Future<AppDatabase> _openWidgetDatabase() => AppDatabase.open(
 );
 
 YixingApp _app(AppDatabase database, {TripRepository? repository}) => YixingApp(
+  hasSeenOnboarding: true,
   repository: repository ?? TripRepository(database.connection),
   eventRepository: PlaceEventRepository(database.connection),
   localRecordRepository: LocalRecordRepository(database.connection),
@@ -780,6 +796,13 @@ class _WaitingDatabase implements Database {
     limit: limit,
     offset: offset,
   );
+
+  // 首页新增只读聚合，延迟写测试仍代理真实 SQLite 读取
+  @override
+  Future<List<Map<String, Object?>>> rawQuery(
+    String sql, [
+    List<Object?>? arguments,
+  ]) => database.rawQuery(sql, arguments);
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

@@ -1,0 +1,157 @@
+{
+  "checked_at": "2026-09-25T18:57:49.178071+00:00",
+  "scope": "Official sources checked at delivery; no new dependency or downloaded implementation adopted.",
+  "sources": {
+    "flutter_repository": {
+      "url": "https://api.github.com/repos/flutter/flutter",
+      "status": 200,
+      "sha256": "d21bb73f52a8bfbf7b64837a5643cf3278f47cc02876902b454af4dbd5879f32",
+      "evidence": {
+        "full_name": "flutter/flutter",
+        "html_url": "https://github.com/flutter/flutter",
+        "archived": false,
+        "updated_at": "2026-09-25T18:39:38Z",
+        "pushed_at": "2026-09-25T18:45:19Z",
+        "stargazers_count": 179085,
+        "forks_count": 32141,
+        "open_issues_count": 13280,
+        "license": {
+          "key": "bsd-3-clause",
+          "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+          "spdx_id": "BSD-3-Clause",
+          "url": "https://api.github.com/licenses/bsd-3-clause",
+          "node_id": "MDc6TGljZW5zZTU="
+        }
+      }
+    },
+    "packages_repository": {
+      "url": "https://api.github.com/repos/flutter/packages",
+      "status": 200,
+      "sha256": "e79c80f38f3b390b65d0de66a1bac0bf8cfa71b61f5f39f5d53b774158478f09",
+      "evidence": {
+        "full_name": "flutter/packages",
+        "html_url": "https://github.com/flutter/packages",
+        "archived": false,
+        "updated_at": "2026-09-25T18:19:19Z",
+        "pushed_at": "2026-09-25T18:19:02Z",
+        "stargazers_count": 5310,
+        "forks_count": 3991,
+        "open_issues_count": 254,
+        "license": {
+          "key": "bsd-3-clause",
+          "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+          "spdx_id": "BSD-3-Clause",
+          "url": "https://api.github.com/licenses/bsd-3-clause",
+          "node_id": "MDc6TGljZW5zZTU="
+        }
+      }
+    },
+    "flutter_license": {
+      "url": "https://raw.githubusercontent.com/flutter/flutter/main/LICENSE",
+      "status": 200,
+      "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20",
+      "evidence": "Copyright 2014 The Flutter Authors. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n\n    * Redistributions of source code must retain the above copyright\n      notice, this list of conditions and the following disclaimer.\n    * Redistributions in binary form must reproduce the above\n      copyright notice, this list of conditions and the following\n      disclaimer in the documentation and/or other materials provided\n      with the distribution.\n    * Neither the name of Google Inc. nor the names of its\n      contributors may be used to endorse or promote products derived\n      from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND\nANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED\nWARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR\nANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES\n(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;\nLOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON\nANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS\nSOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"
+    },
+    "go_router_license": {
+      "url": "https://raw.githubusercontent.com/flutter/packages/main/packages/go_router/LICENSE",
+      "status": 200,
+      "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+      "evidence": "Copyright 2013 The Flutter Authors\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n\n    * Redistributions of source code must retain the above copyright\n      notice, this list of conditions and the following disclaimer.\n    * Redistributions in binary form must reproduce the above\n      copyright notice, this list of conditions and the following\n      disclaimer in the documentation and/or other materials provided\n      with the distribution.\n    * Neither the name of Google Inc. nor the names of its\n      contributors may be used to endorse or promote products derived\n      from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND\nANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED\nWARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR\nANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES\n(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;\nLOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON\nANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS\nSOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"
+    },
+    "go_router_changelog": {
+      "url": "https://raw.githubusercontent.com/flutter/packages/main/packages/go_router/CHANGELOG.md",
+      "status": 200,
+      "sha256": "a54bc911bf8e5abc84877d15369abba6764d7177c0a83fe6d53bb911eb5da8f0",
+      "evidence": "## 18.0.1\n\nClarifies `onEnter` documentation regarding evaluation order relative to `redirect:` chains.\n\n## 18.0.0\n\n- Migrates to material_ui and cupertino_ui.\n- Updates minimum supported SDK version to Flutter 3.44/Dart 3.12.\n\n## 17.5.0\n\n- Adds route `metadata` support, including inheritance and override behavior with exposure on `GoRouterState`.\n- Documents support for regular expression constraints in GoRoute path parameters.\n\n## 17.4.0\n\n- Fixes onExit ignored for GoRoute nested inside ShellRoute\n- Adds `BlockedInitialNavigationException` (a `GoException` subtype), raised when the initial navigation is blocked by `onEnter` with no prior route to restore, so apps can distinguish this case in `onException` without string matching.\n\n## 17.3.0\n\n- Updates minimum supported SDK version to Flutter 3.38/Dart 3.10.\n- Adds `hasOverriddenOnExit` parameter to `GoRouteData.$route` and `RelativeGoRouteData.$route` helper methods for type-safe routes. When set to `true`, enables custom `onExit` callback invocation from route data classes extending `GoRouteData` or `RelativeGoRouteData` when the route is removed from the navigation stack.\n\n## 17.2.3\n\n- Fixes an assertion failure when navigating to URLs with hash fragments missing a leading slash.\n\n## 17.2.2\n\n- Fixes `pop()` restoring stale configuration when route has `onExit`, which could cause the popped route to reappear with async redirects.\n\n## 17.2.1\n\n- Fixes chained top-level redirects not being fully resolved (e.g. `/ → /a → /b` stopping at `/a`).\n- Fixes route-level redirects not triggering top-level redirect re-evaluation on the new location.\n\n## 17.2.0\n\n- Fixes `Block.then()` and `Allow.then()` navigation callbacks being silently lost when triggered by `refreshListenable` due to re-entrant route processing.\n- Adds `encoder`, `decoder` and `compare` parameters to `TypedQueryParameter` annotation for custom encoding, decoding and comparison of query parameters in `TypedGoRoute` constructors.\n\n## 17.1.0\n\n- Adds `TypedQueryParameter` annotation to override parameter names in `TypedGoRoute` constructors.\n\n## 17.0.1\n\n- Fixes an issue where `onEnter` blocking causes navigation stack loss (stale state restoration).\n- Updates minimum supported SDK version to Flutter 3.32/Dart 3.8.\n\n## 17.0.0\n\n- **BREAKING CHANGE**\n  - `ShellRoute`'s navigating changes notify `GoRouter`'s observers by default.\n  - Adds `notifyRootObserver` to `ShellRouteBase`, `ShellRoute`, `StatefulShellRoute`, `ShellRouteData.$route`, `TypedShellRoute`, `TypedStatefulShellRoute`.\n\n## 16.3.0\n\n- Adds a top-level `onEnter` callback with access to current and next route states.\n\n## 16.2.5\n\n- Fixes `GoRouter.of(context)` access inside redirect callbacks by providing router access through Zone-based context tracking.\n- Adds support for using context extension methods (e.g., `context.namedLocation()`, `context.go()`) within redirect callbacks.\n\n## 16.2.4\n\n- Fix Android Cold Start deep link with empty path losing scheme and authority.\n\n## 16.2.3\n\n- Fixes an issue where iOS back gesture pops entire ShellRoute instead of the active sub-route.\n\n## 16.2.2\n\n- Fixes broken links in readme.\n\n## 16.2.1\n\n- Adds state restoration topic to documentation.\n\n## 16.2.0\n\n- Adds `RelativeGoRouteData` and `TypedRelativeGoRoute`.\n- Updates minimum supported SDK version to Flutter 3.29/Dart 3.7.\n\n## 16.1.0\n\n- Adds annotation for go_router_builder that enable custom string encoder/decoder [#110781](https://github.com/flutter/flutter/issues/110781). **Requires go_router_builder >= 3.1.0**.\n\n## 16.0.0\n\n- **BREAKING CHANGE**\n  - Bump major version for `GoRouteData` breaking changes.\n  - (Previously 15.2.4) Fixes routing to treat URLs with different cases (e.g., `/Home` vs `/home`) as distinct routes.\n  - (Previously 15.2.3) Updates Type-safe routes topic documentation to use the mixin from `go_router_builder` 3.0.0.\n  - (Previously 15.2.2) Fixes calling `PopScope.onPopInvokedWithResult` in branch routes.\n  - (Previously 15.2.1) Fixes Popping state and re-rendering scaffold at the same time doesn't update the URL on web.\n  - (Previously 15.2.0) `GoRouteData` now defines `.location`, `.go(context)`, `.push(context)`, `.pushReplacement(context)`, and `replace(context)` to be used for [Type-safe routing](https://pub.dev/documentation/go_router/latest/topics/Type-safe%20routes-topic.html). **Requires go_router_builder >= 3.0.0**.\n\n## 15.1.3\n\n- Updates minimum supported SDK version to Flutter 3.27/Dart 3.6.\n- Fixes typo in API docs.\n\n## 15.1.2\n\n- Fixes focus request propagation from `GoRouter` to `Navigator` by properly handling the `requestFocus` parameter.\n\n## 15.1.1\n\n- Adds missing `caseSensitive` to `GoRouteData.$route`.\n\n## 15.1.0\n\n- Adds `caseSensitive` to `TypedGoRoute`.\n\n## 15.0.0\n\n- **BREAKING CHANGE**\n  - URLs are now case sensitive.\n  - Adds `caseSensitive` parameter to `GoRouter` (default to `true`).\n  - See [Migrating to 15.0.0](https://flutter.dev/go/go-router-v15-breaking-changes)\n\n## 14.8.1\n\n- Secured canPop method for the lack of matches in routerDelegate's configuration.\n\n## 14.8.0\n\n- Adds `preload` parameter to `StatefulShellBranchData.$branch`.\n\n## 14.7.2\n\n- Add missing `await` keyword to `onTap` callback in `navigation.md`.\n\n## 14.7.1\n\n- Fixes return type of current state getter on `GoRouter` and `GoRouterDelegate` to be non-nullable.\n\n## 14.7.0\n\n- Adds fragment support to GoRouter, enabling direct specification and automatic handling of fragments in routes.\n\n## 14.6.4\n\n- Rephrases readme.\n\n## 14.6.3\n\n- Updates minimum supported SDK version to Flutter 3.22/Dart 3.4.\n- Updates readme.\n\n## 14.6.2\n\n- Replaces deprecated collection method usage.\n\n## 14.6.1\n\n- Fixed `PopScope`, and `WillPopScop` was not handled properly in the Root routes.\n\n## 14.6.0\n\n- Allows going to a path relatively by prefixing `./`\n\n## 14.5.0\n\n- Adds preload support to StatefulShellRoute, configurable via `preload` parameter on StatefulShellBranch.\n\n## 14.4.1\n\n- Adds `missing_code_block_language_in_doc_comment` lint.\n\n## 14.4.0\n\n- Adds current state getter on `GoRouter` that returns the current `GoRouterState`.\n\n## 14.3.0\n\n- Adds missing implementation for the routerNeglect parameter in GoRouter.\n\n## 14.2.9\n\n- Relaxes route path requirements. Both root and child routes can now start with or without '/'.\n\n## 14.2.8\n\n- Updated custom_stateful_shell_route example to better support swiping in TabView as well as demonstration of the use of PageView.\n\n## 14.2.7\n\n- Fixes issue so that the parseRouteInformationWithContext can h"
+    },
+    "go_router_pubspec": {
+      "url": "https://raw.githubusercontent.com/flutter/packages/main/packages/go_router/pubspec.yaml",
+      "status": 200,
+      "sha256": "19a526eaaa2573993096c08efaa76f05960c82ce6053ee905dc34b58faa416bc",
+      "evidence": "name: go_router\ndescription: A declarative router for Flutter based on Navigation 2 supporting\n  deep linking, data-driven routes and more\nversion: 18.0.1\nrepository: https://github.com/flutter/packages/tree/main/packages/go_router\nissue_tracker: https://github.com/flutter/flutter/issues?q=is%3Aissue+is%3Aopen+label%3A%22p%3A+go_router%22\n\nenvironment:\n  sdk: ^3.12.0\n  flutter: \">=3.44.0\"\n\ndependencies:\n  collection: ^1.15.0\n  cupertino_ui: ^1.0.0\n  flutter:\n    sdk: flutter\n  flutter_web_plugins:\n    sdk: flutter\n  logging: ^1.0.0\n  material_ui: ^1.0.0\n  meta: ^1.7.0\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n  io: ^1.0.4\n  leak_tracker_flutter_testing: any\n  path: ^1.8.2\n\ntopics:\n  - deep-linking\n  - go-router\n  - navigation\n"
+    },
+    "shell_route_source": {
+      "url": "https://raw.githubusercontent.com/flutter/packages/main/packages/go_router/lib/src/route.dart",
+      "status": 200,
+      "sha256": "c39e4dfba06d5955800ccf70139e6524f3a1541c4eecc3afec3f3231ff79c5dd",
+      "evidence": "       appBar: AppBar(\n///         title: Text('App Shell')\n///       ),\n///       body: Center(\n///         child: child,\n///       ),\n///     );\n///   },\n///   routes: [\n///     GoRoute(\n///       path: 'a'\n///       builder: (BuildContext context, GoRouterState state) {\n///         return Text('Child Route \"/a\"');\n///       }\n///     ),\n///   ],\n/// ),\n/// ```\n///\n/// {@category Configuration}\nclass ShellRoute extends ShellRouteBase {\n  /// Constructs a [ShellRoute].\n  ShellRoute({\n    super.redirect,\n    this.builder,\n    this.pageBuilder,\n    super.notifyRootObserver,\n    this.observers,\n    super.metadata,\n    required super.routes,\n    super.parentNavigatorKey,\n    GlobalKey<NavigatorState>? navigatorKey,\n    this.restorationScopeId,\n  }) : assert(routes.isNotEmpty),\n       navigatorKey = navigatorKey ?? GlobalKey<NavigatorState>(),\n       super._() {\n    assert(() {\n      ShellRouteBase._debugCheckSubRouteParentNavigatorKeys(routes, this.navigatorKey);\n      return true;\n    }());\n  }\n\n  /// The widget builder for a shell route.\n  ///\n  /// Similar to [GoRoute.builder], but with an additional child parameter. This\n  /// child parameter is the Widget managing the nested navigation for the\n  /// matching sub-routes. Typically, a shell route builds its shell around this\n  //"
+    },
+    "navigation_bar_api": {
+      "url": "https://api.flutter.dev/flutter/material/NavigationBar-class.html",
+      "status": 200,
+      "sha256": "08b19eecb3ec0f39a1f83c130134edd4e566e3c8ddfe36c094533c8e6ed3b259",
+      "evidence": " NavigationBar class - material library - Dart API @import 'https://fonts.googleapis.com/css?family=Roboto:500,400italic,300,400,100i'; @import 'https://fonts.googleapis.com/css?family=Google+Sans:500,400italic,300,400,100i'; @import 'https://fonts.googleapis.com/css?family=Open+Sans:500,400italic,300,400,100i'; @import 'https://fonts.googleapis.com/css?family=Material+Icons|Material+Icons+Outlined|Material+Icons+Sharp|Material+Icons+Round'; /* Rule for sizing the icon. */ .md-36 { font-size: 36px; } (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f) })(window,document,'script','dataLayer','GTM-ND4LWWZ'); menu Flutter material.dart NavigationBar class NavigationBar dark_mode light_mode description NavigationBar class Material 3 Navigation Bar component. Navigation bars offer a persistent and convenient way to switch between primary destinations in an app. This widget does not adjust its size with the ThemeData.visualDensity . The MediaQueryData.textScaler does not adjust the size of this widget but rather the size of the Tooltip s displayed on long "
+    },
+    "flutter_security": {
+      "url": "https://raw.githubusercontent.com/flutter/flutter/main/SECURITY.md",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "packages_advisories": {
+      "url": "https://api.github.com/repos/flutter/packages/security-advisories",
+      "status": 200,
+      "sha256": "ae5316c1f82893c6ab114f23aa74a2b914980b7b5f3a1aa04321840ddd60bc8b",
+      "evidence": [
+        {
+          "ghsa_id": "GHSA-3hpf-ff72-j67p",
+          "html_url": "https://github.com/flutter/packages/security/advisories/GHSA-3hpf-ff72-j67p",
+          "summary": "shared_preferences_android vulnerability",
+          "severity": "low",
+          "published_at": "2024-12-06T18:26:33Z",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pub",
+                "name": "shared_preferences_android"
+              },
+              "vulnerable_version_range": "2.3.3",
+              "patched_versions": "2.3.4",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-r465-vhm9-7r5h",
+          "html_url": "https://github.com/flutter/packages/security/advisories/GHSA-r465-vhm9-7r5h",
+          "summary": "file_selector_android vulnerability",
+          "severity": "low",
+          "published_at": "2024-12-03T18:31:44Z",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pub",
+                "name": "file_selector_android"
+              },
+              "vulnerable_version_range": "0.5.1 through 0.5.1+11",
+              "patched_versions": "0.5.1+12",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-98v2-f47x-89xw",
+          "html_url": "https://github.com/flutter/packages/security/advisories/GHSA-98v2-f47x-89xw",
+          "summary": "image_picker Android vulnerability",
+          "severity": "low",
+          "published_at": "2024-12-03T18:30:40Z",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pub",
+                "name": "image_picker_android"
+              },
+              "vulnerable_version_range": "0.8.5+6 to 0.8.12+17",
+              "patched_versions": "0.8.12+18",
+              "vulnerable_functions": []
+            }
+          ]
+        }
+      ]
+    },
+    "flutter_security_page": {
+      "url": "https://github.com/flutter/flutter/security",
+      "status": 200,
+      "sha256": "d561a02b18a9557c123df3fdc08fa1f1c314aeabfe15c132733b7d39e083239c",
+      "evidence": "eport a vulnerability SECURITY.md Security Policy Supported Versions We commit to publishing security updates for the version of Flutter currently on the stable branch. Expectations We treat security reports equivalent to a P0 priority level. This means that we attempt to fix them as quickly as possible. Depending on our release schedule, we will release either a new beta or a stable hotfix for any major security report found in the most recent stable version of our SDK, whichever is most expedient. Any vulnerability reported for any Flutter websites like flutter.dev does not require a release and will be fixed in the website itself. Reporting a Vulnerability To report a security issue, please use https://g.co/vulnz . We use g.co/vulnz for our intake, and do coordination and disclosure here on GitHub (including using GitHub Security Advisory). The Google Security Team will respond within 5 working days of your report on g.co/vulnz. You may also reach out to the team via our public Discord chat channels; however, please also make sure to make vulnerability reports to g.co/vulnz, and avoid revealing information about vulnerabilities in public if that could put users at risk. You should expect a close collaboration as we work to resolve the security vulnerability you have reported. Please reach out to security@flutter.dev only if you do not receive a response to a g.co/vulnz report within the above mentioned 5 working days. Flagging Existing Issues as Security-related If you believe that an existing GitHub issue is security-related, we ask that you both report the issue to g.co/vulnz and send an email to security@flutter.dev . The email should include the GitHub issue ID and a short description of why it should be handled according to this security policy. Security reports are not tracked explicitly in the GitHub issue database. We use GitHub's security advisory feature to track open security reports. Disclosure Process This section describes the process used by the Flutter team when handling vulnerability reports. Vulnerabilities reported to g.co/vulnz are triaged by the Google Security Team, and routed to the Flutter team. Certain team members who have been designated the \"vulnerability management team\" receive these reports. When receiving such a report, one of the vulnerability management team members will: Work with the Google Security Team to triage the report to evaluate its impact and if it is a security vulnerability. Collaborate with the appropriate Flutter team lead to ensure that an owner is assigned to the report. The owner will drive it through the fix and release process. Work with the team lead and product manager to determine if this security report requires a security advisory. Create a new security advisory if an advisory is required. One must be the repo admin to do this. Vulnerability management team members who are not also a repo admin will reach out to the repo admins until they find one who can create the advisory. The repo admins who are also vulnerability management team members are @jtmcdole and @Piinks. Add the vulnerability reporter , relevant team lead and fix owner to the security advisory so that they can get updates. If the security issue does not yet have a CVE number, as a Googler, request one from go/cve-request. Every security advisory will have a CVE number. Reopen Issue 72555 to ensure that security vulnerabilities will be checked during critical triage. Work with the release and PR team to coordinate the publication of the security advisory. Bug Bounty programs Non-Google teams that use or contribute to Flutter are also welcome to include Flutter within the scope of their bug bounty programs. To have your program listed, please contact security@flutter.dev . Google considers Flutter to be in scope for the Google Open Source Software Vulnerability Reward Program . Receiving security updates The best way to receive security updates is to subscribe to the flutter-announce mailing list or updates to the Discord channel . We will also announce security advisories in the technical release blog post. References If team members need additional help, as a Googler they can review Dash Security Playbook For more information on security advisories, see the GitHub documentation . If team members from other organizations would like their team's playbook listed here for their reference (even if it is not a public resource), please submit a PR. There aren&#39;t any published security advisories Footer &copy; 2026 GitHub,&nbsp;Inc. Footer navigation Terms Privacy Security Status Community Docs Contact Manage cookies Do not share my personal information You can’t perform that action at this time. "
+    }
+  }
+}

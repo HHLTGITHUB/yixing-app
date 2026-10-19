@@ -1,0 +1,63 @@
+[
+  {
+    "name": "self-made-landscape.mp4",
+    "size": "640x360",
+    "durationSeconds": 8,
+    "videoCodec": "libx264",
+    "audioCodec": "AAC",
+    "rotation": 0,
+    "bytes": 631053,
+    "sha256": "e815adcb7227dc1a651479a6e976b7ae48e162c029e413d99f9c59a5f84c4677",
+    "source": "本项目 FFmpeg lavfi 自制测试图形与正弦音，无真实用户媒体"
+  },
+  {
+    "name": "self-made-portrait.mp4",
+    "size": "360x640",
+    "durationSeconds": 8,
+    "videoCodec": "libx264",
+    "audioCodec": "AAC",
+    "rotation": 0,
+    "bytes": 672615,
+    "sha256": "ca75c89276467d0cb8e77ab051df3d3cc1d2a1783e1538c00bb8289dd744e6b8",
+    "source": "本项目 FFmpeg lavfi 自制测试图形与正弦音，无真实用户媒体"
+  },
+  {
+    "name": "self-made-too-long.mp4",
+    "size": "320x180",
+    "durationSeconds": 61,
+    "videoCodec": "libx264",
+    "audioCodec": "AAC",
+    "rotation": 0,
+    "bytes": 1814089,
+    "sha256": "67bb759a4bafca1790a3d7875c73b7680cc9d2595f468ddcb24069ec47f920df",
+    "source": "本项目 FFmpeg lavfi 自制测试图形与正弦音，无真实用户媒体"
+  },
+  {
+    "name": "self-made-unsupported.mp4",
+    "size": "320x180",
+    "durationSeconds": 4,
+    "videoCodec": "mpeg4",
+    "audioCodec": "AAC",
+    "rotation": 0,
+    "bytes": 215928,
+    "sha256": "5f6c2df1d91f83be4096799447123d53e842fd93ac10ec8ab6d6847e22e53048",
+    "source": "本项目 FFmpeg lavfi 自制测试图形与正弦音，无真实用户媒体"
+  },
+  {
+    "name": "self-made-rotation90.mp4",
+    "size": "640x360",
+    "displaySize": "360x640",
+    "rotation": 90,
+    "durationSeconds": 8,
+    "videoCodec": "H.264",
+    "audioCodec": "AAC",
+    "bytes": 631053,
+    "sha256": "84a6bf3848e00d379473f9009ce2b02587d75c8edbe11f0b308a4064938dc938",
+    "source": "同一自制横屏测试片，仅添加 90 度旋转元数据"
+  },
+  {
+    "name": "corrupt.mp4",
+    "source": "故意截断的自制损坏容器，不是有效视频",
+    "bytes": 29
+  }
+]

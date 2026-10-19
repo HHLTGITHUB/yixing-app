@@ -303,7 +303,7 @@ void main() {
       final restored = await TripRepository(database.connection).getCurrent();
       expect(restored?.title, '持久化旅程');
       expect(restored?.status, TripStatus.paused);
-      expect(await database.connection.getVersion(), 3);
+      expect(await database.connection.getVersion(), 7);
     } finally {
       await database.close();
       // 只移除本用例创建的临时目录
@@ -389,7 +389,7 @@ void main() {
       expect(resumed.status, TripStatus.active);
       await repository.end('old-open');
       expect((await repository.listOpen()).single.id, 'new-open');
-      expect(await database.connection.getVersion(), 3);
+      expect(await database.connection.getVersion(), 7);
     } finally {
       await database.close();
       if (directory.path.startsWith(Directory.systemTemp.path) &&
@@ -465,7 +465,7 @@ void main() {
         }),
         throwsA(isA<DatabaseException>()),
       );
-      expect(await database.connection.getVersion(), 3);
+      expect(await database.connection.getVersion(), 7);
     } finally {
       await database.close();
       if (directory.path.startsWith(Directory.systemTemp.path) &&
@@ -475,6 +475,203 @@ void main() {
         await directory.delete(recursive: true);
       }
     }
+  });
+
+  test('v3 文件升级保留旧轨迹、媒体和外键，旧点的记录段未知', () async {
+    final directory = await Directory.systemTemp.createTemp(
+      'yixing_v3_tracking_',
+    );
+    final path = '${directory.path}/test.db';
+    final old = await databaseFactoryFfi.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: 3,
+        onCreate: (db, _) async {
+          await _createLegacySchema(db, includeTitleLimit: false);
+          await db.execute('''
+          CREATE TABLE track_point (
+            id TEXT PRIMARY KEY, trip_id TEXT NOT NULL REFERENCES trip(id),
+            recorded_at INTEGER NOT NULL, latitude REAL NOT NULL,
+            longitude REAL NOT NULL, accuracy_meters REAL NOT NULL,
+            coordinate_system TEXT NOT NULL DEFAULT 'WGS84'
+          )
+        ''');
+          await db.execute('''
+          CREATE TABLE media (
+            id TEXT PRIMARY KEY, trip_id TEXT NOT NULL,
+            event_id TEXT NOT NULL, media_type TEXT NOT NULL,
+            local_path TEXT NOT NULL, byte_size INTEGER NOT NULL,
+            content_type TEXT NOT NULL,
+            FOREIGN KEY(event_id, trip_id) REFERENCES place_event(id, trip_id)
+          )
+        ''');
+        },
+      ),
+    );
+    await old.insert('trip', _legacyTrip('legacy', 1000));
+    await old.insert('place_event', {
+      'id': 'place',
+      'trip_id': 'legacy',
+      'place_name': '旧地点',
+      'category': 'OTHER',
+      'source': 'MANUAL',
+      'confirmation': 'CONFIRMED',
+      'arrived_at': 1200,
+      'updated_at': 1200,
+    });
+    await old.insert('track_point', {
+      'id': 'point',
+      'trip_id': 'legacy',
+      'recorded_at': 1300,
+      'latitude': 30.0,
+      'longitude': 120.0,
+      'accuracy_meters': 5.0,
+      'coordinate_system': 'GCJ02',
+    });
+    await old.insert('media', {
+      'id': 'media',
+      'trip_id': 'legacy',
+      'event_id': 'place',
+      'media_type': 'IMAGE',
+      'local_path': '/test-only',
+      'byte_size': 1,
+      'content_type': 'image/jpeg',
+    });
+    await old.close();
+
+    final upgraded = await AppDatabase.open(
+      factory: databaseFactoryFfi,
+      path: path,
+    );
+    try {
+      expect(await upgraded.connection.getVersion(), 7);
+      expect(
+        (await upgraded.connection.query('track_point')).single['segment_id'],
+        isNull,
+      );
+      expect(
+        (await upgraded.connection.query(
+          'track_point',
+        )).single['coordinate_system'],
+        'GCJ02',
+      );
+      expect(await upgraded.connection.query('place_event'), hasLength(1));
+      expect(await upgraded.connection.query('media'), hasLength(1));
+      expect(
+        await upgraded.connection.rawQuery('PRAGMA foreign_key_check'),
+        isEmpty,
+      );
+      expect(await upgraded.connection.query('tracking_session'), isEmpty);
+      await expectLater(
+        upgraded.connection.insert('tracking_segment', {
+          'id': 'orphan',
+          'trip_id': 'missing',
+          'started_at': 2000,
+        }),
+        throwsA(isA<DatabaseException>()),
+      );
+    } finally {
+      await upgraded.close();
+      if (directory.path.startsWith(Directory.systemTemp.path) &&
+          directory.uri.pathSegments.any(
+            (part) => part.startsWith('yixing_v3_tracking_'),
+          )) {
+        await directory.delete(recursive: true);
+      }
+    }
+  });
+
+  test('暂停结束事务关闭记录段，结束时间不能早于已保存轨迹', () async {
+    final database = await _openMemoryDatabase();
+    addTearDown(database.close);
+    final origin = DateTime.utc(2026, 9, 24, 10).millisecondsSinceEpoch;
+    var now = origin;
+    final repository = TripRepository(
+      database.connection,
+      clock: () => DateTime.fromMillisecondsSinceEpoch(now, isUtc: true),
+    );
+    final trip = await repository.create('记录段测试');
+    await database.connection.insert('tracking_segment', {
+      'id': 'segment-1',
+      'trip_id': trip.id,
+      'started_at': origin + 500,
+    });
+    await database.connection.insert('tracking_session', {
+      'trip_id': trip.id,
+      'enabled': 1,
+      'state': 'RECORDING',
+      'current_segment_id': 'segment-1',
+      'updated_at': origin + 500,
+    });
+    await database.connection.insert('track_point', {
+      'id': 'point-1',
+      'trip_id': trip.id,
+      'segment_id': 'segment-1',
+      'recorded_at': origin + 1000,
+      'latitude': 30.0,
+      'longitude': 120.0,
+      'accuracy_meters': 5.0,
+      'coordinate_system': 'GCJ02',
+    });
+    now = origin + 900;
+    await expectLater(
+      repository.pause(trip.id),
+      throwsA(isA<DeviceTimeRollbackException>()),
+    );
+    expect(
+      (await database.connection.query(
+        'trip',
+        where: 'id = ?',
+        whereArgs: [trip.id],
+      )).single['status'],
+      'ACTIVE',
+    );
+    now = origin + 2000;
+    await repository.pause(trip.id);
+    expect(
+      (await database.connection.query('tracking_segment')).single['ended_at'],
+      now,
+    );
+    expect(
+      (await database.connection.query(
+        'tracking_session',
+      )).single['current_segment_id'],
+      isNull,
+    );
+    expect(
+      (await database.connection.query('tracking_session')).single['state'],
+      'PAUSED',
+    );
+    now = origin + 3000;
+    await repository.resume(trip.id);
+    expect(
+      (await database.connection.query('tracking_session')).single['state'],
+      'INTERRUPTED',
+    );
+    await database.connection.insert('track_point', {
+      'id': 'point-2',
+      'trip_id': trip.id,
+      'recorded_at': origin + 4500,
+      'latitude': 30.1,
+      'longitude': 120.1,
+      'accuracy_meters': 5.0,
+      'coordinate_system': 'GCJ02',
+    });
+    now = origin + 4000;
+    await expectLater(
+      repository.end(trip.id),
+      throwsA(isA<DeviceTimeRollbackException>()),
+    );
+    now = origin + 5000;
+    await repository.end(trip.id);
+    expect(
+      (await database.connection.query('tracking_session')).single['state'],
+      'ENDED',
+    );
+    expect(
+      (await database.connection.query('tracking_session')).single['enabled'],
+      0,
+    );
   });
 }
 

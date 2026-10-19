@@ -1,0 +1,20 @@
+[
+  {
+    "source": "docs/qa/e02-review-probes.dart",
+    "copy": "D:\\yixing-app\\app\\test\\qa_e02_original_probe_test.dart",
+    "sameBytes": true,
+    "sha256": "87aea4f992ca6a16fe2f6a27e22df24defbc070b22541275f268ad989735ff36"
+  },
+  {
+    "source": "docs/qa/e01-main-review-probes.dart",
+    "copy": "D:\\yixing-app\\app\\test\\qa_e02_e01_probe_test.dart",
+    "sameBytes": true,
+    "sha256": "63a2c0a485c63f46f56b2a529793fe63a8bc2de3b8acae409c1e6be7513d1e54"
+  },
+  {
+    "source": "docs/qa/E02/probes/a02-u1-compatible-probes.dart",
+    "copy": "D:\\yixing-app\\app\\test\\qa_e02_u1_probe_test.dart",
+    "sameBytes": true,
+    "sha256": "1b6540fbbd0eb39b51e2e3030b902ead780b8acb93948a8651399a1903624123"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  "开发计划.md",
+  "app/lib/app.dart",
+  "app/lib/features/journeys/data/place_event_repository.dart",
+  "app/lib/features/journeys/data/trip_repository.dart",
+  "app/lib/features/journeys/presentation/journey_detail_page.dart",
+  "app/lib/features/journeys/presentation/place_event_detail_page.dart",
+  "app/lib/features/media/data/media_repository.dart",
+  "app/lib/features/media/data/thumbnail_cache.dart",
+  "app/lib/features/media/data/video_cover_cache.dart",
+  "app/lib/features/media/data/video_playback_lease.dart",
+  "app/lib/features/media/presentation/video_playback_page.dart",
+  "app/lib/features/profile/presentation/local_record_page.dart",
+  "app/lib/main.dart",
+  "conductor/tracks.md",
+  "docs/agent-handoff.md"
+]

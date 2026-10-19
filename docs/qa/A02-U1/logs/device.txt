@@ -1,0 +1,17 @@
+adb shell getprop ro.product.model
+i6310 Pro
+
+adb shell getprop ro.build.version.release
+12
+
+adb shell getprop ro.build.version.sdk
+31
+
+adb shell wm size
+Physical size: 720x1440
+
+adb shell wm density
+Physical density: 320
+
+adb shell getprop persist.sys.timezone
+Asia/Shanghai

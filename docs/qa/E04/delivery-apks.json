@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "正式 Android debug",
+    "source": "app/build/app/outputs/flutter-apk/app-debug.apk",
+    "fixedPath": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\yixing-e04-debug.apk",
+    "bytes": 270172375,
+    "sha256": "665aeddeb143445160f62155662077a68261b73bb9260baccafaa542fdac911f"
+  },
+  {
+    "kind": "E04 隔离 Android debug",
+    "source": ".runtime/e04-androidqa/app/build/app/outputs/flutter-apk/app-debug.apk",
+    "fixedPath": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\yixing-e04-qa-debug.apk",
+    "bytes": 238572155,
+    "sha256": "ddfae0c7f3d4c51a70fb39de265c61d5510fdc9f4d77bdbffe116d0aaf45bc20"
+  }
+]

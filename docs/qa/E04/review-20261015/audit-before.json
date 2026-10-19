@@ -1,0 +1,4449 @@
+{
+  "sourcesCount": 229,
+  "sources": [
+    {
+      "path": "D:\\yixing-app\\AGENTS.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\AGENTS.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\README.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\README.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\analysis_options.yaml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\analysis_options.yaml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\.gitignore",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\.gitignore",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\build.gradle.kts",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\build.gradle.kts",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\androidTest\\AndroidManifest.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\androidTest\\AndroidManifest.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\androidTest\\kotlin\\com\\yixing\\app\\TrackingInstrumentation.kt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\androidTest\\kotlin\\com\\yixing\\app\\TrackingInstrumentation.kt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\debug\\AndroidManifest.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\debug\\AndroidManifest.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\main\\AndroidManifest.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\main\\AndroidManifest.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\main\\java\\io\\flutter\\plugins\\GeneratedPluginRegistrant.java",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\main\\java\\io\\flutter\\plugins\\GeneratedPluginRegistrant.java",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\main\\kotlin\\com\\yixing\\app\\MainActivity.kt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\main\\kotlin\\com\\yixing\\app\\MainActivity.kt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\main\\kotlin\\com\\yixing\\app\\TrackingService.kt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\main\\kotlin\\com\\yixing\\app\\TrackingService.kt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\main\\kotlin\\com\\yixing\\app\\TrackingStore.kt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\main\\kotlin\\com\\yixing\\app\\TrackingStore.kt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\main\\kotlin\\com\\yixing\\app\\VideoMediaBridge.kt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\main\\kotlin\\com\\yixing\\app\\VideoMediaBridge.kt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\drawable-v21\\launch_background.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\main\\res\\drawable-v21\\launch_background.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\drawable\\launch_background.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\main\\res\\drawable\\launch_background.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\values-night\\styles.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\main\\res\\values-night\\styles.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\values\\styles.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\main\\res\\values\\styles.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\app\\src\\profile\\AndroidManifest.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\app\\src\\profile\\AndroidManifest.xml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\build.gradle.kts",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\build.gradle.kts",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\gradle.properties",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\gradle.properties",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\gradle\\wrapper\\gradle-wrapper.jar",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\gradle\\wrapper\\gradle-wrapper.jar",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\gradle\\wrapper\\gradle-wrapper.properties",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\gradle\\wrapper\\gradle-wrapper.properties",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\gradlew",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\gradlew",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\gradlew.bat",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\gradlew.bat",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\settings.gradle.kts",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\settings.gradle.kts",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\android\\yixing_android.iml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\android\\yixing_android.iml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\assets\\licenses\\androidx-media3-LICENSE.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\assets\\licenses\\androidx-media3-LICENSE.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\.gitignore",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\.gitignore",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Flutter\\AppFrameworkInfo.plist",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Flutter\\AppFrameworkInfo.plist",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Flutter\\Debug.xcconfig",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Flutter\\Debug.xcconfig",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Flutter\\Generated.xcconfig",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Flutter\\Generated.xcconfig",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Flutter\\Release.xcconfig",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Flutter\\Release.xcconfig",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Flutter\\flutter_export_environment.sh",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Flutter\\flutter_export_environment.sh",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner.xcodeproj\\project.pbxproj",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner.xcodeproj\\project.pbxproj",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner.xcodeproj\\project.xcworkspace\\contents.xcworkspacedata",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner.xcodeproj\\project.xcworkspace\\contents.xcworkspacedata",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner.xcodeproj\\project.xcworkspace\\xcshareddata\\IDEWorkspaceChecks.plist",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner.xcodeproj\\project.xcworkspace\\xcshareddata\\IDEWorkspaceChecks.plist",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner.xcodeproj\\project.xcworkspace\\xcshareddata\\WorkspaceSettings.xcsettings",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner.xcodeproj\\project.xcworkspace\\xcshareddata\\WorkspaceSettings.xcsettings",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner.xcodeproj\\xcshareddata\\xcschemes\\Runner.xcscheme",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner.xcodeproj\\xcshareddata\\xcschemes\\Runner.xcscheme",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner.xcworkspace\\contents.xcworkspacedata",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner.xcworkspace\\contents.xcworkspacedata",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner.xcworkspace\\xcshareddata\\IDEWorkspaceChecks.plist",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner.xcworkspace\\xcshareddata\\IDEWorkspaceChecks.plist",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner.xcworkspace\\xcshareddata\\WorkspaceSettings.xcsettings",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner.xcworkspace\\xcshareddata\\WorkspaceSettings.xcsettings",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\AppDelegate.swift",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\AppDelegate.swift",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Contents.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Contents.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-1024x1024@1x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-1024x1024@1x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-20x20@1x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-20x20@1x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-20x20@2x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-20x20@2x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-20x20@3x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-20x20@3x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-29x29@1x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-29x29@1x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-29x29@2x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-29x29@2x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-29x29@3x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-29x29@3x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-40x40@1x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-40x40@1x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-40x40@2x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-40x40@2x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-40x40@3x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-40x40@3x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-60x60@2x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-60x60@2x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-60x60@3x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-60x60@3x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-76x76@1x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-76x76@1x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-76x76@2x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-76x76@2x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-83.5x83.5@2x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-83.5x83.5@2x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\Contents.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\Contents.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\LaunchImage.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\LaunchImage.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\LaunchImage@2x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\LaunchImage@2x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\LaunchImage@3x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\LaunchImage@3x.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\README.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\README.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Base.lproj\\LaunchScreen.storyboard",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Base.lproj\\LaunchScreen.storyboard",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Base.lproj\\Main.storyboard",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Base.lproj\\Main.storyboard",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\GeneratedPluginRegistrant.h",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\GeneratedPluginRegistrant.h",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\GeneratedPluginRegistrant.m",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\GeneratedPluginRegistrant.m",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Info.plist",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Info.plist",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\Runner-Bridging-Header.h",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\Runner-Bridging-Header.h",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\Runner\\SceneDelegate.swift",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\Runner\\SceneDelegate.swift",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\ios\\RunnerTests\\RunnerTests.swift",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\ios\\RunnerTests\\RunnerTests.swift",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\app.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\app.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\core\\config\\app_config.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\core\\config\\app_config.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\core\\storage\\app_database.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\core\\storage\\app_database.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\core\\theme\\app_theme.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\core\\theme\\app_theme.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\core\\utils\\uuid_v4.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\core\\utils\\uuid_v4.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\data\\place_event_repository.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\data\\place_event_repository.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\data\\trip_history_repository.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\data\\trip_history_repository.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\data\\trip_repository.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\data\\trip_repository.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\domain\\journey_time.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\domain\\journey_time.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\domain\\place_event.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\domain\\place_event.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\domain\\trip.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\domain\\trip.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\domain\\trip_history.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\domain\\trip_history.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\cover_selection_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\presentation\\cover_selection_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\journey_card.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\presentation\\journey_card.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\journey_cover.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\presentation\\journey_cover.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\journey_detail_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\presentation\\journey_detail_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\journey_list_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\presentation\\journey_list_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\journey_tracking_card.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\presentation\\journey_tracking_card.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\journeys_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\presentation\\journeys_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\new_journey_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\presentation\\new_journey_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\place_event_detail_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\presentation\\place_event_detail_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\place_event_form_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\presentation\\place_event_form_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\place_timeline_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\presentation\\place_timeline_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\trip_city_editor.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\presentation\\trip_city_editor.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\trip_selection.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\presentation\\trip_selection.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\trip_tab_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\journeys\\presentation\\trip_tab_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\map\\data\\map_gateway.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\map\\data\\map_gateway.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\map\\presentation\\map_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\map\\presentation\\map_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\image_import_service.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\data\\image_import_service.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\image_picker_adapter.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\data\\image_picker_adapter.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\local_image_store.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\data\\local_image_store.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\media_licenses.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\data\\media_licenses.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\media_picker_gate.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\data\\media_picker_gate.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\media_repository.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\data\\media_repository.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\thumbnail_cache.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\data\\thumbnail_cache.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\video_cover_cache.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\data\\video_cover_cache.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\video_import_service.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\data\\video_import_service.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\video_platform.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\data\\video_platform.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\video_playback_lease.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\data\\video_playback_lease.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\domain\\image_import_exception.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\domain\\image_import_exception.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\domain\\image_media.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\domain\\image_media.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\domain\\video_import_exception.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\domain\\video_import_exception.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\domain\\video_media.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\domain\\video_media.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\presentation\\event_photo_section.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\presentation\\event_photo_section.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\presentation\\event_video_section.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\presentation\\event_video_section.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\presentation\\photo_order_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\presentation\\photo_order_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\presentation\\photo_preview_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\presentation\\photo_preview_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\presentation\\photo_thumbnail.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\presentation\\photo_thumbnail.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\presentation\\video_cover.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\presentation\\video_cover.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\media\\presentation\\video_playback_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\media\\presentation\\video_playback_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\profile\\data\\local_record_repository.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\profile\\data\\local_record_repository.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\profile\\data\\onboarding_store.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\profile\\data\\onboarding_store.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\profile\\domain\\local_record_summary.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\profile\\domain\\local_record_summary.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\profile\\presentation\\authorization_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\profile\\presentation\\authorization_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\profile\\presentation\\authorization_state.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\profile\\presentation\\authorization_state.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\profile\\presentation\\local_record_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\profile\\presentation\\local_record_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\profile\\presentation\\privacy_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\profile\\presentation\\privacy_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\profile\\presentation\\profile_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\profile\\presentation\\profile_page.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\features\\tracking\\data\\tracking_repository.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\features\\tracking\\data\\tracking_repository.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\lib\\main.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\lib\\main.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\pubspec.lock",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\pubspec.lock",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\pubspec.yaml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\pubspec.yaml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\a02_u1_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\a02_u1_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\a02_u2_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\a02_u2_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\a02_u3_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\a02_u3_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\app_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\app_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\c07_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\c07_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\database_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\database_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e01_media_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e01_media_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e01_page_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e01_page_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e02_fix_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e02_fix_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e02_media_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e02_media_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e02_page_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e02_page_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e02_rotation_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e02_rotation_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e03_dispose_timeout_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e03_dispose_timeout_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e03_init_release_failure_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e03_init_release_failure_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e03_latest_journal_fix_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e03_latest_journal_fix_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e03_media_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e03_media_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e03_page_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e03_page_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e03_platform_create_failure_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e03_platform_create_failure_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e03_playback_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e03_playback_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e03_recovery_fix_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e03_recovery_fix_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e03_release_failure_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e03_release_failure_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e04_history_page_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e04_history_page_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\e04_history_repository_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\e04_history_repository_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\map_page_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\map_page_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\place_event_app_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\place_event_app_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\place_event_repository_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\place_event_repository_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\support\\a02_u1_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\support\\a02_u1_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\support\\a02_u2_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\support\\a02_u2_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\support\\a02_u3_first_use_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\support\\a02_u3_first_use_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\support\\a02_u3_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\support\\a02_u3_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\support\\e01_android_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\support\\e01_android_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\support\\e01_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\support\\e01_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\support\\e02_android_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\support\\e02_android_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\support\\e02_fixture.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\support\\e02_fixture.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\support\\e02_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\support\\e02_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\support\\e03_android_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\support\\e03_android_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\support\\e03_fixture.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\support\\e03_fixture.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\support\\e03_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\support\\e03_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\support\\e04_android_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\support\\e04_android_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\support\\e04_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\support\\e04_preview.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\tracking_recovery_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\tracking_recovery_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\app\\test\\tracking_repository_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\app\\test\\tracking_repository_test.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\conductor\\tech-stack.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\conductor\\tech-stack.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\conductor\\tracks.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\conductor\\tracks.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\agent-handoff.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\agent-handoff.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\contracts\\app-api-v1.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\contracts\\app-api-v1.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\open-source.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\open-source.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E01\\fixtures\\animated.webp",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E01\\fixtures\\animated.webp",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E01\\fixtures\\e01-landscape.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E01\\fixtures\\e01-landscape.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E01\\fixtures\\e01-shapes.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E01\\fixtures\\e01-shapes.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E01\\fixtures\\edge-too-large.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E01\\fixtures\\edge-too-large.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E01\\fixtures\\pixels-too-large.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E01\\fixtures\\pixels-too-large.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E01\\fixtures\\tiny.jpg",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E01\\fixtures\\tiny.jpg",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E01\\fixtures\\tiny.webp",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E01\\fixtures\\tiny.webp",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E03\\fixtures\\README.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E03\\fixtures\\README.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E03\\fixtures\\corrupt.mp4",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E03\\fixtures\\corrupt.mp4",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E03\\fixtures\\self-made-landscape.mp4",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E03\\fixtures\\self-made-landscape.mp4",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E03\\fixtures\\self-made-landscape.mp4.generation.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E03\\fixtures\\self-made-landscape.mp4.generation.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E03\\fixtures\\self-made-portrait.mp4",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E03\\fixtures\\self-made-portrait.mp4",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E03\\fixtures\\self-made-portrait.mp4.generation.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E03\\fixtures\\self-made-portrait.mp4.generation.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E03\\fixtures\\self-made-rotation90.mp4",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E03\\fixtures\\self-made-rotation90.mp4",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E03\\fixtures\\self-made-too-long.mp4",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E03\\fixtures\\self-made-too-long.mp4",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E03\\fixtures\\self-made-too-long.mp4.generation.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E03\\fixtures\\self-made-too-long.mp4.generation.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E03\\fixtures\\self-made-unsupported.mp4",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E03\\fixtures\\self-made-unsupported.mp4",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E03\\fixtures\\self-made-unsupported.mp4.generation.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E03\\fixtures\\self-made-unsupported.mp4.generation.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E03\\fixtures\\sources.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E03\\fixtures\\sources.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04-checks.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E04-checks.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\adapted-u1-probes.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E04\\adapted-u1-probes.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android-evidence.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E04\\android-evidence.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\audit-device.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E04\\audit-device.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\build-android-qa.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E04\\build-android-qa.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\capture-baseline.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E04\\capture-baseline.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\city-contract-proposal.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E04\\city-contract-proposal.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\freeze-delivery.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E04\\freeze-delivery.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\index-evidence.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E04\\index-evidence.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\process-failures.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E04\\process-failures.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\run-delivery.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E04\\run-delivery.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\run-probes.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E04\\run-probes.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\update-status.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\docs\\qa\\E04\\update-status.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\scripts\\app.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\scripts\\app.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\scripts\\check-api.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\scripts\\check-api.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\scripts\\dev-services.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\scripts\\dev-services.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\scripts\\init-local.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\scripts\\init-local.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\scripts\\ios-testflight.sh",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\scripts\\ios-testflight.sh",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\scripts\\load-env.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\scripts\\load-env.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\scripts\\server.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\scripts\\server.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\scripts\\toolchain.example.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\scripts\\toolchain.example.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\大纲.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\大纲.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\开发计划.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\开发计划.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\技术架构路线图.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\source\\技术架构路线图.md",
+      "exists": true,
+      "matches": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\adapted-u1-probes.dart",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\analyze-delivery.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\analyze-delivery.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\analyze-first.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\analyze-fourth.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\analyze-fourth.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\analyze-second.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\analyze-second.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\analyze-third.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\analyze-third.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\analyze-v7.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\analyze-v7.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\backup-after.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\backup-after.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\backup-installed.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\capture-retry.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\capture-retry.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\device-audit.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\device-audit.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\device-audit.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\device-before.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\e04-second-startup.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\e04-startup.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\final-e04-runtime.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\final-exit-info.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\initial-exit-info.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\initial-runtime.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\install.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\install.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\start-second.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android\\start-third.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\android-evidence.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\apk-source-match.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\apk.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\apk.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\audit-device.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\baseline-check.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\baseline-check.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\build-android-qa.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\capture-baseline.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\city-contract-proposal.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\closeout-analyze.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\closeout-analyze.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\closeout-format.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\closeout-format.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\contact-sheets\\qa-0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\contact-sheets\\qa-1.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\contact-sheets\\qa-2.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\contact-sheets\\qa-3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\contact-sheets\\qa-4.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\dart-fix.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\default-check-first.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\default-check-first.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\default-check-second.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\default-check-second.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\default-failures-rerun.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\default-failures-rerun.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\delivery-apks.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\delivery-audit-final.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\delivery-audit-final.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\delivery-audit.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\delivery-audit.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\delivery-pipeline.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\delivery-pipeline.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\delivery-source-manifest-initial-229.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\delivery-source-manifest.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\diff-check.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\diff-check.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\e02-layout-rerun.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\e02-layout-rerun.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\final\\adapted-probe-hashes.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\final\\adapted-probes.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\final\\adapted-probes.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\final\\latest-probe-hashes.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\final\\latest-probes.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\final\\latest-probes.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\final\\original-probe-hashes.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\final\\original-probes.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\final\\original-probes.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\final\\review-probe-hashes.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\final\\review-probes.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\final\\review-probes.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\format-before-check.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\format-delivery-check.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\format-delivery-check.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\format-delivery.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\format-evidence.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\format-first.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\format-v7.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\freeze-apks.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\freeze-delivery.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\freeze-sources-final.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\freeze-sources-final.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\freeze-sources.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\freeze-sources.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\index-evidence.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\latest-probe-hashes.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\latest-probes.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\latest-probes.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\original-probe-hashes.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\original-probes.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\original-probes.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\process-failures.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\qa-apk.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\qa-apk.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\qa-preview-sync.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\review-probe-hashes.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\review-probes.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\review-probes.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\run-delivery.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\run-probes.ps1",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\scope-audit.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\screenshot-manifest.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\selector-adaptation\\adapted-probe-hashes.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\selector-adaptation\\adapted-probes.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\selector-adaptation\\adapted-probes.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\targeted-first.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\targeted-first.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\targeted-second.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\targeted-second.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\targeted-third.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\targeted-third.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\u1-final.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\u1-final.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\update-status.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\v7-first.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\v7-first.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\v7-targeted.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\v7-targeted.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\widget-first.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\widget-first.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\widget-second.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\widget-second.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-delivery.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-delivery.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-evidence.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-evidence.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-first\\history-card-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-first\\history-data-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-first\\home-neutral-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-first.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-first.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\cover-choice-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\cover-choice-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\cover-file-missing-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\cover-file-missing-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\cover-invalid-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\cover-invalid-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\evidence.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\history-card-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\history-card-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\history-cover-selected-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\history-cover-selected-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\history-data-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\history-data-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\history-empty-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\history-empty-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\home-cover-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\home-cover-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\home-neutral-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\home-neutral-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\journal-cover-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\journal-cover-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\pagination-first-end-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\pagination-first-end-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\pagination-loaded-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\pagination-loaded-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\return-refreshed-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\return-refreshed-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\return-target-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\return-target-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\search-no-results-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\search-no-results-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\search-oldest-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\search-oldest-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\time-search-combined-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second\\time-search-combined-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-second.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\cover-choice-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\cover-choice-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\cover-file-missing-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\cover-file-missing-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\cover-invalid-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\cover-invalid-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\evidence.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\history-card-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\history-card-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\history-cover-selected-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\history-cover-selected-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\history-data-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\history-data-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\history-empty-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\history-empty-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\home-cover-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\home-cover-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\home-neutral-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\home-neutral-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\journal-cover-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\journal-cover-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\pagination-first-end-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\pagination-first-end-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\pagination-loaded-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\pagination-loaded-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\return-refreshed-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\return-refreshed-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\return-target-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\return-target-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\search-no-results-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\search-no-results-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\search-oldest-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\search-oldest-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\time-search-combined-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third\\time-search-combined-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-third.log",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\city-editor-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\city-editor-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\city-marked-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\city-marked-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\cover-choice-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\cover-choice-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\cover-file-missing-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\cover-file-missing-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\cover-invalid-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\cover-invalid-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\evidence.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\history-card-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\history-card-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\history-cover-selected-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\history-cover-selected-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\history-data-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\history-data-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\history-empty-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\history-empty-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\history-loading-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\history-loading-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\home-cover-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\home-cover-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\home-neutral-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\home-neutral-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\journal-cover-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\journal-cover-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\pagination-error-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\pagination-error-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\pagination-first-end-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\pagination-first-end-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\pagination-loaded-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\pagination-loaded-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\read-error-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\read-error-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\read-retried-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\read-retried-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\return-refreshed-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\return-refreshed-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\return-target-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\return-target-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\search-no-results-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\search-no-results-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\search-oldest-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\search-oldest-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\search-saved-city-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\search-saved-city-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\time-search-card-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\time-search-card-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\time-search-combined-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\time-search-combined-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\unmarked-city-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-delivery\\unmarked-city-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\city-editor-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\city-editor-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\city-marked-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\city-marked-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\cover-choice-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\cover-choice-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\cover-file-missing-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\cover-file-missing-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\cover-invalid-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\cover-invalid-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\evidence.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\history-card-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\history-card-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\history-cover-selected-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\history-cover-selected-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\history-data-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\history-data-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\history-empty-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\history-empty-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\history-loading-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\history-loading-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\home-cover-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\home-cover-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\home-neutral-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\home-neutral-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\journal-cover-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\journal-cover-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\pagination-error-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\pagination-error-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\pagination-first-end-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\pagination-first-end-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\pagination-loaded-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\pagination-loaded-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\read-error-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\read-error-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\read-retried-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\read-retried-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\return-refreshed-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\return-refreshed-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\return-target-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\return-target-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\search-no-results-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\search-no-results-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\search-oldest-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\search-oldest-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\search-saved-city-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\search-saved-city-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\time-search-card-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\time-search-card-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\time-search-combined-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\time-search-combined-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\unmarked-city-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-evidence\\unmarked-city-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\city-editor-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\city-editor-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\city-marked-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\city-marked-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\cover-choice-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\cover-choice-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\cover-file-missing-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\cover-file-missing-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\cover-invalid-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\cover-invalid-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\evidence.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\history-card-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\history-card-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\history-cover-selected-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\history-cover-selected-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\history-data-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\history-data-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\history-empty-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\history-empty-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\history-loading-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\history-loading-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\home-cover-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\home-cover-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\home-neutral-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\home-neutral-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\journal-cover-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\journal-cover-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\pagination-error-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\pagination-error-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\pagination-first-end-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\pagination-first-end-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\pagination-loaded-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\pagination-loaded-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\read-error-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\read-error-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\read-retried-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\read-retried-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\return-refreshed-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\return-refreshed-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\return-target-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\return-target-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\search-no-results-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\search-no-results-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\search-oldest-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\search-oldest-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\search-saved-city-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\search-saved-city-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\time-search-combined-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\time-search-combined-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\unmarked-city-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-final\\unmarked-city-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\city-editor-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\city-editor-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\city-marked-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\city-marked-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\cover-choice-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\cover-choice-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\cover-file-missing-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\cover-file-missing-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\cover-invalid-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\cover-invalid-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\evidence.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\history-card-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\history-card-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\history-cover-selected-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\history-cover-selected-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\history-data-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\history-data-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\history-empty-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\history-empty-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\history-loading-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\history-loading-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\home-cover-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\home-cover-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\home-neutral-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\home-neutral-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\journal-cover-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\journal-cover-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\pagination-error-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\pagination-error-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\pagination-first-end-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\pagination-first-end-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\pagination-loaded-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\pagination-loaded-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\read-error-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\read-error-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\read-retried-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\read-retried-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\return-refreshed-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\return-refreshed-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\return-target-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\return-target-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\search-no-results-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\search-no-results-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\search-oldest-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\search-oldest-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\search-saved-city-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\search-saved-city-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\time-search-combined-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\time-search-combined-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\unmarked-city-360-800-1.3.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first\\unmarked-city-390-844-1.0.png",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first.exit.txt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\docs\\qa\\E04\\windows-v7-first.log",
+      "exists": true,
+      "matches": true
+    }
+  ],
+  "apks": [
+    {
+      "path": "D:\\yixing-app\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\yixing-e04-debug.apk",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-androidqa\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-delivery-20261014\\yixing-e04-qa-debug.apk",
+      "exists": true,
+      "matches": true
+    }
+  ]
+}

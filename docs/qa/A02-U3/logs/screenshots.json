@@ -1,0 +1,120 @@
+{
+  "generatedAt": "2026-09-30",
+  "platform": "Windows flutter-tester",
+  "database": "SQLite :memory:",
+  "service": "未启动；授权状态为隔离注入",
+  "screenshots": [
+    {
+      "file": "authorization-agreed-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "8c964992fe2a459b4a09f4b47e7dcd34c13b88954ef6636b971b59a412d74908"
+    },
+    {
+      "file": "authorization-deferred-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "9776220d399b92c1200cafd94fee5b38dd0cc8803678b65fd47ac637bdb99ba6"
+    },
+    {
+      "file": "authorization-denied-360-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "sha256": "bcf12730a153eb81bd036080d42f8cd7d02f2ce4ec48c1097bbec878c635534d"
+    },
+    {
+      "file": "authorization-restricted-360-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "sha256": "1c954bb23cf56b37d609422526f2f2f2e756f367080f956657d01a9fa2492e11"
+    },
+    {
+      "file": "authorization-restricted-bottom-360-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "sha256": "5e4ba5f46fcf376d47ea863cc9ddca17b968fe56d0fe426909be3ab1e74eb438"
+    },
+    {
+      "file": "authorization-unavailable-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "066422c92b1b62af160540767bbfe47954ff40ffbd51e68d6f9001d5bf6c60f9"
+    },
+    {
+      "file": "authorization-unknown-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "3cce36b36065743d25d0bb5ac521b9dfe93f17e6ae8fa5f6de754898d9650c8d"
+    },
+    {
+      "file": "authorization-unknown-bottom-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "b7562da8a2d258e3165f0c8ca9c3481376aec4908265a7008267f3dcc3b21912"
+    },
+    {
+      "file": "authorization-withdrawn-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "b3eb09fa4dadde136ab612feb3bc4155861832548ab872900971031ecfd016ba"
+    },
+    {
+      "file": "privacy-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "9356a87da11f293fff84c5b44e698ce323fd8383eb49bdc14a8ec46c4e2e419e"
+    },
+    {
+      "file": "profile-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "042fd0cdb58c261fc9dd4d314f1b787b00a22526fc88abf059f49f718b406811"
+    },
+    {
+      "file": "records-empty-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "ca15c6acbeec2d5e7e56a86d973548db001e46c2706d708115e441fede6e7b94"
+    },
+    {
+      "file": "records-error-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "056d37c7fbdf67b733b540c5a4cb911495f050081592fb91a5863c78d5b3d15b"
+    },
+    {
+      "file": "records-loading-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "912316aa4e48a23e5f006206e58a6afc2e3c671c12fcf16ed85912d9134b50cc"
+    }
+  ]
+}

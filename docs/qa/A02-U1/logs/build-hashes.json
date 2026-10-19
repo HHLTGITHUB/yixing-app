@@ -1,0 +1,19 @@
+{
+  ".runtime/a02-u1/app-debug-preview.apk": "f5839fde728d6d5af88d6ea71a69e4ec20033a190a90ad46f4c5938ed86e86eb",
+  "app/build/app/outputs/flutter-apk/app-debug.apk": "09081c75c4610478e01123750a15ed56880ec050ff6c7ea23efab93cca9500e9",
+  "app/lib/app.dart": "b7217d00427e61979a6e4fe283f5f50e85c27403d1293f03bf03a9f238d83639",
+  "app/lib/core/theme/app_theme.dart": "b0935dc8df5d5c899604c17f2e8c3806f4a7011bd66f285e6311011ea0db0be6",
+  "app/lib/features/journeys/data/trip_repository.dart": "869e7471a2bf3f9110c7ccb64fa46bfb5810697cab25f4ffb8ff8590237ff63b",
+  "app/lib/features/journeys/presentation/journey_card.dart": "a88052b3853bdb361ccbb2f6fe40a97904efc220598f8e44af68a08e1043561c",
+  "app/lib/features/journeys/presentation/journey_list_page.dart": "a062863f914fec8edf3a152218e254e35521c768ddb853e6cdf119b3088b0773",
+  "app/lib/features/journeys/presentation/journeys_page.dart": "b3157268e47117a981b593fcc97ce3fd2f400e87973440ff8ac4dc5f2dc556f5",
+  "app/lib/features/journeys/presentation/place_timeline_page.dart": "fc08255e1aac55a2a5230e8ddc2131fd05f72e73995aa98f60eadc8be91aa171",
+  "app/lib/features/journeys/presentation/trip_selection.dart": "203a3241e3b368ab0033e08fb2d4742cebeac98ba57fa47514fa24bb6940f4e2",
+  "app/lib/features/journeys/presentation/trip_tab_page.dart": "069ddba2ce9684d55e6d79354f66ad95923d81f590c51d60a9a952e292f9ecb7",
+  "app/lib/features/profile/presentation/local_record_page.dart": "2a0ed51847bb621a9f7d55a3b730ae95cb3055b0c24da7fb5ae187d1dc96d71a",
+  "app/test/a02_u1_test.dart": "456bde743db9a6d77aa4d663eb20c0fe5da466c71fca2291f87d19ab1a045611",
+  "app/test/app_test.dart": "19becd51bffbc50dbda7ba3d4dbb46b83cce4d70e949d7df3fdb96ef6b3c87b3",
+  "app/test/c07_test.dart": "55e6b7e3a6f4511fe66ca5f93438e87fbc6efb06bf1c9a9e072f5908fbcd071f",
+  "app/test/place_event_app_test.dart": "a53289edef3163ea3fa9af69c880806c77ee7bca179c7a8e66fcc80f1c796229",
+  "app/test/support/a02_u1_preview.dart": "42a4ac74692de19d34743ce3ea8adef0a112c7752619e097d3e863e49810db06"
+}

@@ -1,0 +1,9 @@
+{
+  "count": 723,
+  "changes": [
+    "app/lib/features/media/presentation/photo_thumbnail.dart",
+    "docs/qa/E02-fix-checks.md",
+    "conductor/tracks.md",
+    "开发计划.md"
+  ]
+}

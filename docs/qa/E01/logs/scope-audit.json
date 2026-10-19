@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-07",
+  "beforeCount": 251,
+  "changed": [
+    {
+      "path": "app/lib\\main.dart",
+      "before": "4DE29605EC2F747494C4E60D6CE7D7788CC46FA60798CFE30E9EC46DB7071D6B",
+      "after": "3E6B13B9B9285F909EA7B0A5F8FE76D4749E4A0412A016A71FA286A69D35132E"
+    },
+    {
+      "path": "app/lib\\features\\profile\\presentation\\privacy_page.dart",
+      "before": "D8ED7DCD643D8A837CA352E3BAF656CD5206E4B0E394A60868DE2AD08BB5DC00",
+      "after": "D05D42F1844FCE1F2CD492AE7A73BC7FD54343B650C34E1A005DD9D90330D452"
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\place_event_detail_page.dart",
+      "before": "868BEFF856DF9D0781DF33AFB7E4F7B845A2EE7A0D8DB683AD84A086AC54FD2B",
+      "after": "D98D83E669CFAEADB92D75BA5DB58E1416EE5B5C67688E5DFC703C457CFEC932"
+    },
+    {
+      "path": "app/lib\\features\\profile\\presentation\\authorization_page.dart",
+      "before": "6009E7DAAF1BF59C90EBCE066D408F2D36ED461EF402C71D3D52E8E193B363A8",
+      "after": "F2F42DA6C1D7D1F8001D0C7B3113A098DBCCA0884964969F44EEAA6DA94DC072"
+    },
+    {
+      "path": "app/lib\\app.dart",
+      "before": "9EB6B567F05BBE63E1D793AA9EFA77F560C66C34E57C8180D702367DDA01D35D",
+      "after": "96A68EBAEFA4052EA85C201CA5692A53345D54B020AC3BD8B0AD9C13A71590F4"
+    },
+    {
+      "path": "app/ios/Runner\\Info.plist",
+      "before": "F7C2683EE56960DA828EA21A45FAD430A6B1DA3E5F5E4E8FA309BEBC87D2215A",
+      "after": "77B2628F49DE5CE2936694CF3CCEE3E6D142729C5076F89202EED306E4372EF4"
+    }
+  ],
+  "missing": [],
+  "scope": "app/lib、原 app/test、Android src、iOS Runner、历史 docs/qa；其他相关文件副本另存本地 baseline",
+  "head": "26a39921539ce9571fe49dcd11b22ee92a52ac3b",
+  "branch": "codex/b02-ios-testflight",
+  "ignoredBaseline": "\".runtime/e01-baseline-20261007/\\345\\274\\200\\345\\217\\221\\350\\256\\241\\345\\210\\222.md\"",
+  "note": "规划文档仍只在本地，未改变忽略规则；生成缓存、APK 与本轮新增证据不在改前哈希范围"
+}

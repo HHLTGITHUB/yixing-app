@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-09-26T07:05:55+08:00",
+  "head": "26a39921539ce9571fe49dcd11b22ee92a52ac3b",
+  "check_command": "pwsh -NoProfile -File .\\scripts\\app.ps1 -Action check",
+  "check_exit_code": 0,
+  "tests_passed": 89,
+  "formatted_files": 37,
+  "format_changes": 0,
+  "diff_check_exit_code": 0,
+  "baseline_files": 778,
+  "changed_baseline_files": 10,
+  "missing_files": [],
+  "unexpected_changes": [],
+  "unexpected_new_files": [],
+  "png_count": 34,
+  "previous_source_and_apk_hashes_unchanged": true,
+  "repository_diff_operations": [
+    [
+      "insert",
+      0,
+      31
+    ]
+  ],
+  "planning_status_lines": [
+    "| A02：目标设计对齐 | 待验收（仅 U1 本轮交付） | 四入口、图 02 首页结构与真实聚合、共享 tripId/删除回退已实现；Windows 89 项测试、Android debug 构建通过，390×844/1.0 与 360/1.3 隔离包实机截图已留存 | [U1 自检](./docs/qa/A02-U1-checks.md)；主 agent 独立业务/视觉复审待做，iOS 本轮未验；U2/U3 与 D/E 仍待开始，整个 A02 不关闭 |",
+    "| A02 | 固化 7 图、导航和逐页视觉交付 | A01 | 《大纲》第五节映射/状态/能力边界；按 U1～U3 与 D/E 交付实际页面和目标/实际截图；最终以独立视觉复审为准 | 待验收（仅 U1）：2026-09-26 四入口/首页已交付；U2/U3 与 D/E 未关闭，7 图最终视觉验收仍待独立复审 |",
+    "| A02-U1 | 四入口、视觉基础与首页 | C04/C07 现有数据；只改 Flutter 表现、必要只读聚合与测试；不动平台/迁移/采集状态 | 图 02 结构和状态截图；真实本周旅程/事件计数、当前旅程/冲突与最近记录；未知里程/地区/天气诚实降级；同旅程导航及 C03～C07 回归 | 待验收：2026-09-26 已交付；Windows 89 项测试、Android debug APK 构建通过，隔离包 390×844/1.0 与 360/1.3 实机截图见 [自检](./docs/qa/A02-U1-checks.md)；主 agent 独立视觉/业务复审待做，iOS 本轮未验 |",
+    "| A02：7 图 UI 对齐 | 待验收（仅 U1 本轮交付） | 2026-09-26 U1 已实现四入口、图 02 首页和真实聚合、共享 tripId 与删除回退；Windows 89 项测试和 Android debug APK 构建通过，隔离测试包实机截图覆盖 390×844/1.0、360/1.3，见 [U1 自检](../docs/qa/A02-U1-checks.md)。主 agent 独立复审待做，iOS 本轮未验；U2/U3、D06/E01～E04 未关闭，C03～C07 原业务结论与 I02 待修复状态保留 |"
+  ],
+  "status": "待验收"
+}

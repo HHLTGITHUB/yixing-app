@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "正式 Android debug",
+    "source": "app/build/app/outputs/flutter-apk/app-debug.apk",
+    "fixedPath": "D:\\yixing-app\\.runtime\\e03-fix-delivery-20261013\\yixing-e03-fix-debug.apk",
+    "bytes": 270172375,
+    "sha256": "39E5A52349C69A9DECE787843D345DCF0674EBB7B4F7B10E448935FA8683F935"
+  },
+  {
+    "kind": "隔离 Android debug",
+    "source": ".runtime/e03-androidqa/app/build/app/outputs/flutter-apk/app-debug.apk",
+    "fixedPath": "D:\\yixing-app\\.runtime\\e03-fix-delivery-20261013\\yixing-e03-fix-qa-debug.apk",
+    "bytes": 270816682,
+    "sha256": "992EF349005C9C5EE901A78D2F6000EFEAACD22A8E10CB2C265052A73E6C1D9F"
+  }
+]

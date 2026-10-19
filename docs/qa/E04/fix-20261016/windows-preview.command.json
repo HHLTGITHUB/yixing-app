@@ -1,0 +1,13 @@
+{
+  "cwd": "D:\\yixing-app\\app",
+  "command": [
+    "D:/yixing-tools/flutter/bin/flutter.bat",
+    "--no-version-check",
+    "run",
+    "-d",
+    "flutter-tester",
+    "-t",
+    "test/support/e04_refresh_race_preview.dart",
+    "--dart-define=E04_REFRESH_CAPTURE_DIR=D:/yixing-app/docs/qa/E04/fix-20261016/windows"
+  ]
+}

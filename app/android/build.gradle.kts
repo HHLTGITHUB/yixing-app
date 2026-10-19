@@ -1,5 +1,7 @@
 allprojects {
     repositories {
+        // 本机网络受限时可在忽略目录预置同版本官方 Maven 包；其他环境仍从中央仓库解析
+        maven { url = uri("../../.runtime/amap-maven") }
         google()
         mavenCentral()
     }

@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    {
+      "fixedPath": "D:\\yixing-app\\.runtime\\e02-delivery-20261008\\yixing-e02-debug.apk",
+      "fixedMatch": true,
+      "workspaceMatch": true
+    },
+    {
+      "fixedPath": "D:\\yixing-app\\.runtime\\e02-delivery-20261008\\yixing-e02-qa-debug.apk",
+      "fixedMatch": true,
+      "workspaceMatch": true
+    }
+  ],
+  "sourcesChecked": 71,
+  "sourceDifferences": [],
+  "screenshotsChecked": 34,
+  "screenshotDifferences": []
+}

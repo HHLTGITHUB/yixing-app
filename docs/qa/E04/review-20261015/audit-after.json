@@ -1,0 +1,22 @@
+{
+  "sourceRecords": 229,
+  "fixedSourceMatches": true,
+  "changedCurrentSourceRecords": [
+    "conductor/tracks.md",
+    "docs/agent-handoff.md",
+    "开发计划.md"
+  ],
+  "allowedStatusDocuments": [
+    "conductor/tracks.md",
+    "docs/agent-handoff.md",
+    "开发计划.md"
+  ],
+  "evidenceRecords": 426,
+  "errors": [],
+  "reportBrokenLinks": [],
+  "diffCheckExit": 0,
+  "productionAndOfficialTestsUnchanged": true,
+  "newReviewDirectory": "docs/qa/E04/review-20261015",
+  "statusDiff": "status-update.diff",
+  "gitHead": "26a39921539ce9571fe49dcd11b22ee92a52ac3b"
+}

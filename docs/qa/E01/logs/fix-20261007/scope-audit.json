@@ -1,0 +1,26 @@
+{
+  "beforeCount": 309,
+  "changed": [
+    {
+      "path": "docs/qa\\E01-checks.md",
+      "before": "6C9EE891A625D13F0706811AFF6E42072318552BEBC6EF2C79B0CD2907A187C4",
+      "after": "0B5397D909D27BD44DCFFE885F61A30A2E1CD4DBF4D5420D52A01CFAC13E21BB"
+    },
+    {
+      "path": "app/test\\e01_media_test.dart",
+      "before": "6C5BEA9A69ADE1E629FABA491C473652D6E4E65F5F765BE444181E595976840E",
+      "after": "334E9C86EDAAD5B9554F56D3C81D22CF2C176DB2FC72E973CD353272347CDF90"
+    },
+    {
+      "path": "app/lib\\features\\media\\data\\image_import_service.dart",
+      "before": "73F9628BFF7F417F8DF06F4762EABCB23C9BF4A7A5418C41F5EF0F7C1FD2A876",
+      "after": "16C7BEF97E89A45B512F704339F56936C58635CF6A6708E07A9BB57216AC58DB"
+    }
+  ],
+  "missing": [],
+  "scope": "原 app/lib、原 app/test、Android src、iOS Runner 与历史 docs/qa；本轮新增文件与构建缓存不在改前哈希范围",
+  "head": "26a39921539ce9571fe49dcd11b22ee92a52ac3b",
+  "reviewReportPreserved": true,
+  "originalProbePreserved": true,
+  "originalArtifactManifestPreserved": true
+}

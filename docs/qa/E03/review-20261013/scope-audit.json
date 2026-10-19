@@ -1,0 +1,25 @@
+{
+  "deliveryManifestEntries": 176,
+  "changedManifestPaths": [
+    {
+      "path": "开发计划.md",
+      "expectedReviewStateChange": true,
+      "sha256": "5E24E06F1EF52D08435F5728F49F7C70BB79E9A5972645359E12E591AB3A9F41"
+    },
+    {
+      "path": "conductor/tracks.md",
+      "expectedReviewStateChange": true,
+      "sha256": "B94A6DB78DB4372EB3E927D32AC4342F9A6DB5949B627A52768F6D54D3D15183"
+    },
+    {
+      "path": "docs/agent-handoff.md",
+      "expectedReviewStateChange": true,
+      "sha256": "081CF4D0ABACA6DFF909EA7EB9475B7DDAA7B0821DC54A9AA4FBA9E94DE79198"
+    }
+  ],
+  "unexpectedSourceChanges": [],
+  "temporaryProbeCopiesRemaining": [],
+  "reviewLinksMissing": [],
+  "diffCheckExit": 0,
+  "stateSyncNote": "文档写入已完成；同步脚本最后控制台中文输出因 cp1252 编码退出 1，文件内容及状态行已在本次检查确认"
+}

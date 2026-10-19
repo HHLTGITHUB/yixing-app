@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-03",
+  "baselineFileCount": 897,
+  "changedExistingFiles": [
+    "conductor/tracks.md"
+  ],
+  "missingExistingFiles": [],
+  "newNonIgnoredFiles": [
+    "docs/qa/A02-U3-review.md",
+    "docs/qa/A02-U3/logs/main-review-apk-20261003.json",
+    "docs/qa/A02-U3/logs/main-review-scope-audit-20261003.json",
+    "docs/qa/A02-U3/logs/main-review-screenshots-20261003.json",
+    "docs/qa/a02-u3-review-probes.dart"
+  ],
+  "planBackup": ".runtime/a02-u3-main-review-20261003/开发计划.before.md",
+  "sourceAndOriginalTestsUnchanged": true,
+  "temporaryAppProbeRemoved": true,
+  "head": "26a39921539ce9571fe49dcd11b22ee92a52ac3b",
+  "knownExistingPathsNotCapturedInHashBaseline": [
+    "UI设计图/01_授权引导页面.png",
+    "UI设计图/02_首页.png",
+    "UI设计图/03_记录中.png",
+    "UI设计图/04_地点事件与详情.png",
+    "UI设计图/05_过往旅程列表.png",
+    "UI设计图/06_旅记时间轴.png",
+    "UI设计图/07_轨迹图.png",
+    "server/doc/若依环境使用手册.docx"
+  ],
+  "baselineLimitation": "起始 git 输出对中文路径加引号，未能纳入这部分原有文件；仅对 897 个已正确解析的文件作修改前后哈希断言"
+}

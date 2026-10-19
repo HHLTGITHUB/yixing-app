@@ -1,0 +1,26 @@
+[
+  {
+    "name": "12-playing-fast-a",
+    "captureStartedSeconds": 0.23500000000058208,
+    "captureCompletedSeconds": 2.0,
+    "sha256": "BABFBA8B7B2B81989DEA918164B20C1CEE62139036C9C482CD3D3814462861A4"
+  },
+  {
+    "name": "13-playing-fast-b",
+    "captureStartedSeconds": 3.5,
+    "captureCompletedSeconds": 4.735000000000582,
+    "sha256": "072FCE2073CDAC59A6B30C93EBC908E5996C880B5CFAC60EE8BB9F244A093D56"
+  },
+  {
+    "name": "14-paused-fast-a",
+    "captureStartedSeconds": 5.125,
+    "captureCompletedSeconds": 6.187999999994645,
+    "sha256": "50407D593A1FC8A12237C84A9914E7CA8FD61A67A06527A45C18588CE38658D5"
+  },
+  {
+    "name": "15-paused-fast-b",
+    "captureStartedSeconds": 8.187999999994645,
+    "captureCompletedSeconds": 9.327999999994063,
+    "sha256": "75AEBE438BDD72925745C776FADD68BC015A9E57F17371889DCB6126C1073813"
+  }
+]

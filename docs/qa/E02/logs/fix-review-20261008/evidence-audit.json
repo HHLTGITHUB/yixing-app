@@ -1,0 +1,695 @@
+{
+  "sourceCount": 71,
+  "sources": [
+    {
+      "path": "app/android\\app\\build.gradle.kts",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\androidTest\\AndroidManifest.xml",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\androidTest\\kotlin\\com\\yixing\\app\\TrackingInstrumentation.kt",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\debug\\AndroidManifest.xml",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\main\\AndroidManifest.xml",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\main\\kotlin\\com\\yixing\\app\\MainActivity.kt",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\main\\kotlin\\com\\yixing\\app\\TrackingService.kt",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\main\\kotlin\\com\\yixing\\app\\TrackingStore.kt",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\main\\res\\drawable-v21\\launch_background.xml",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\main\\res\\drawable\\launch_background.xml",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher.png",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher.png",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher.png",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\main\\res\\values-night\\styles.xml",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\main\\res\\values\\styles.xml",
+      "match": true
+    },
+    {
+      "path": "app/android\\app\\src\\profile\\AndroidManifest.xml",
+      "match": true
+    },
+    {
+      "path": "app/android\\build.gradle.kts",
+      "match": true
+    },
+    {
+      "path": "app/android\\gradle.properties",
+      "match": true
+    },
+    {
+      "path": "app/android\\gradle\\wrapper\\gradle-wrapper.properties",
+      "match": true
+    },
+    {
+      "path": "app/android\\settings.gradle.kts",
+      "match": true
+    },
+    {
+      "path": "app/android\\yixing_android.iml",
+      "match": true
+    },
+    {
+      "path": "app/ios/Runner/Info.plist",
+      "match": true
+    },
+    {
+      "path": "app/lib\\app.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\core\\config\\app_config.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\core\\storage\\app_database.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\core\\theme\\app_theme.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\core\\utils\\uuid_v4.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\data\\place_event_repository.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\data\\trip_repository.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\domain\\journey_time.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\domain\\place_event.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\domain\\trip.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\journey_card.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\journey_detail_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\journey_list_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\journey_tracking_card.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\journeys_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\new_journey_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\place_event_detail_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\place_event_form_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\place_timeline_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\trip_selection.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\journeys\\presentation\\trip_tab_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\map\\data\\map_gateway.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\map\\presentation\\map_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\media\\data\\image_import_service.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\media\\data\\image_picker_adapter.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\media\\data\\local_image_store.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\media\\data\\media_repository.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\media\\data\\thumbnail_cache.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\media\\domain\\image_import_exception.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\media\\domain\\image_media.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\media\\presentation\\event_photo_section.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\media\\presentation\\photo_order_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\media\\presentation\\photo_preview_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\media\\presentation\\photo_thumbnail.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\data\\local_record_repository.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\data\\onboarding_store.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\domain\\local_record_summary.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\presentation\\authorization_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\presentation\\authorization_state.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\presentation\\local_record_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\presentation\\privacy_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\profile\\presentation\\profile_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\features\\tracking\\data\\tracking_repository.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib\\main.dart",
+      "match": true
+    },
+    {
+      "path": "app/pubspec.lock",
+      "match": true
+    },
+    {
+      "path": "app/pubspec.yaml",
+      "match": true
+    },
+    {
+      "path": "app/test/support/e02_android_preview.dart",
+      "match": true
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "production",
+      "copy": "fixedPath",
+      "path": "D:\\yixing-app\\.runtime\\e02-fix-delivery-20261008\\yixing-e02-fixed-debug.apk",
+      "bytes": 270172028,
+      "sha256": "671AFE3E43E9662B3D4ADF0063B88AFA76C48439E786C889F7958163AB3B17F7",
+      "match": true
+    },
+    {
+      "kind": "production",
+      "copy": "workspacePath",
+      "path": "D:\\yixing-app\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+      "bytes": 270172028,
+      "sha256": "671AFE3E43E9662B3D4ADF0063B88AFA76C48439E786C889F7958163AB3B17F7",
+      "match": true
+    },
+    {
+      "kind": "isolated-qa",
+      "copy": "fixedPath",
+      "path": "D:\\yixing-app\\.runtime\\e02-fix-delivery-20261008\\yixing-e02-fixed-qa-debug.apk",
+      "bytes": 261222119,
+      "sha256": "C993E62CC245A1E13540B1FD802FCAC3B5205FA55314DFBD08EF96D4B5C3CD38",
+      "match": true
+    },
+    {
+      "kind": "isolated-qa",
+      "copy": "workspacePath",
+      "path": "D:\\yixing-app\\.runtime\\e02-androidqa\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+      "bytes": 261222119,
+      "sha256": "C993E62CC245A1E13540B1FD802FCAC3B5205FA55314DFBD08EF96D4B5C3CD38",
+      "match": true
+    }
+  ],
+  "windows": [
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/photos-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/photos-grid-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/preview-initial-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/preview-next-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/preview-zoom-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/sort-draft-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/sort-saved-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/photos-last-row-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/detail-bottom-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/journal-photos-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/journal-no-photos-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/journal-earlier-date-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/journal-last-page-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/read-error-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/journal-read-error-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/files-error-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/empty-photos-390-1.0.png",
+      "match": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/photos-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/photos-grid-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/preview-initial-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/preview-next-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/preview-zoom-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/sort-draft-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/sort-saved-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/photos-last-row-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/detail-bottom-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/journal-photos-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/journal-no-photos-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/journal-earlier-date-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/journal-last-page-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/read-error-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/journal-read-error-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/files-error-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    },
+    {
+      "file": "D:/yixing-app/docs/qa/E02/fix-20261008/screenshots/empty-photos-360-1.3.png",
+      "match": true,
+      "size": [
+        360,
+        800
+      ]
+    }
+  ],
+  "android": [
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\fix-20261008\\logs\\android\\journal.png",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\fix-20261008\\logs\\android\\preview-1.png",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\fix-20261008\\logs\\android\\preview-2.png",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\fix-20261008\\logs\\android\\journal-return.png",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\fix-20261008\\logs\\android\\detail.png",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\fix-20261008\\logs\\android\\sort-before.png",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\fix-20261008\\logs\\android\\sort-draft.png",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\fix-20261008\\logs\\android\\sort-saved.png",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\fix-20261008\\logs\\android\\restart-home-confirmed.png",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\fix-20261008\\logs\\android\\restart-list-confirmed.png",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\fix-20261008\\logs\\android\\restart-journal-confirmed.png",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\fix-20261008\\logs\\android\\detail-after-restart-confirmed.png",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    }
+  ]
+}

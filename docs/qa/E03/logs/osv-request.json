@@ -1,0 +1,46 @@
+{
+  "queries": [
+    {
+      "package": {
+        "name": "video_player",
+        "ecosystem": "Pub"
+      },
+      "version": "2.10.1"
+    },
+    {
+      "package": {
+        "name": "video_player_android",
+        "ecosystem": "Pub"
+      },
+      "version": "2.12.2"
+    },
+    {
+      "package": {
+        "name": "video_player_avfoundation",
+        "ecosystem": "Pub"
+      },
+      "version": "2.12.1"
+    },
+    {
+      "package": {
+        "name": "video_player_platform_interface",
+        "ecosystem": "Pub"
+      },
+      "version": "6.9.0"
+    },
+    {
+      "package": {
+        "name": "video_player_web",
+        "ecosystem": "Pub"
+      },
+      "version": "2.4.0"
+    },
+    {
+      "package": {
+        "name": "androidx.media3:media3-exoplayer",
+        "ecosystem": "Maven"
+      },
+      "version": "1.9.2"
+    }
+  ]
+}

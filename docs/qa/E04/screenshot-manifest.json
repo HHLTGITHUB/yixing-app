@@ -1,0 +1,366 @@
+[
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/city-editor-360-800-1.3.png",
+    "bytes": 41204,
+    "width": 360,
+    "height": 800,
+    "sha256": "15953990b53e2c2bf9ec4edc780380f375a37dadfe8211ac689d0a7882fcc98d"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/city-editor-390-844-1.0.png",
+    "bytes": 31703,
+    "width": 390,
+    "height": 844,
+    "sha256": "d295f7d17290ff1bc79cb4bce0ccbdcb04d393b98fc6966e17d9c35bf47ec737"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/city-marked-360-800-1.3.png",
+    "bytes": 39881,
+    "width": 360,
+    "height": 800,
+    "sha256": "14eec5d744127a17fae8a6665a5debf4410739ac42242d458df2040a12a0fa3e"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/city-marked-390-844-1.0.png",
+    "bytes": 32089,
+    "width": 390,
+    "height": 844,
+    "sha256": "5a321fae5ea93d4c46d195aad5f71cb5d82384f3069c12eb299cb96c08928178"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/cover-choice-360-800-1.3.png",
+    "bytes": 36107,
+    "width": 360,
+    "height": 800,
+    "sha256": "0a000b918c319ae8339256024718f8bcdda92cb7746cc7c7d3a7dcd6961df300"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/cover-choice-390-844-1.0.png",
+    "bytes": 27543,
+    "width": 390,
+    "height": 844,
+    "sha256": "ca5c09a8a09175f81e3b91c079c57818afdad315a5a0f54d2be5aea1a7005065"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/cover-file-missing-360-800-1.3.png",
+    "bytes": 41640,
+    "width": 360,
+    "height": 800,
+    "sha256": "dbaf95d2455d947071b87250b21fd36cd900f48eadb58e295a5402c22f22bb69"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/cover-file-missing-390-844-1.0.png",
+    "bytes": 38634,
+    "width": 390,
+    "height": 844,
+    "sha256": "c5fb3781e30a128549486aced8fb41da6966e9ebf11a12f13c4c035816523d12"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/cover-invalid-360-800-1.3.png",
+    "bytes": 40992,
+    "width": 360,
+    "height": 800,
+    "sha256": "4ca76b4c93952a0e6269c103233076938686857b8e00508d50c063725141039c"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/cover-invalid-390-844-1.0.png",
+    "bytes": 37971,
+    "width": 390,
+    "height": 844,
+    "sha256": "83bc7787c3eb7aa2599b5c26f96773ca239717925d19e380e9184c28e5840ae4"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/history-card-360-800-1.3.png",
+    "bytes": 40145,
+    "width": 360,
+    "height": 800,
+    "sha256": "7832732df2e17729c32bb85830dd0fb6f89ea9eb9d7a57ea61c890c3b4090ce2"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/history-card-390-844-1.0.png",
+    "bytes": 32187,
+    "width": 390,
+    "height": 844,
+    "sha256": "0692ffe094238cc1626406029521628010a84a35b66a7bd1632ebdc22656f161"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/history-cover-selected-360-800-1.3.png",
+    "bytes": 43053,
+    "width": 360,
+    "height": 800,
+    "sha256": "5fbe9ea940957da2681f2373025d21c0b26c7d4bbc8780ec80a04fc64a47dba7"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/history-cover-selected-390-844-1.0.png",
+    "bytes": 35953,
+    "width": 390,
+    "height": 844,
+    "sha256": "2add3e79771d9c701c43fde195175f3ba7526d8d46bdfd61a22ede60aa05e597"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/history-data-360-800-1.3.png",
+    "bytes": 42161,
+    "width": 360,
+    "height": 800,
+    "sha256": "3b153229715b0f77479ec71b372bd7eb3ac87c654fbfeafb3c2896d30fbb639d"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/history-data-390-844-1.0.png",
+    "bytes": 36920,
+    "width": 390,
+    "height": 844,
+    "sha256": "8f2f11d7b886f824609c94d07c8d0b27bf29d93199acbf169694c25a9dd33003"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/history-empty-360-800-1.3.png",
+    "bytes": 43409,
+    "width": 360,
+    "height": 800,
+    "sha256": "46ad80228e017bf6e276dde25a7cb2a48841ad428e4da566678be090f86179db"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/history-empty-390-844-1.0.png",
+    "bytes": 36836,
+    "width": 390,
+    "height": 844,
+    "sha256": "f6952e531215d94804d957ddeae5d3418f804e23a28cc0704b4efd09f0b24ca3"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/history-loading-360-800-1.3.png",
+    "bytes": 31502,
+    "width": 360,
+    "height": 800,
+    "sha256": "3d7e3540ac6955c5ceb4fe639c4ccd7dd73192c370cb0499bf907c71f38f1f4e"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/history-loading-390-844-1.0.png",
+    "bytes": 27930,
+    "width": 390,
+    "height": 844,
+    "sha256": "43e004ea396aee9e2326e60cb003023a8cf50421f20952b8053e309e83eba74c"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/home-cover-360-800-1.3.png",
+    "bytes": 52108,
+    "width": 360,
+    "height": 800,
+    "sha256": "bfda742349332342915eb0618eb8c2c221e696f5f512bd725ab6a6a12edc6b18"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/home-cover-390-844-1.0.png",
+    "bytes": 57613,
+    "width": 390,
+    "height": 844,
+    "sha256": "eb26e7aa9f0ff15348591978b0aa97268b3128baa9ab85f70af6fb9488e0456b"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/home-neutral-360-800-1.3.png",
+    "bytes": 51521,
+    "width": 360,
+    "height": 800,
+    "sha256": "4096146b7227926e3cf51542018ece558e9c048c2fe4b28d0a66e2f65acfdf56"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/home-neutral-390-844-1.0.png",
+    "bytes": 58152,
+    "width": 390,
+    "height": 844,
+    "sha256": "6cef08d2a8d0a562a311c0676359513ac2faa52dd112af8e6f7cd62e74ca3c33"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/journal-cover-360-800-1.3.png",
+    "bytes": 58063,
+    "width": 360,
+    "height": 800,
+    "sha256": "9d5f63cd65d03bc50141d67fbe06f0ba8289e59b01cc565c2f22f8282121211a"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/journal-cover-390-844-1.0.png",
+    "bytes": 52466,
+    "width": 390,
+    "height": 844,
+    "sha256": "c54306f7463af47905c8a13d2078ddacf2d1cc7bf70178194e47eff134541db0"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/pagination-error-360-800-1.3.png",
+    "bytes": 35405,
+    "width": 360,
+    "height": 800,
+    "sha256": "1aea779ab4cacfc9fce5c7e51f9f01e99f5843fe2400a70ba677357f6a089a4a"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/pagination-error-390-844-1.0.png",
+    "bytes": 31845,
+    "width": 390,
+    "height": 844,
+    "sha256": "d572c4d3e8a0b5f25c1603bacf90ffaf7a0c8d272ba4d6b93e3607fbb6b26afe"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/pagination-first-end-360-800-1.3.png",
+    "bytes": 32885,
+    "width": 360,
+    "height": 800,
+    "sha256": "600fc60c74275ca932be0a8de71eeb325e372d2eac0cad933cb8cf3065202997"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/pagination-first-end-390-844-1.0.png",
+    "bytes": 29714,
+    "width": 390,
+    "height": 844,
+    "sha256": "6717a80a3269eca9a2ca3edb96bd4ad9e4b7ccd7f36fc3a2f6b6cda82e0bc711"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/pagination-loaded-360-800-1.3.png",
+    "bytes": 36493,
+    "width": 360,
+    "height": 800,
+    "sha256": "c6d05076753d6b7ba8ffc092d11885408325545b7dfc8e301f494f5f9eef5403"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/pagination-loaded-390-844-1.0.png",
+    "bytes": 35086,
+    "width": 390,
+    "height": 844,
+    "sha256": "6935a8a0f293fee6b9084adcff79272151e7cc75df0aaa054379388442825d60"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/read-error-360-800-1.3.png",
+    "bytes": 35079,
+    "width": 360,
+    "height": 800,
+    "sha256": "402f0c0dc7dc198707982b7a4413f4d516f1fc13d416b7f2881680e12ead8222"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/read-error-390-844-1.0.png",
+    "bytes": 29926,
+    "width": 390,
+    "height": 844,
+    "sha256": "a2ae5195e4c0efaa1bfcb0897ecccc9fedb34f8d33ea6047877402ba749ab8f8"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/read-retried-360-800-1.3.png",
+    "bytes": 42967,
+    "width": 360,
+    "height": 800,
+    "sha256": "43b176ed96db68d6a6edcaa87b2ab66d1a4725548cf1267cab2a66a6bc709547"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/read-retried-390-844-1.0.png",
+    "bytes": 40887,
+    "width": 390,
+    "height": 844,
+    "sha256": "8b35f2122eadf15a28aada2138c58ba8078f701fac491a1c0e28c78087715670"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/return-refreshed-360-800-1.3.png",
+    "bytes": 36493,
+    "width": 360,
+    "height": 800,
+    "sha256": "c6d05076753d6b7ba8ffc092d11885408325545b7dfc8e301f494f5f9eef5403"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/return-refreshed-390-844-1.0.png",
+    "bytes": 35086,
+    "width": 390,
+    "height": 844,
+    "sha256": "6935a8a0f293fee6b9084adcff79272151e7cc75df0aaa054379388442825d60"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/return-target-360-800-1.3.png",
+    "bytes": 28863,
+    "width": 360,
+    "height": 800,
+    "sha256": "a3d2bc7d6a6fae0a7332b3da0423be9e72727312f996f2aadf4cac163e8f029c"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/return-target-390-844-1.0.png",
+    "bytes": 25478,
+    "width": 390,
+    "height": 844,
+    "sha256": "01bc244cca6167d4478763e3ccaf7ce7956e769399c41aa1dc7a44a35ee1cfed"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/search-no-results-360-800-1.3.png",
+    "bytes": 40881,
+    "width": 360,
+    "height": 800,
+    "sha256": "75fc5a9347636984690b3b3418deb7b2e05519316d30e753e70b65a183062ed7"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/search-no-results-390-844-1.0.png",
+    "bytes": 36944,
+    "width": 390,
+    "height": 844,
+    "sha256": "75c4d149d80c1f187e8d32e46fa09ab36f230d3f499c6e881b603c03e5e82a61"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/search-oldest-360-800-1.3.png",
+    "bytes": 40405,
+    "width": 360,
+    "height": 800,
+    "sha256": "c72a85490595c27479614f82e4e66305ccbca3f02a49df16a27b8ab98e674db2"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/search-oldest-390-844-1.0.png",
+    "bytes": 35577,
+    "width": 390,
+    "height": 844,
+    "sha256": "776cade8ab218d32e7ce14e77d237c59a377338cc6851e5498085f262f938673"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/search-saved-city-360-800-1.3.png",
+    "bytes": 39033,
+    "width": 360,
+    "height": 800,
+    "sha256": "ab504b23db2c9c5938f0850f6770e7b5b78abc9b2dcee3c4b0740d0a966794fc"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/search-saved-city-390-844-1.0.png",
+    "bytes": 34405,
+    "width": 390,
+    "height": 844,
+    "sha256": "fe70ea506154925bd636fbd3a1bc223f8e606fac830f7094f3a46f8368c905fd"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/time-search-card-360-800-1.3.png",
+    "bytes": 43716,
+    "width": 360,
+    "height": 800,
+    "sha256": "d6998e3d3a8523eed176121cd21751680dd83b08a49afb17d576acbc174ff4c3"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/time-search-card-390-844-1.0.png",
+    "bytes": 38937,
+    "width": 390,
+    "height": 844,
+    "sha256": "fb089049038c818d1e9fd369455165b155b24c05d06a01b6f55bece50b28c21a"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/time-search-combined-360-800-1.3.png",
+    "bytes": 39051,
+    "width": 360,
+    "height": 800,
+    "sha256": "d8a532b730c80e1c65b4a5ac713127b6911b8b5de70100a4def20e63f803cb05"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/time-search-combined-390-844-1.0.png",
+    "bytes": 37171,
+    "width": 390,
+    "height": 844,
+    "sha256": "73e5ab77f6d18d8fceff672329f96921ade5f955c34359b7321c2a642c204fb3"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/unmarked-city-360-800-1.3.png",
+    "bytes": 43065,
+    "width": 360,
+    "height": 800,
+    "sha256": "c3e2b143904e6158b4d368ddcac30836dd95cfddcfb32508b39497f612011937"
+  },
+  {
+    "path": "docs/qa/E04/windows-v7-evidence/unmarked-city-390-844-1.0.png",
+    "bytes": 37738,
+    "width": 390,
+    "height": 844,
+    "sha256": "62c98867b5160cd0223e331dec5e241097d60de927183c2e3f2081367693f0f1"
+  }
+]

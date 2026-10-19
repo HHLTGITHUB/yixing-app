@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-12",
+  "baselineFiles": 1250,
+  "changed": [
+    "docs/qa/E02-checks.md",
+    "docs/qa/E02-fix-checks.md",
+    "docs/qa/E02-resize-fix-checks.md",
+    "conductor/tracks.md",
+    "开发计划.md"
+  ],
+  "missing": [],
+  "head": "26a39921539ce9571fe49dcd11b22ee92a52ac3b",
+  "branch": "codex/b02-ios-testflight",
+  "headUnchanged": true,
+  "branchUnchanged": true,
+  "productionUnchanged": true,
+  "formalTestsUnchanged": true,
+  "priorReportsAndProbesUnchanged": true,
+  "temporaryProbes": [],
+  "diffCheckExitCode": 0
+}

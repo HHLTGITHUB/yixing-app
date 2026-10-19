@@ -1,0 +1,58 @@
+{
+  "device": "emulator-5554 Android 15 / API 35",
+  "installedApkSha256": "C993E62CC245A1E13540B1FD802FCAC3B5205FA55314DFBD08EF96D4B5C3CD38",
+  "mediaRowsUnchanged": true,
+  "mediaRows": 4,
+  "rotationRestored": {
+    "user_rotation": 0,
+    "accelerometer_rotation": 1
+  },
+  "packageForceStopped": true,
+  "screenshots": [
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\logs\\fix-review-20261008\\android-detail.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "sha256": "9e01bf08bf6bbe35c2f895c6d0f442916772d92cac71a3a44de4bcfd2b969ad9",
+      "errorCount": 0
+    },
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\logs\\fix-review-20261008\\android-preview.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "sha256": "8d36a2830bd088df98f45503a6d0a1d4f2b878969b7a8591615a58dadf747909",
+      "errorCount": 0
+    },
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\logs\\fix-review-20261008\\android-detail-return.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "sha256": "9e01bf08bf6bbe35c2f895c6d0f442916772d92cac71a3a44de4bcfd2b969ad9",
+      "errorCount": 0
+    },
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\logs\\fix-review-20261008\\android-rotated-error.png",
+      "size": [
+        2400,
+        1080
+      ],
+      "sha256": "b82c6be235db9ddb8cd54a056f2d4cee06430a144ee8472a2f1d5be54070d566",
+      "errorCount": 3
+    },
+    {
+      "file": "D:\\yixing-app\\docs\\qa\\E02\\logs\\fix-review-20261008\\android-retry-one.png",
+      "size": [
+        2400,
+        1080
+      ],
+      "sha256": "39431ae30c289fd0674b580be4d2c62a3ad85d022a21ade2a9e5905ec6499ed2",
+      "errorCount": 2
+    }
+  ]
+}

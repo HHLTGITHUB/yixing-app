@@ -1,0 +1,95 @@
+{
+  "manifestEntries": 212,
+  "changedPaths": [
+    {
+      "path": "开发计划.md",
+      "expectedStateChange": true,
+      "sha256": "E23D6FFDA9299E8E700AEC7C812B1E048044D387FC6141876E1E48E1D50C85EE"
+    },
+    {
+      "path": "conductor/tracks.md",
+      "expectedStateChange": true,
+      "sha256": "0BF2FBF927BB3772C8BBA5CBB44373CC36F9EF86A89375047DD203A8CDA8E9F8"
+    },
+    {
+      "path": "docs/agent-handoff.md",
+      "expectedStateChange": true,
+      "sha256": "EC797E3E4110C50A577B3440040CC6549E6A67C84DB863D8922497B6E11A64AC"
+    },
+    {
+      "path": "docs/qa/E03-checks.md",
+      "expectedStateChange": true,
+      "sha256": "29F6AED3634EC4DE6CFB974EC5CEC627C4838E642CA2D27F61CED0FD7CF81E64"
+    },
+    {
+      "path": "docs/qa/E03-fix-checks.md",
+      "expectedStateChange": true,
+      "sha256": "0816F7E3DB5049B67D7293306F93227D904015C5EAE8D5A74C385D8721398391"
+    },
+    {
+      "path": "docs/qa/E03-fix-review.md",
+      "expectedStateChange": true,
+      "sha256": "C02ABD1921562F01B63D36D5D583CA4D65883F020D2DB1593630C05BF728684B"
+    },
+    {
+      "path": "docs/qa/E03-journal-fix-checks.md",
+      "expectedStateChange": true,
+      "sha256": "8BA0A312F2ACEF5136B6B05CE205EBB7B0DCE2C73AD61A419713A4212AEB908A"
+    },
+    {
+      "path": "docs/qa/E03-review.md",
+      "expectedStateChange": true,
+      "sha256": "E9AAB218235749317ECE910F10CCD25D334223C6DCA464F3910BBE5065EBDB65"
+    }
+  ],
+  "unexpectedChanges": [],
+  "missingReviewLinks": [],
+  "temporaryProbeCopiesRemaining": [],
+  "historicalReviewBodiesPreserved": {
+    "docs/qa/E03-review.md": true,
+    "docs/qa/E03-fix-checks.md": true,
+    "docs/qa/E03-checks.md": true,
+    "docs/qa/E03-fix-review.md": true,
+    "docs/qa/E03-journal-fix-checks.md": true
+  },
+  "originalProbeSources": [
+    {
+      "path": "docs/qa/E03/fix-review-20261014/e03-latest-journal-probes.dart",
+      "unchangedSincePreviousReview": true,
+      "copyMatches": true
+    },
+    {
+      "path": "docs/qa/E03/review-20261013/e03-main-recovery-probes.dart",
+      "unchangedSincePreviousReview": true,
+      "copyMatches": true
+    },
+    {
+      "path": "docs/qa/E03/review-20261013/e03-main-create-failure-probe.dart",
+      "unchangedSincePreviousReview": true,
+      "copyMatches": true
+    },
+    {
+      "path": "docs/qa/e01-main-review-probes.dart",
+      "unchangedSincePreviousReview": true,
+      "copyMatches": true
+    },
+    {
+      "path": "docs/qa/e02-review-probes.dart",
+      "unchangedSincePreviousReview": true,
+      "copyMatches": true
+    },
+    {
+      "path": "docs/qa/E02/probes/a02-u1-compatible-probes.dart",
+      "unchangedSincePreviousReview": true,
+      "copyMatches": true
+    },
+    {
+      "path": "docs/qa/e02-fix-review-probes.dart",
+      "unchangedSincePreviousReview": true,
+      "copyMatches": true
+    }
+  ],
+  "oldFixedApkCount": 4,
+  "newQaApkInstalled": false,
+  "diffCheckExit": 0
+}

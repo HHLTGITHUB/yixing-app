@@ -1,0 +1,44 @@
+--- E03 开工基线
+
++++ 当前正式测试
+
+@@ -303,7 +303,7 @@
+
+       final restored = await TripRepository(database.connection).getCurrent();
+       expect(restored?.title, '持久化旅程');
+       expect(restored?.status, TripStatus.paused);
+-      expect(await database.connection.getVersion(), 4);
++      expect(await database.connection.getVersion(), 5);
+     } finally {
+       await database.close();
+       // 只移除本用例创建的临时目录
+@@ -389,7 +389,7 @@
+
+       expect(resumed.status, TripStatus.active);
+       await repository.end('old-open');
+       expect((await repository.listOpen()).single.id, 'new-open');
+-      expect(await database.connection.getVersion(), 4);
++      expect(await database.connection.getVersion(), 5);
+     } finally {
+       await database.close();
+       if (directory.path.startsWith(Directory.systemTemp.path) &&
+@@ -465,7 +465,7 @@
+
+         }),
+         throwsA(isA<DatabaseException>()),
+       );
+-      expect(await database.connection.getVersion(), 4);
++      expect(await database.connection.getVersion(), 5);
+     } finally {
+       await database.close();
+       if (directory.path.startsWith(Directory.systemTemp.path) &&
+@@ -544,7 +544,7 @@
+
+       path: path,
+     );
+     try {
+-      expect(await upgraded.connection.getVersion(), 4);
++      expect(await upgraded.connection.getVersion(), 5);
+       expect(
+         (await upgraded.connection.query('track_point')).single['segment_id'],
+         isNull,

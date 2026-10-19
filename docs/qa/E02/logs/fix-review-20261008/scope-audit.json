@@ -1,0 +1,131 @@
+{
+  "date": "2026-10-08",
+  "baselineFiles": 1173,
+  "head": "26a39921539ce9571fe49dcd11b22ee92a52ac3b",
+  "branch": "codex/b02-ios-testflight",
+  "headUnchanged": true,
+  "branchUnchanged": true,
+  "changed": [
+    "docs/qa/E02-checks.md",
+    "docs/qa/E02-fix-checks.md",
+    "conductor/tracks.md",
+    "开发计划.md"
+  ],
+  "missing": [],
+  "added": [
+    "docs/qa/E02-fix-review.md",
+    "docs/qa/E02/logs/fix-review-20261008/android-detail-before-preview.png",
+    "docs/qa/E02/logs/fix-review-20261008/android-detail-before-preview.xml",
+    "docs/qa/E02/logs/fix-review-20261008/android-detail-return.png",
+    "docs/qa/E02/logs/fix-review-20261008/android-detail-return.xml",
+    "docs/qa/E02/logs/fix-review-20261008/android-detail.png",
+    "docs/qa/E02/logs/fix-review-20261008/android-detail.xml",
+    "docs/qa/E02/logs/fix-review-20261008/android-home-return.png",
+    "docs/qa/E02/logs/fix-review-20261008/android-home-return.xml",
+    "docs/qa/E02/logs/fix-review-20261008/android-home.png",
+    "docs/qa/E02/logs/fix-review-20261008/android-home.xml",
+    "docs/qa/E02/logs/fix-review-20261008/android-journal.png",
+    "docs/qa/E02/logs/fix-review-20261008/android-journal.xml",
+    "docs/qa/E02/logs/fix-review-20261008/android-journey.png",
+    "docs/qa/E02/logs/fix-review-20261008/android-journey.xml",
+    "docs/qa/E02/logs/fix-review-20261008/android-list.png",
+    "docs/qa/E02/logs/fix-review-20261008/android-list.xml",
+    "docs/qa/E02/logs/fix-review-20261008/android-preview.png",
+    "docs/qa/E02/logs/fix-review-20261008/android-preview.xml",
+    "docs/qa/E02/logs/fix-review-20261008/android-regression-evidence.json",
+    "docs/qa/E02/logs/fix-review-20261008/android-retry-one.png",
+    "docs/qa/E02/logs/fix-review-20261008/android-retry-one.xml",
+    "docs/qa/E02/logs/fix-review-20261008/android-rotated-error.png",
+    "docs/qa/E02/logs/fix-review-20261008/android-rotated-error.xml",
+    "docs/qa/E02/logs/fix-review-20261008/android-rotated-top.png",
+    "docs/qa/E02/logs/fix-review-20261008/android-rotated-top.xml",
+    "docs/qa/E02/logs/fix-review-20261008/audit-android-and-contact.py",
+    "docs/qa/E02/logs/fix-review-20261008/contact-360-1.3.png",
+    "docs/qa/E02/logs/fix-review-20261008/contact-390-1.0.png",
+    "docs/qa/E02/logs/fix-review-20261008/emulator-before.txt",
+    "docs/qa/E02/logs/fix-review-20261008/evidence-audit.json",
+    "docs/qa/E02/logs/fix-review-20261008/fix-delta-audit.json",
+    "docs/qa/E02/logs/fix-review-20261008/installed-apk-hash.txt",
+    "docs/qa/e02-fix-review-probes.dart"
+  ],
+  "productionFiles": {
+    "count": 108,
+    "allUnchanged": true
+  },
+  "formalTestFiles": {
+    "testCount": 16,
+    "includingSupportCount": 25,
+    "allUnchanged": true
+  },
+  "protectedEvidence": [
+    {
+      "path": "docs/qa/E02-review.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/qa/e02-review-probes.dart",
+      "unchanged": true
+    },
+    {
+      "path": "docs/qa/e01-main-review-probes.dart",
+      "unchanged": true
+    },
+    {
+      "path": "docs/qa/E02/probes/a02-u1-compatible-probes.dart",
+      "unchanged": true
+    }
+  ],
+  "temporaryProbesRemaining": [],
+  "diffCheckExitCode": 0,
+  "preexistingDeletedPaths": [
+    {
+      "path": "app/android/app/src/main/kotlin/com/example/yixing/MainActivity.kt",
+      "presentInBaselineStatus": true,
+      "presentInFinalStatus": true
+    }
+  ],
+  "preservedBaselineOriginalProbe": true,
+  "reviewEvidenceFiles": [
+    "android-audit.log",
+    "android-detail-before-preview.png",
+    "android-detail-before-preview.xml",
+    "android-detail-return.png",
+    "android-detail-return.xml",
+    "android-detail.png",
+    "android-detail.xml",
+    "android-home-return.png",
+    "android-home-return.xml",
+    "android-home.png",
+    "android-home.xml",
+    "android-journal.png",
+    "android-journal.xml",
+    "android-journey.png",
+    "android-journey.xml",
+    "android-list.png",
+    "android-list.xml",
+    "android-preview.png",
+    "android-preview.xml",
+    "android-regression-evidence.json",
+    "android-retry-one.png",
+    "android-retry-one.xml",
+    "android-rotated-error.png",
+    "android-rotated-error.xml",
+    "android-rotated-top.png",
+    "android-rotated-top.xml",
+    "audit-android-and-contact.py",
+    "contact-360-1.3.png",
+    "contact-390-1.0.png",
+    "diff-check.log",
+    "emulator-before.txt",
+    "evidence-audit.json",
+    "final-status.txt",
+    "fix-delta-audit.json",
+    "full-check.log",
+    "installed-apk-hash.txt",
+    "new-probes-before-fix.log",
+    "new-probes-confirmed.log",
+    "probes-final.log",
+    "probes-initial.log",
+    "scope-audit.json"
+  ]
+}

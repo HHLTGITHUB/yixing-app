@@ -1,0 +1,374 @@
+{
+  "sources": [
+    {
+      "path": "app/android/app/build.gradle.kts",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/androidTest/AndroidManifest.xml",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/androidTest/kotlin/com/yixing/app/TrackingInstrumentation.kt",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/debug/AndroidManifest.xml",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/main/AndroidManifest.xml",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/main/kotlin/com/yixing/app/MainActivity.kt",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/main/kotlin/com/yixing/app/TrackingService.kt",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/main/kotlin/com/yixing/app/TrackingStore.kt",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/main/res/drawable-v21/launch_background.xml",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/main/res/drawable/launch_background.xml",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/main/res/values-night/styles.xml",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/main/res/values/styles.xml",
+      "match": true
+    },
+    {
+      "path": "app/android/app/src/profile/AndroidManifest.xml",
+      "match": true
+    },
+    {
+      "path": "app/android/build.gradle.kts",
+      "match": true
+    },
+    {
+      "path": "app/android/gradle.properties",
+      "match": true
+    },
+    {
+      "path": "app/android/gradle/wrapper/gradle-wrapper.properties",
+      "match": true
+    },
+    {
+      "path": "app/android/settings.gradle.kts",
+      "match": true
+    },
+    {
+      "path": "app/android/yixing_android.iml",
+      "match": true
+    },
+    {
+      "path": "app/ios/Runner/Info.plist",
+      "match": true
+    },
+    {
+      "path": "app/lib/app.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/core/config/app_config.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/core/storage/app_database.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/core/theme/app_theme.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/core/utils/uuid_v4.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/data/place_event_repository.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/data/trip_repository.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/domain/journey_time.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/domain/place_event.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/domain/trip.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/presentation/journey_card.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/presentation/journey_detail_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/presentation/journey_list_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/presentation/journey_tracking_card.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/presentation/journeys_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/presentation/new_journey_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/presentation/place_event_detail_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/presentation/place_event_form_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/presentation/place_timeline_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/presentation/trip_selection.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/journeys/presentation/trip_tab_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/map/data/map_gateway.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/map/presentation/map_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/media/data/image_import_service.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/media/data/image_picker_adapter.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/media/data/local_image_store.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/media/data/media_repository.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/media/data/thumbnail_cache.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/media/domain/image_import_exception.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/media/domain/image_media.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/media/presentation/event_photo_section.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/media/presentation/photo_order_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/media/presentation/photo_preview_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/media/presentation/photo_thumbnail.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/profile/data/local_record_repository.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/profile/data/onboarding_store.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/profile/domain/local_record_summary.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/profile/presentation/authorization_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/profile/presentation/authorization_state.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/profile/presentation/local_record_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/profile/presentation/privacy_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/profile/presentation/profile_page.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/features/tracking/data/tracking_repository.dart",
+      "match": true
+    },
+    {
+      "path": "app/lib/main.dart",
+      "match": true
+    },
+    {
+      "path": "app/pubspec.lock",
+      "match": true
+    },
+    {
+      "path": "app/pubspec.yaml",
+      "match": true
+    },
+    {
+      "path": "app/test/support/e02_android_preview.dart",
+      "match": true
+    }
+  ],
+  "apkChecks": [
+    {
+      "name": "yixing-e02-fixed-debug.apk",
+      "bytes": 270172028,
+      "sha256": "5FF6986B96EEDF087A727AEA723A5C8329B9DBDE1963434530232E504F4074E9",
+      "match": true
+    },
+    {
+      "name": "yixing-e02-fixed-qa-debug.apk",
+      "bytes": 261222584,
+      "sha256": "9CE2DB1FE6F3225C2DDED71F43F197A38418C30BDC4957B2223DB5D000064654",
+      "match": true
+    },
+    {
+      "name": "installed-after.apk",
+      "bytes": 261222584,
+      "sha256": "9CE2DB1FE6F3225C2DDED71F43F197A38418C30BDC4957B2223DB5D000064654",
+      "match": true
+    }
+  ],
+  "shotAudit": [
+    {
+      "name": "android-home",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "name": "android-list",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "name": "android-journey-tab",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "name": "android-journal",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "name": "android-journal-photos",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "name": "android-detail-fixed",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "name": "android-preview-fixed",
+      "match": true,
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    {
+      "name": "android-landscape-fixed",
+      "match": true,
+      "size": [
+        2400,
+        1080
+      ]
+    }
+  ]
+}

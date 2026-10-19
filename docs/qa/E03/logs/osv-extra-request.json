@@ -1,0 +1,18 @@
+{
+  "queries": [
+    {
+      "package": {
+        "name": "html",
+        "ecosystem": "Pub"
+      },
+      "version": "0.15.7"
+    },
+    {
+      "package": {
+        "name": "csslib",
+        "ecosystem": "Pub"
+      },
+      "version": "1.0.2"
+    }
+  ]
+}

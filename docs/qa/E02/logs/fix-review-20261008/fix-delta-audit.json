@@ -1,0 +1,19 @@
+{
+  "baselineFiles": 158,
+  "changed": [
+    "开发计划.md",
+    "app/lib\\features\\journeys\\presentation\\place_timeline_page.dart",
+    "app/lib\\features\\media\\data\\thumbnail_cache.dart",
+    "app/lib\\features\\media\\presentation\\photo_preview_page.dart",
+    "app/lib\\features\\media\\presentation\\photo_thumbnail.dart",
+    "conductor/tracks.md",
+    "docs/qa/E02-checks.md"
+  ],
+  "missing": [],
+  "productionChanges": [
+    "app/lib\\features\\journeys\\presentation\\place_timeline_page.dart",
+    "app/lib\\features\\media\\data\\thumbnail_cache.dart",
+    "app/lib\\features\\media\\presentation\\photo_preview_page.dart",
+    "app/lib\\features\\media\\presentation\\photo_thumbnail.dart"
+  ]
+}

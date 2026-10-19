@@ -10,6 +10,7 @@ final class Trip {
     required this.timeZone,
     required this.updatedAt,
     this.endedAt,
+    this.cityName,
   });
 
   final String id;
@@ -19,6 +20,8 @@ final class Trip {
   final DateTime? endedAt;
   final String timeZone;
   final DateTime updatedAt;
+  // 用户为整段旅程手动标注的单城市标签，未知和旧记录保持 null
+  final String? cityName;
 
   factory Trip.fromRow(Map<String, Object?> row) {
     final status = switch (row['status']) {
@@ -47,6 +50,7 @@ final class Trip {
         row['updated_at'] as int,
         isUtc: true,
       ),
+      cityName: row['city_name'] as String?,
     );
   }
 }

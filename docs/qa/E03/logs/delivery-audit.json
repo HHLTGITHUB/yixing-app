@@ -1,0 +1,997 @@
+{
+  "changedBaselineFiles": [
+    "开发计划.md",
+    "app/android\\app\\src\\main\\java\\io\\flutter\\plugins\\GeneratedPluginRegistrant.java",
+    "app/android\\app\\src\\main\\kotlin\\com\\yixing\\app\\MainActivity.kt",
+    "app/android\\app\\src\\main\\kotlin\\com\\yixing\\app\\TrackingStore.kt",
+    "app/ios\\Runner\\AppDelegate.swift",
+    "app/ios\\Runner\\GeneratedPluginRegistrant.m",
+    "app/ios\\Runner\\Info.plist",
+    "app/lib\\app.dart",
+    "app/lib\\core\\storage\\app_database.dart",
+    "app/lib\\features\\journeys\\presentation\\journey_detail_page.dart",
+    "app/lib\\features\\journeys\\presentation\\place_event_detail_page.dart",
+    "app/lib\\features\\journeys\\presentation\\place_timeline_page.dart",
+    "app/lib\\features\\journeys\\presentation\\trip_tab_page.dart",
+    "app/lib\\features\\media\\data\\image_import_service.dart",
+    "app/lib\\features\\media\\data\\media_repository.dart",
+    "app/lib\\features\\profile\\presentation\\authorization_page.dart",
+    "app/lib\\features\\profile\\presentation\\privacy_page.dart",
+    "app/lib\\main.dart",
+    "app/pubspec.lock",
+    "app/pubspec.yaml",
+    "app/test\\database_test.dart",
+    "conductor/tech-stack.md",
+    "conductor/tracks.md",
+    "docs/agent-handoff.md",
+    "docs/open-source.md"
+  ],
+  "missingBaselineFiles": [],
+  "originalTests": [
+    {
+      "path": "app/test/a02_u1_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    },
+    {
+      "path": "app/test/a02_u2_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    },
+    {
+      "path": "app/test/a02_u3_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    },
+    {
+      "path": "app/test/app_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    },
+    {
+      "path": "app/test/c07_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    },
+    {
+      "path": "app/test/database_test.dart",
+      "unchanged": false,
+      "expectedVersionAssertionsOnly": true
+    },
+    {
+      "path": "app/test/e01_media_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    },
+    {
+      "path": "app/test/e01_page_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    },
+    {
+      "path": "app/test/e02_fix_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    },
+    {
+      "path": "app/test/e02_media_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    },
+    {
+      "path": "app/test/e02_page_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    },
+    {
+      "path": "app/test/e02_rotation_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    },
+    {
+      "path": "app/test/map_page_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    },
+    {
+      "path": "app/test/place_event_app_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    },
+    {
+      "path": "app/test/place_event_repository_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    },
+    {
+      "path": "app/test/tracking_recovery_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    },
+    {
+      "path": "app/test/tracking_repository_test.dart",
+      "unchanged": true,
+      "expectedVersionAssertionsOnly": false
+    }
+  ],
+  "fixedSourceMismatch": [],
+  "apks": [
+    {
+      "kind": "正式 Android debug",
+      "source": "app/build/app/outputs/flutter-apk/app-debug.apk",
+      "fixedPath": "D:\\yixing-app\\.runtime\\e03-delivery-20261012\\yixing-e03-debug.apk",
+      "bytes": 270172375,
+      "sha256": "FCD6CE706A7E670E797056B53400CD5AD59EDF8B545420A352AF836228127622",
+      "fixedMatches": true,
+      "workingMatches": true
+    },
+    {
+      "kind": "隔离 Android debug",
+      "source": ".runtime/e03-androidqa/app/build/app/outputs/flutter-apk/app-debug.apk",
+      "fixedPath": "D:\\yixing-app\\.runtime\\e03-delivery-20261012\\yixing-e03-qa-debug.apk",
+      "bytes": 270816193,
+      "sha256": "944CDD1E33554FD49710EDCAD0BF41B9A6D3912D9CC0AF2DF1EFFC1481E32DAA",
+      "fixedMatches": true,
+      "workingMatches": true
+    }
+  ],
+  "installedQaApkMatchesFixed": true,
+  "screenshots": [
+    {
+      "path": "docs/qa/E03/windows-final/detail-360-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "bytes": 51706,
+      "sha256": "1F0056025C42AF3FAFB71A4723710375D456EAEE717EB092D9BFF195CC3404A2"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/detail-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "bytes": 60046,
+      "sha256": "ADC896E1B8307927F05913B4F8865CA251AFB97A609F9E8BC135DBF86B28BFF7"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/detail-return-360-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "bytes": 59481,
+      "sha256": "C21AD00550175205C8DC95EFC77BB50D2F55546FF2D98EE84119C470E5C4ADFF"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/detail-return-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "bytes": 59246,
+      "sha256": "DDE2BE191FE7AEF481DBB2584B5D5D918FF36F268014AC4AF5BEAACC53669924"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/detail-rotation-return-844-390.png",
+      "size": [
+        844,
+        390
+      ],
+      "bytes": 30341,
+      "sha256": "8A6E88196D49245B92C9C961DB7C2A78C73690A609A607A21F0B76DEC29410CC"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/detail-videos-360-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "bytes": 59481,
+      "sha256": "C21AD00550175205C8DC95EFC77BB50D2F55546FF2D98EE84119C470E5C4ADFF"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/detail-videos-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "bytes": 59246,
+      "sha256": "DDE2BE191FE7AEF481DBB2584B5D5D918FF36F268014AC4AF5BEAACC53669924"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/import-platform-unavailable-360-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "bytes": 56237,
+      "sha256": "42A5AF4DB32DD390EFCF76B7610DACBDC57ADAF8D320FD5756678FCBD35B03F6"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/import-platform-unavailable-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "bytes": 59276,
+      "sha256": "7B3F25CAFA9664AE92DC0CC411FA0EB90B27A9D7DDF3B9D180254AD7B0B65CEF"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/playback-platform-unavailable-360-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "bytes": 15876,
+      "sha256": "6F4D7B4F8CFC30FA5DAB626714DD40CA9D121BD2E539368CB784532BEE8C91B1"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/playback-platform-unavailable-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "bytes": 13541,
+      "sha256": "CFA15D0DAB0DBF74F4E75A209AC98D40444A0126D1180703B25F151FF746FA8A"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/record-media-counts-360-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "bytes": 51211,
+      "sha256": "F687561491F8A7F78472DF91EC4690DFC30AA24344E7CA27693FC999806E6A77"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/record-media-counts-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "bytes": 59293,
+      "sha256": "7786A15D493FF29E9DBABFA67AA2F5D61A0F6DC706F0E803D1FD2DAC94F04404"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/timeline-360-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "bytes": 58284,
+      "sha256": "7716FB87B86814A372C01454D684402FF3C45DE8DE220AA8C8309894015A185F"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/timeline-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "bytes": 60423,
+      "sha256": "51B680BFA498C4F1EA16AE5C586A88F87E5659E7E91BB66417D7419E5DB8798A"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/timeline-video-360-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "bytes": 53369,
+      "sha256": "AB52C5FABD9BB440D17E71375D9E31E17655E114CA051CE30598D6D9FCBA11C6"
+    },
+    {
+      "path": "docs/qa/E03/windows-final/timeline-video-390-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "bytes": 54786,
+      "sha256": "F77E9DBBF4682F082FBF93DE4031B931AD3B3CF812CAC518463DD7062419B3CC"
+    },
+    {
+      "path": "docs/qa/E03/android/01-home.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 62897,
+      "sha256": "4C132DE65F40B4CD55FB6B710B3928ED835941CFB3B8B02F6279F5DD21911BE8"
+    },
+    {
+      "path": "docs/qa/E03/android/02-ready-home.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 146652,
+      "sha256": "863EE387C732C26E7CF7BA22DA778BEB54AE6713824B5D6ABF89A7075EFDCA46"
+    },
+    {
+      "path": "docs/qa/E03/android/03-record-counts.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 235754,
+      "sha256": "426489FBD5978488789AFDF214DECCB612BC715C0E0AD027E6C0339C6857458C"
+    },
+    {
+      "path": "docs/qa/E03/android/04-record-ready.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 236351,
+      "sha256": "B286CFE0CE4F71E38C652DBD6153AACD0D7266AB2F1D2304F221F95CC62D6791"
+    },
+    {
+      "path": "docs/qa/E03/android/05-record-media.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 247267,
+      "sha256": "E95CE9C69FB06A9E09BCEDBF8D6783424A3D785EC96396A99087B05BBE362EC5"
+    },
+    {
+      "path": "docs/qa/E03/android/06-v2-home.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 146654,
+      "sha256": "A78A6D87FCC7E7172441176B95AFA86CED4669ACF6022EACB312948B44C4A90B"
+    },
+    {
+      "path": "docs/qa/E03/android/07-detail-first.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 220916,
+      "sha256": "2F8877CD268F9B904800C1014B541F5A3E5D7E5B1A237DF7EAD53D9AAA10C3E1"
+    },
+    {
+      "path": "docs/qa/E03/android/08-detail-ready.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 221689,
+      "sha256": "C179CCDD7705F6B3C921CE264400FC05181E387787CE8FFB01EA1154A4A03697"
+    },
+    {
+      "path": "docs/qa/E03/android/09-player-loaded.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 27095,
+      "sha256": "6B7F1392A1134150AAEE9842700718F746372DB036BBF6818016AAD7E9839452"
+    },
+    {
+      "path": "docs/qa/E03/android/10-player-ready.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 158274,
+      "sha256": "BADC19A371529BF4327F5FA83C5A5445918EA050A2C1975CFF1E8CF4124E00AA"
+    },
+    {
+      "path": "docs/qa/E03/android/11-player-initial-paused.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 158767,
+      "sha256": "02C7DBA4621E03564EB16301A3AB1F8466CA7DA38B6CBBEAB46E53EC82FFDCE1"
+    },
+    {
+      "path": "docs/qa/E03/android/12-player-position-advances.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 166155,
+      "sha256": "6A72A28358B7C21C313C955CF13A8F08859AACD73C5380432384437E5A7329FB"
+    },
+    {
+      "path": "docs/qa/E03/android/20-player-before-play.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 167089,
+      "sha256": "350A8162A0B9EDD5492DBAD556FB5E531E120B33105D940696B30CF6C17B5E2F"
+    },
+    {
+      "path": "docs/qa/E03/android/21-player-position-first.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 162185,
+      "sha256": "ECE4372E60B6EA1BE067A575827CAD4710D2B0991CB3FD565ADE2DF970140F75"
+    },
+    {
+      "path": "docs/qa/E03/android/22-player-position-second.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 172566,
+      "sha256": "945191C70AAE130560D946FC4051CF44AA6C1EE10F0559FCE9773D491AA9578D"
+    },
+    {
+      "path": "docs/qa/E03/android/23-player-paused.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 172516,
+      "sha256": "51CE9BD9A630676BC24829C9557C3AB05A662FE2D87E8E3A918672A1E4E92531"
+    },
+    {
+      "path": "docs/qa/E03/android/24-player-pause-holds.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 172516,
+      "sha256": "51CE9BD9A630676BC24829C9557C3AB05A662FE2D87E8E3A918672A1E4E92531"
+    },
+    {
+      "path": "docs/qa/E03/android/25-app-background.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 50017,
+      "sha256": "2CD0F3061DB4C29F09C3E18BBBA74023374A6401304CBCC0C23088F5F54C6438"
+    },
+    {
+      "path": "docs/qa/E03/android/26-player-resumed-paused.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 167694,
+      "sha256": "2ACB07AB0817C7AEAF442F053697D9698BE0EF5D1371EB84531A5A0AA04BAE47"
+    },
+    {
+      "path": "docs/qa/E03/android/27-detail-return.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 222159,
+      "sha256": "CAC460215CAF5AC660FE7421FF324C13B7A596E5D2FE97AF0FF0578EB83A5BE0"
+    },
+    {
+      "path": "docs/qa/E03/android/28-settings-background.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 152489,
+      "sha256": "C4F88F4E6469AEF5BAA36084DA49E4DB41116A100222D70A495F528176562D45"
+    },
+    {
+      "path": "docs/qa/E03/android/30-delivery-home.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 62733,
+      "sha256": "721DDF5313E4FD7BF09739900395C928F7F5C35AEE32C415C8852D0EE8A41AC1"
+    },
+    {
+      "path": "docs/qa/E03/android/31-delivery-record.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 62733,
+      "sha256": "721DDF5313E4FD7BF09739900395C928F7F5C35AEE32C415C8852D0EE8A41AC1"
+    },
+    {
+      "path": "docs/qa/E03/android/32-delivery-ready.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 62733,
+      "sha256": "721DDF5313E4FD7BF09739900395C928F7F5C35AEE32C415C8852D0EE8A41AC1"
+    },
+    {
+      "path": "docs/qa/E03/android/33-delivery-home-ready.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 146139,
+      "sha256": "27830E4646AC836E02B6FAAA8AEB4EED2BE0ACC39750A782BC1F18A7E459DBD2"
+    },
+    {
+      "path": "docs/qa/E03/android/34-delivery-record-counts.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 235953,
+      "sha256": "FD6B9003318524413175FA1DBE75BC3087695EBAC70813EC04CE32F4B5270EB0"
+    },
+    {
+      "path": "docs/qa/E03/android/35-delivery-detail.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 221984,
+      "sha256": "BCC3B950D783428EEF4BFDCC7BC330586078C3128839566D89330CDD86AAAAD2"
+    },
+    {
+      "path": "docs/qa/E03/android/36-system-video-picker.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 171555,
+      "sha256": "12E82C55E75EF2BF8C5A74C41F9F30652CC8E92543722D7C8931F8FB74296A2E"
+    },
+    {
+      "path": "docs/qa/E03/android/37-picker-ready.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 171105,
+      "sha256": "A898BC8E763B20660EDA18E1C8EE3BA4E29C3CE7F91C50511066D7246A423762"
+    },
+    {
+      "path": "docs/qa/E03/android/38-picker-cancel.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 212409,
+      "sha256": "FF87787D093598A1E98629CBE62F4D7F02C509F64BA53B656E96D946D7BB9DB2"
+    },
+    {
+      "path": "docs/qa/E03/android/39-system-picker-limit.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 223539,
+      "sha256": "488921791018781D098BCB34D72B5EB7DBF0ED916061BB427A8FE63126C94624"
+    },
+    {
+      "path": "docs/qa/E03/android/42-device-current.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 15580,
+      "sha256": "C35BACDB98B522206335AFA5B9BAFFD2E4E3352A40749BB747E469CD403AF514"
+    },
+    {
+      "path": "docs/qa/E03/android/43-device-recovered.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 15580,
+      "sha256": "C35BACDB98B522206335AFA5B9BAFFD2E4E3352A40749BB747E469CD403AF514"
+    },
+    {
+      "path": "docs/qa/E03/android/44-after-framework-reboot.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 54145,
+      "sha256": "121DDB963CCCB530FACE9F2E5645C53A2142397A76078D6337DF4F598392EF3F"
+    },
+    {
+      "path": "docs/qa/E03/android/45-recovered-page.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 143650,
+      "sha256": "4B4E04FC713B6210C627444637CDB39573931157A36EB5A1A99102C1B3582547"
+    },
+    {
+      "path": "docs/qa/E03/android/46-app-recovered.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 145779,
+      "sha256": "65471B0BB62F430B823598D4368F4FDBB10EFF34EC2D22EF632F4666CECAA007"
+    },
+    {
+      "path": "docs/qa/E03/android/47-real-single-import.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 221989,
+      "sha256": "2FF99B730FE9C234E83CA53020B2C03715B1D81851BA0ABBED130D24F36204D1"
+    },
+    {
+      "path": "docs/qa/E03/android/48-single-import-ready.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 220095,
+      "sha256": "AECD8A8733501EEBFB90B7220CED6D77AC84774B2E588BD90CFAD0D8592AF322"
+    },
+    {
+      "path": "docs/qa/E03/android/49-player-ready.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 156926,
+      "sha256": "3DD9FC3BEFC223FCC7F888CAE7101EE88C1D188B20536BE0DAC40A5D7633AE11"
+    },
+    {
+      "path": "docs/qa/E03/android/50-latest-app-home.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 145497,
+      "sha256": "F2EA18F58D3A580ECB433044339481DA14C1C23540F13EAD9BCFFFDEA3670CEF"
+    },
+    {
+      "path": "docs/qa/E03/android/51-media-count-after-reopen.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 235021,
+      "sha256": "F5B6F508D336855E526041BCC97AF44A60CF53BDC5D5AD3B2E3847FE9A64D83C"
+    },
+    {
+      "path": "docs/qa/E03/android/52-final-player-loading.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 157744,
+      "sha256": "79F85313C591DFC5914FC3AE3DD9018DEC7812D079736B5013AC2E09F1C75358"
+    },
+    {
+      "path": "docs/qa/E03/android/53-final-detail-return.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 220557,
+      "sha256": "6C73611274A930B8B5B5FB8277C488C7004B91EE78B6F001AFCCF09D5D375DA7"
+    },
+    {
+      "path": "docs/qa/E03/android/54-portrait-player.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 287564,
+      "sha256": "CCDD5FAFBD1815A45B080E0B973F6FEE54D36EA63FB16A5B4E2C1CD92500DACB"
+    },
+    {
+      "path": "docs/qa/E03/android/55-portrait-ready.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 288282,
+      "sha256": "68D8971BF595C1DBF01505CF04657F4436FC7D086279E85F93E187326B3D9566"
+    },
+    {
+      "path": "docs/qa/E03/android/56-rotation-return.png",
+      "size": [
+        2400,
+        1080
+      ],
+      "bytes": 90435,
+      "sha256": "58FE5A317B644275B866FAABDA8DA7B6E75B865B5EF8218FFA19A90C8D0A3645"
+    },
+    {
+      "path": "docs/qa/E03/android/57-settings-foreground.png",
+      "size": [
+        2400,
+        1080
+      ],
+      "bytes": 73282,
+      "sha256": "D94544F2373605C893ED6765EC14D811253347477177A3BF3241E392446B2073"
+    },
+    {
+      "path": "docs/qa/E03/android/58-rotation-detail-ready.png",
+      "size": [
+        2400,
+        1080
+      ],
+      "bytes": 90486,
+      "sha256": "A0C5BAC6D99842690F5080553012953779F4D59DD3FA9BD19EA3A35912EC49FD"
+    },
+    {
+      "path": "docs/qa/E03/android/59-detail-portrait-return.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 220906,
+      "sha256": "C440701CF37544415FB75A8192D9A33FB582274A570121CFBAAAA423D66DF0BE"
+    },
+    {
+      "path": "docs/qa/E03/android/60-player-for-background.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 157775,
+      "sha256": "85248E21679A6F31AC327D814F378054841633F9B178A3CFCDDDEB0BA71F359F"
+    },
+    {
+      "path": "docs/qa/E03/android/61-current-after-playback.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 158024,
+      "sha256": "3F8F2D77AF45CE9D855DCB2BF1F244C15981CEF612F628EB241D5F6FA768CE5F"
+    },
+    {
+      "path": "docs/qa/E03/android/62-record-after-video.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 235317,
+      "sha256": "2B760F1F7587BAFC5F8B3410BB8172610BF953B116F7DEB5D13265DF47101830"
+    },
+    {
+      "path": "docs/qa/E03/android/63-missing-cover.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 174133,
+      "sha256": "94674FAEEA43FDF558CF61259788D7790433443F72CA1F4AA6501C2E10698735"
+    },
+    {
+      "path": "docs/qa/E03/android/64-missing-video-playback.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 174133,
+      "sha256": "94674FAEEA43FDF558CF61259788D7790433443F72CA1F4AA6501C2E10698735"
+    },
+    {
+      "path": "docs/qa/E03/android/65-missing-playback-confirmed.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 51536,
+      "sha256": "DE3CFE17F562C9808E34BF518F854426C7FC990E6A1735F2D08937D4197E4751"
+    },
+    {
+      "path": "docs/qa/E03/android/66-record-bottom.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 233932,
+      "sha256": "E8DA49225E10429A5C0AC70DB328EEAF00BE916B3FBBDAE094A363786FD65249"
+    },
+    {
+      "path": "docs/qa/E03/android/67-record-timeline-entry.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 233150,
+      "sha256": "17C7E3B9F38246DD09979E4F8235F86C19F5D8EDAA88EBA994BBD4A8425C05CF"
+    },
+    {
+      "path": "docs/qa/E03/android/68-timeline-current-day.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 227107,
+      "sha256": "8E2A857E5AD2649CA3F25C0F076A19736D150C21AD223413F8D9ABB8B6A9A92E"
+    },
+    {
+      "path": "docs/qa/E03/android/69-timeline-video-summary.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 216584,
+      "sha256": "FF5481D8774DF05DA9D4B9AFAB39B8FC76D10E8C7C012B063F79425B4F8B1074"
+    },
+    {
+      "path": "docs/qa/E03/android/70-timeline-video-open.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 157400,
+      "sha256": "07107EB63325F0F69201C875A1E32DE3A6FE40638F03C65BFD4CB00432BC2308"
+    },
+    {
+      "path": "docs/qa/E03/android/71-timeline-return-same-day.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 217002,
+      "sha256": "5E02409BF341D3CD795438E69AEC72681B78802A3336DD87202011979BE7CA20"
+    },
+    {
+      "path": "docs/qa/E03/android/72-photos-after-video-rotation.png",
+      "size": [
+        2400,
+        1080
+      ],
+      "bytes": 77888,
+      "sha256": "74E29D54126A8D426587024A7919377615A61D963C0F63E0B0D7403F806B22EF"
+    },
+    {
+      "path": "docs/qa/E03/android/final-20-player-before-play.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 157724,
+      "sha256": "BC08AAB4924DD41AF2AAF19CAC179BB388743429EB383728F1B68F440BEEB8AD"
+    },
+    {
+      "path": "docs/qa/E03/android/final-21-player-position-first.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 160565,
+      "sha256": "AE7CC55ACF98522E0A294C2FA3E5E6375D6810CA0874F35DC9F37AB1F924F4D6"
+    },
+    {
+      "path": "docs/qa/E03/android/final-22-player-position-second.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 169012,
+      "sha256": "78BEA1F95E73860E47EAFCDE3F09322C7D96DCD335D169888CD8F709E66DE165"
+    },
+    {
+      "path": "docs/qa/E03/android/final-23-player-paused.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 169165,
+      "sha256": "C15AF8E5DABE136A1628B00030C4A07B139673C9FA93DC10D1D7B226674E1D78"
+    },
+    {
+      "path": "docs/qa/E03/android/final-24-player-pause-holds.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 169623,
+      "sha256": "197FCEC5924545D38C3A113E6E9EE03EDA367B7579A0110076CDC3937A179A74"
+    },
+    {
+      "path": "docs/qa/E03/android/final-25-app-background.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 138491,
+      "sha256": "17E5B768FE36EEE9CF20F8722CFB6EB34142FF7B271DA7B15DDE9A77E82019E9"
+    },
+    {
+      "path": "docs/qa/E03/android/final-26-player-resumed-paused.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 171295,
+      "sha256": "1D7BF69D415F90581A8A5F6BDE6A8E4095618FF97F1C1EF44464DE8217607624"
+    },
+    {
+      "path": "docs/qa/E03/android/final-27-detail-return.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 221151,
+      "sha256": "D52073F3BC12A364878CA9654403A5DB3CB37201439BF99A6F8D698C7EEDD295"
+    },
+    {
+      "path": "docs/qa/E03/android/verified-20-player-before-play.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 157599,
+      "sha256": "6E0CE2EF25730FC224EB6FED4FF65F374299E1E911376D797C8361E092A7DCA0"
+    },
+    {
+      "path": "docs/qa/E03/android/verified-21-player-position-first.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 161536,
+      "sha256": "732230F007CE2AF131E83EBFC5D6E62A6114E781FB916AB446DE4952C6E19FC0"
+    },
+    {
+      "path": "docs/qa/E03/android/verified-22-player-position-second.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 172259,
+      "sha256": "7C7E81E7BBA8A5A763A61B948B371A3449CB881C593AF5ED2F9FB1AF6E9EB8F9"
+    },
+    {
+      "path": "docs/qa/E03/android/verified-23-player-paused.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 170375,
+      "sha256": "A6A0C396FFA5F369427A718636F2193E04245DD097FE34AD166984E6A485C93E"
+    },
+    {
+      "path": "docs/qa/E03/android/verified-24-player-pause-holds.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 170375,
+      "sha256": "A6A0C396FFA5F369427A718636F2193E04245DD097FE34AD166984E6A485C93E"
+    },
+    {
+      "path": "docs/qa/E03/android/verified-25-app-background.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 150581,
+      "sha256": "333B63C195440D83FD7FE46B626A3FD6790CD29396D4ED3AD628BCBEB20690D7"
+    },
+    {
+      "path": "docs/qa/E03/android/verified-26-player-resumed-paused.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 164932,
+      "sha256": "0EF09EA8C242ED42A047CF84DC04F0F49A216C6DF44DAFDF1D3E8308E9ABB351"
+    },
+    {
+      "path": "docs/qa/E03/android/verified-27-detail-return.png",
+      "size": [
+        1080,
+        2400
+      ],
+      "bytes": 221273,
+      "sha256": "C3442E0D14D2DA69B2FD9B83482CAA520FDD583C23D64A0C6350463719300531"
+    }
+  ],
+  "invalidAttemptedScreenshotsExcluded": []
+}

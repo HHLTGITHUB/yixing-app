@@ -1,0 +1,53 @@
+{
+  "device": "Android 15 / API 35 emulator-5554",
+  "package": "com.yixing.app.e02qa",
+  "screenshots": [
+    {
+      "file": "android-detail.png",
+      "bytes": 168829,
+      "sha256": "D375AF10C77EE31B4062C25D3ECBA05ACFE18778CD0AA6FB04E9CF0A07988E86",
+      "size": [
+        1080,
+        2400
+      ],
+      "readErrorCount": 0,
+      "imageNodes": 4
+    },
+    {
+      "file": "android-preview.png",
+      "bytes": 63361,
+      "sha256": "75FD4AD0EBFC34B79754C12040EFD495EC93E767678D984CD6E17EA5CED17B83",
+      "size": [
+        1080,
+        2400
+      ],
+      "readErrorCount": 0,
+      "imageNodes": 0
+    },
+    {
+      "file": "android-return.png",
+      "bytes": 168829,
+      "sha256": "D375AF10C77EE31B4062C25D3ECBA05ACFE18778CD0AA6FB04E9CF0A07988E86",
+      "size": [
+        1080,
+        2400
+      ],
+      "readErrorCount": 0,
+      "imageNodes": 4
+    },
+    {
+      "file": "android-landscape-photos.png",
+      "bytes": 112860,
+      "sha256": "7BE68FDE1B2292F86905DD1B398D82C6F974035265DA234710ABCCD407D984DE",
+      "size": [
+        2400,
+        1080
+      ],
+      "readErrorCount": 0,
+      "imageNodes": 4
+    }
+  ],
+  "installedSha256": "9CE2DB1FE6F3225C2DDED71F43F197A38418C30BDC4957B2223DB5D000064654",
+  "reinstalled": false,
+  "rebuilt": false
+}

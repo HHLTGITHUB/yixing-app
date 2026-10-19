@@ -1,0 +1,14 @@
+[
+  {
+    "source": "app/build/app/outputs/flutter-apk/app-debug.apk",
+    "fixedPath": "D:\\yixing-app\\.runtime\\e04-refresh-fix-20261016\\delivery\\yixing-e04-refresh-debug.apk",
+    "bytes": 270172375,
+    "sha256": "b312f5479f91712b42385bfa0a783b0c1ce5998b454d96e8677489b7c89e9752"
+  },
+  {
+    "source": ".runtime/e04-refresh-fix-20261016/androidqa/app/build/app/outputs/flutter-apk/app-debug.apk",
+    "fixedPath": "D:\\yixing-app\\.runtime\\e04-refresh-fix-20261016\\delivery\\yixing-e04-refresh-qa-debug.apk",
+    "bytes": 238574003,
+    "sha256": "1d9540a5b7c068e341dfa8a6b2b3a4b9c5238f03294c881903921c5de60901d8"
+  }
+]

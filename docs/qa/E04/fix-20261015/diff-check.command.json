@@ -1,0 +1,8 @@
+{
+  "cwd": "D:\\yixing-app",
+  "command": [
+    "git",
+    "diff",
+    "--check"
+  ]
+}

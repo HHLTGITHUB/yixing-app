@@ -1,0 +1,11 @@
+{
+  "developerBaselineCount": 2301,
+  "changedSinceDeveloperBaseline": [
+    "app/lib/features/journeys/presentation/journey_cover.dart",
+    "app/lib/features/media/data/thumbnail_cache.dart",
+    "app/lib/features/media/presentation/photo_thumbnail.dart",
+    "conductor/tracks.md",
+    "docs/agent-handoff.md"
+  ],
+  "stagedMatchesDeveloperBaseline": true
+}

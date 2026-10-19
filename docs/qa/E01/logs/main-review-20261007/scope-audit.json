@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-07",
+  "baselineCount": 987,
+  "changed": [
+    {
+      "path": "conductor/tracks.md",
+      "before": "32A6781DCC217B9EF47F23E8F02D728B323DD46FB6992EDF197BEF08A632F5C1",
+      "after": "48EBEF62E86BF1875BDFF56732D154C504E45E2940701899E5EC9F6F83A0929D"
+    }
+  ],
+  "missing": [],
+  "productionChanged": [],
+  "note": "只读审查实现；本地忽略的开发计划另行同步，临时探针已移除，未提交或推送"
+}

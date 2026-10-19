@@ -1,0 +1,28 @@
+[
+  {
+    "file": "D:\\yixing-app\\.runtime\\e02-delivery-20261008\\yixing-e02-debug.apk",
+    "kernelBytes": 82502752,
+    "kernelSha256": "1f306355a396b0c97a2e5b315f2ae9557dbc46323fb3a0cfbe39683e00dc9718",
+    "markers": {
+      "PhotoPreviewPage": true,
+      "PhotoOrderPage": true,
+      "ThumbnailCache": true,
+      "photo-order-save": true,
+      "journal-event-list": true,
+      "v1-fit384-png": true
+    }
+  },
+  {
+    "file": "D:\\yixing-app\\.runtime\\e02-delivery-20261008\\yixing-e02-qa-debug.apk",
+    "kernelBytes": 82514032,
+    "kernelSha256": "8ba171dc14de8c1353acf192b9326df7d69a64f7a107abeb0382ded9c947b98e",
+    "markers": {
+      "PhotoPreviewPage": true,
+      "PhotoOrderPage": true,
+      "ThumbnailCache": true,
+      "photo-order-save": true,
+      "journal-event-list": true,
+      "v1-fit384-png": true
+    }
+  }
+]

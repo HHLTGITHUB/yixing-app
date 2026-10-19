@@ -1,0 +1,697 @@
+[
+  {
+    "path": "app/analysis_options.yaml",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/.gitignore",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/build.gradle.kts",
+    "matches": false,
+    "expectedDifference": true
+  },
+  {
+    "path": "app/android/app/src/androidTest/AndroidManifest.xml",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/androidTest/kotlin/com/yixing/app/TrackingInstrumentation.kt",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/debug/AndroidManifest.xml",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/main/AndroidManifest.xml",
+    "matches": false,
+    "expectedDifference": true
+  },
+  {
+    "path": "app/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/main/kotlin/com/yixing/app/MainActivity.kt",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/main/kotlin/com/yixing/app/TrackingService.kt",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/main/kotlin/com/yixing/app/TrackingStore.kt",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/main/kotlin/com/yixing/app/VideoMediaBridge.kt",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/main/res/drawable-v21/launch_background.xml",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/main/res/drawable/launch_background.xml",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/main/res/values-night/styles.xml",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/main/res/values/styles.xml",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/app/src/profile/AndroidManifest.xml",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/build.gradle.kts",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/gradle.properties",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/gradle/wrapper/gradle-wrapper.jar",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/gradle/wrapper/gradle-wrapper.properties",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/gradlew",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/gradlew.bat",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/settings.gradle.kts",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/android/yixing_android.iml",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/assets/licenses/androidx-media3-LICENSE.txt",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/app.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/core/config/app_config.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/core/storage/app_database.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/core/theme/app_theme.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/core/utils/uuid_v4.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/data/place_event_repository.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/data/trip_history_repository.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/data/trip_repository.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/domain/journey_time.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/domain/place_event.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/domain/trip.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/domain/trip_history.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/presentation/cover_selection_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/presentation/journey_card.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/presentation/journey_cover.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/presentation/journey_detail_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/presentation/journey_list_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/presentation/journey_tracking_card.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/presentation/journeys_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/presentation/new_journey_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/presentation/place_event_detail_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/presentation/place_event_form_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/presentation/place_timeline_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/presentation/trip_city_editor.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/presentation/trip_selection.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/journeys/presentation/trip_tab_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/map/data/map_gateway.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/map/presentation/map_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/data/image_import_service.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/data/image_picker_adapter.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/data/local_image_store.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/data/media_licenses.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/data/media_picker_gate.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/data/media_repository.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/data/thumbnail_cache.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/data/video_cover_cache.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/data/video_import_service.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/data/video_platform.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/data/video_playback_lease.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/domain/image_import_exception.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/domain/image_media.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/domain/video_import_exception.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/domain/video_media.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/presentation/event_photo_section.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/presentation/event_video_section.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/presentation/photo_order_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/presentation/photo_preview_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/presentation/photo_thumbnail.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/presentation/video_cover.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/media/presentation/video_playback_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/profile/data/local_record_repository.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/profile/data/onboarding_store.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/profile/domain/local_record_summary.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/profile/presentation/authorization_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/profile/presentation/authorization_state.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/profile/presentation/local_record_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/profile/presentation/privacy_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/profile/presentation/profile_page.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/features/tracking/data/tracking_repository.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/lib/main.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/pubspec.lock",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/pubspec.yaml",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/a02_u1_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/a02_u2_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/a02_u3_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/app_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/c07_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/database_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e01_media_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e01_page_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e02_fix_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e02_media_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e02_page_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e02_rotation_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e03_dispose_timeout_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e03_init_release_failure_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e03_latest_journal_fix_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e03_media_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e03_page_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e03_platform_create_failure_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e03_playback_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e03_recovery_fix_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e03_release_failure_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e04_cover_refresh_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e04_history_page_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e04_history_repository_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/e04_refresh_race_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/map_page_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/place_event_app_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/place_event_repository_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/a02_u1_preview.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/a02_u2_preview.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/a02_u3_first_use_preview.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/a02_u3_preview.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/e01_android_preview.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/e01_preview.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/e02_android_preview.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/e02_fixture.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/e02_preview.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/e03_android_preview.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/e03_fixture.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/e03_preview.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/e04_android_preview.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/e04_cover_refresh_preview.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/e04_preview.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/support/e04_refresh_race_preview.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/tracking_recovery_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  },
+  {
+    "path": "app/test/tracking_repository_test.dart",
+    "matches": true,
+    "expectedDifference": false
+  }
+]

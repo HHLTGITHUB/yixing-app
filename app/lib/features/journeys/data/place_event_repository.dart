@@ -1,3 +1,4 @@
+import '../../media/data/local_media_cleanup.dart';
 import 'package:characters/characters.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -55,16 +56,70 @@ class PlaceEventRepository {
   PlaceEventRepository(
     this._database, {
     DateTime Function()? clock,
+    this.cleanup,
     String Function()? idGenerator,
   }) : _clock = clock ?? DateTime.now,
        _idGenerator = idGenerator ?? newUuidV4;
 
   // 应用启动时创建的共享 SQLite 连接
   final Database _database;
+  final LocalMediaCleanup? cleanup;
   final DateTime Function() _clock;
   final String Function() _idGenerator;
 
   String newEventId() => _idGenerator();
+
+  /// 记录页只读概览：同一快照统计有效事件，按到达时间和 ID 倒序取最近 1～20 条
+  /// 最近记录不读取备忘录与评价长文本，归属失效和存储失败沿用已有异常
+  Future<({int total, List<PlaceEvent> recent})> overview(
+    String tripId, {
+    int limit = 5,
+  }) async {
+    if (limit < 1 || limit > 20) {
+      throw const PlaceEventValidationException('最近记录数量必须在 1～20 之间');
+    }
+    try {
+      return await _database.transaction((transaction) async {
+        await _loadTrip(transaction, tripId);
+        final total = Sqflite.firstIntValue(
+          await transaction.rawQuery(
+            'SELECT COUNT(*) FROM place_event WHERE trip_id = ? AND deleted_at IS NULL',
+            [tripId],
+          ),
+        )!;
+        final rows = await transaction.query(
+          'place_event',
+          columns: [
+            'id',
+            'trip_id',
+            'place_name',
+            'category',
+            'source',
+            'confirmation',
+            'latitude',
+            'longitude',
+            'coordinate_system',
+            'arrived_at',
+            'departed_at',
+            'version',
+            'updated_at',
+          ],
+          where: 'trip_id = ? AND deleted_at IS NULL',
+          whereArgs: [tripId],
+          orderBy: 'arrived_at DESC, id DESC',
+          limit: limit,
+        );
+        return (
+          total: total,
+          recent: rows.map(PlaceEvent.fromRow).toList(growable: false),
+        );
+      });
+    } on PlaceEventRepositoryException {
+      rethrow;
+    } on DatabaseException {
+      throw const PlaceEventStorageException();
+    }
+  }
 
   Future<List<JourneyDate>> listDates(String tripId) async {
     try {
@@ -300,7 +355,7 @@ class PlaceEventRepository {
 
   Future<PlaceEvent> delete(String tripId, String eventId) async {
     try {
-      return await _database.transaction((transaction) async {
+      final deleted = await _database.transaction((transaction) async {
         final trip = await _loadTrip(transaction, tripId);
         final rows = await transaction.query(
           'place_event',
@@ -332,6 +387,9 @@ class PlaceEventRepository {
         if (updatedRows != 1) throw const PlaceEventStorageException();
         return existing;
       });
+      // 关联行保留为重试依据，不依赖页面存活来完成清理
+      await cleanup?.run(tripId: tripId, eventId: eventId);
+      return deleted;
     } on PlaceEventRepositoryException {
       rethrow;
     } on DatabaseException {

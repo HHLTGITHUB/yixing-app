@@ -1,0 +1,500 @@
+--- E05开工/app/lib/app.dart
++++ 当前/app/lib/app.dart
+@@ -198,8 +198,10 @@
+           ),
+           GoRoute(
+             path: '/records',
+-            builder: (_, _) =>
+-                LocalRecordPage(repository: widget.localRecordRepository),
++            builder: (_, _) => LocalRecordPage(
++              repository: widget.localRecordRepository,
++              cleanup: widget.repository.cleanup,
++            ),
+           ),
+         ],
+       ),
+--- E05开工/app/lib/features/journeys/data/place_event_repository.dart
++++ 当前/app/lib/features/journeys/data/place_event_repository.dart
+@@ -1,3 +1,4 @@
++import '../../media/data/local_media_cleanup.dart';
+ import 'package:characters/characters.dart';
+ import 'package:sqflite/sqflite.dart';
+ 
+@@ -55,12 +56,14 @@
+   PlaceEventRepository(
+     this._database, {
+     DateTime Function()? clock,
++    this.cleanup,
+     String Function()? idGenerator,
+   }) : _clock = clock ?? DateTime.now,
+        _idGenerator = idGenerator ?? newUuidV4;
+ 
+   // 应用启动时创建的共享 SQLite 连接
+   final Database _database;
++  final LocalMediaCleanup? cleanup;
+   final DateTime Function() _clock;
+   final String Function() _idGenerator;
+ 
+@@ -352,7 +355,7 @@
+ 
+   Future<PlaceEvent> delete(String tripId, String eventId) async {
+     try {
+-      return await _database.transaction((transaction) async {
++      final deleted = await _database.transaction((transaction) async {
+         final trip = await _loadTrip(transaction, tripId);
+         final rows = await transaction.query(
+           'place_event',
+@@ -384,6 +387,9 @@
+         if (updatedRows != 1) throw const PlaceEventStorageException();
+         return existing;
+       });
++      // 关联行保留为重试依据，不依赖页面存活来完成清理
++      await cleanup?.run(tripId: tripId, eventId: eventId);
++      return deleted;
+     } on PlaceEventRepositoryException {
+       rethrow;
+     } on DatabaseException {
+--- E05开工/app/lib/features/journeys/data/trip_repository.dart
++++ 当前/app/lib/features/journeys/data/trip_repository.dart
+@@ -1,3 +1,4 @@
++import '../../media/data/local_media_cleanup.dart';
+ import 'package:characters/characters.dart';
+ import 'package:sqflite/sqflite.dart';
+ 
+@@ -51,12 +52,14 @@
+   TripRepository(
+     this._database, {
+     DateTime Function()? clock,
++    this.cleanup,
+     String Function()? idGenerator,
+   }) : _clock = clock ?? DateTime.now,
+        _idGenerator = idGenerator ?? newUuidV4;
+ 
+   // 由应用启动时创建的共享 SQLite 连接
+   final Database _database;
++  final LocalMediaCleanup? cleanup;
+   final DateTime Function() _clock;
+   final String Function() _idGenerator;
+ 
+@@ -304,6 +307,8 @@
+         }
+         throw const TripStorageException();
+       });
++      // 只有删除持久化成功后才释放文件，清理失败不冒充记录删除失败
++      await cleanup?.run(tripId: id);
+     } on TripRepositoryException {
+       rethrow;
+     } on DatabaseException {
+--- E05开工/app/lib/features/journeys/presentation/journey_detail_page.dart
++++ 当前/app/lib/features/journeys/presentation/journey_detail_page.dart
+@@ -275,7 +275,9 @@
+     // 保留既有删除语义及明确确认
+     final confirmed = await _confirm(
+       '删除这段旅程？',
+-      '“${trip.title}”及其地点和文字记录将不再显示。\n\n当前没有恢复入口，本次操作不会清理磁盘空间。',
++      widget.repository.cleanup == null
++          ? '“${trip.title}”及其地点和文字记录将不再显示。\n\n当前没有恢复入口，本次操作不会清理磁盘空间。'
++          : '“${trip.title}”及其地点和文字记录将不再显示。\n\n删除后无法恢复。本应用保存且不再使用的照片、视频及缩略图会清理，系统相册原件不受影响；使用中或失败文件可稍后重试。',
+       '删除旅程',
+     );
+     if (!confirmed || !mounted || widget.tripId != trip.id) return;
+@@ -283,7 +285,7 @@
+     try {
+       await widget.repository.deleteEnded(trip.id);
+       if (!mounted) return;
+-      _message('旅程已删除');
++      _message('旅程已删除。${widget.repository.cleanup?.lastResult?.message ?? ''}');
+       if (context.canPop()) {
+         context.pop(true);
+       } else {
+--- E05开工/app/lib/features/journeys/presentation/place_event_detail_page.dart
++++ 当前/app/lib/features/journeys/presentation/place_event_detail_page.dart
+@@ -105,7 +105,11 @@
+       context: context,
+       builder: (context) => AlertDialog(
+         title: const Text('删除这条地点记录？'),
+-        content: const Text('删除后不会再出现在时间线中'),
++        content: Text(
++          repository.cleanup == null
++              ? '删除后不会再出现在时间线中，当前没有恢复入口，本次操作不会清理磁盘空间'
++              : '删除后无法恢复。仅本应用保存且不再使用的照片、视频及缩略图会清理；系统相册原件不受影响。使用中或清理失败的文件稍后重试',
++        ),
+         actions: [
+           TextButton(
+             onPressed: () => Navigator.pop(context, false),
+@@ -123,6 +127,14 @@
+     try {
+       final deleted = await repository.delete(tripId, eventId);
+       if (!mounted || generation != _generation) return;
++      ScaffoldMessenger.of(context).clearSnackBars();
++      ScaffoldMessenger.of(context).showSnackBar(
++        SnackBar(
++          content: Text(
++            '记录已删除。${repository.cleanup?.lastResult?.message ?? ''}',
++          ),
++        ),
++      );
+       context.pop(deleted);
+     } on PlaceEventRepositoryException catch (error) {
+       if (!mounted || generation != _generation) return;
+--- E05开工/app/lib/features/media/data/media_repository.dart
++++ 当前/app/lib/features/media/data/media_repository.dart
+@@ -1,3 +1,4 @@
++import 'media_file_access.dart';
+ import 'package:sqflite/sqflite.dart';
+ import 'dart:math' as math;
+ 
+@@ -64,7 +65,10 @@
+     required int byteSize,
+     required VideoMetadata metadata,
+   }) async {
++    // 持有路径直到关联提交结束，清理中拒绝新增悬空引用
++    void Function()? releaseFile;
+     try {
++      releaseFile = MediaFileAccess.use(localPath);
+       return await _database.transaction((tx) async {
+         await _validateTarget(tx, tripId, eventId);
+         final existing = await tx.query(
+@@ -126,6 +130,8 @@
+       rethrow;
+     } catch (_) {
+       throw const VideoImportException('视频保存失败，请重试', code: 'database_failed');
++    } finally {
++      releaseFile?.call();
+     }
+   }
+ 
+@@ -385,7 +391,10 @@
+     required int byteSize,
+     required String contentType,
+   }) async {
++    // 持有路径直到关联提交结束，清理中拒绝新增悬空引用
++    void Function()? releaseFile;
+     try {
++      releaseFile = MediaFileAccess.use(localPath);
+       return await _database.transaction((tx) async {
+         await _validateTarget(tx, tripId, eventId);
+         final existing = await tx.query(
+@@ -436,6 +445,8 @@
+       rethrow;
+     } catch (_) {
+       throw const ImageImportException('照片保存失败，请重试', code: 'database_failed');
++    } finally {
++      releaseFile?.call();
+     }
+   }
+ 
+--- E05开工/app/lib/features/media/data/thumbnail_cache.dart
++++ 当前/app/lib/features/media/data/thumbnail_cache.dart
+@@ -8,6 +8,7 @@
+ import 'package:path/path.dart' as paths;
+ import 'package:path_provider/path_provider.dart';
+ 
++import 'media_file_access.dart';
+ import '../domain/image_import_exception.dart';
+ import '../domain/image_media.dart';
+ 
+@@ -121,7 +122,10 @@
+     if (work == null) {
+       late _ThumbnailWork created;
+       final future = _schedule(
+-        () => _get(media, () => created.needed),
++        () => MediaFileAccess.reading(
++          media.localPath,
++          () => _get(media, () => created.needed),
++        ),
+         priority: 2,
+       );
+       created = _ThumbnailWork(future);
+@@ -152,12 +156,23 @@
+     final previous = _pending[key];
+     final future = get(media);
+     final work = _pending[key];
++    void Function() releaseFile;
++    try {
++      releaseFile = MediaFileAccess.use(media.localPath);
++    } catch (_) {
++      final failed = Future<CachedThumbnail>.error(_cancelledRequest);
++      unawaited(
++        failed.then<void>((_) {}, onError: (Object _, StackTrace _) {}),
++      );
++      return ThumbnailRequest._(failed, false);
++    }
+     final request = ThumbnailRequest._(
+       future,
+       work == null ||
+           !identical(work.future, future) ||
+           identical(previous, work),
+     );
++    request._cancellations.add(releaseFile);
+     if (work != null && identical(work.future, future)) {
+       work.directUses--;
+       work.viewers++;
+@@ -212,13 +227,27 @@
+   }
+ 
+   /// 预览只返回当前照片的有界像素，由页面在切换及销毁时释放
+-  Future<ui.Image> loadPreview(ImageMedia media) =>
+-      _schedule(() => decodeFile(media.localPath, previewEdge), priority: 0);
++  Future<ui.Image> loadPreview(ImageMedia media) => _schedule(
++    () => MediaFileAccess.reading(
++      media.localPath,
++      () => decodeFile(media.localPath, previewEdge),
++    ),
++    priority: 0,
++  );
+ 
+   PreviewRequest requestPreview(ImageMedia media) {
++    void Function() releaseFile;
++    try {
++      releaseFile = MediaFileAccess.use(media.localPath);
++    } catch (_) {
++      return PreviewRequest._(Future.error(_cancelledRequest));
++    }
+     final output = loadPreview(media);
+     final request = PreviewRequest._(output);
+-    request._cancel = () => _cancelQueued(output);
++    request._cancel = () {
++      releaseFile();
++      _cancelQueued(output);
++    };
+     return request;
+   }
+ 
+@@ -252,21 +281,24 @@
+   Future<ui.Image> loadCachedImage(
+     String path,
+     Future<ui.Codec> Function(ui.ImmutableBuffer) decode,
+-  ) => _schedule(() async {
+-    final file = File(path);
+-    if (await file.length() > 1024 * 1024) {
+-      throw const ImageImportException('缩略图无法读取，请重试', code: 'cache_failed');
+-    }
+-    final buffer = await ui.ImmutableBuffer.fromUint8List(
+-      await file.readAsBytes(),
+-    );
+-    final codec = await decode(buffer);
+-    try {
+-      return (await codec.getNextFrame()).image;
+-    } finally {
+-      codec.dispose();
+-    }
+-  }, priority: 1);
++  ) => _schedule(
++    () => MediaFileAccess.reading(path, () async {
++      final file = File(path);
++      if (await file.length() > 1024 * 1024) {
++        throw const ImageImportException('缩略图无法读取，请重试', code: 'cache_failed');
++      }
++      final buffer = await ui.ImmutableBuffer.fromUint8List(
++        await file.readAsBytes(),
++      );
++      final codec = await decode(buffer);
++      try {
++        return (await codec.getNextFrame()).image;
++      } finally {
++        codec.dispose();
++      }
++    }),
++    priority: 1,
++  );
+ 
+   Future<T> _schedule<T>(Future<T> Function() task, {required int priority}) {
+     final completer = Completer<T>();
+--- E05开工/app/lib/features/media/data/video_cover_cache.dart
++++ 当前/app/lib/features/media/data/video_cover_cache.dart
+@@ -8,6 +8,7 @@
+ import '../domain/video_import_exception.dart';
+ import '../domain/video_media.dart';
+ import 'video_platform.dart';
++import 'media_file_access.dart';
+ 
+ const _cancelled = VideoImportException('封面请求已结束', code: 'request_cancelled');
+ 
+@@ -53,6 +54,16 @@
+   bool _running = false;
+   static const edge = 384;
+   VideoCoverRequest request(VideoMedia media) {
++    void Function() releaseFile;
++    try {
++      releaseFile = MediaFileAccess.use(media.localPath);
++    } catch (_) {
++      final failed = Future<String>.error(_cancelled);
++      unawaited(
++        failed.then<void>((_) {}, onError: (Object _, StackTrace _) {}),
++      );
++      return VideoCoverRequest(failed, () {});
++    }
+     final key = '${media.id}/${media.localPath}/${media.byteSize}/v1';
+     var work = _pending[key];
+     if (work == null) {
+@@ -70,6 +81,7 @@
+     final current = work;
+     scheduleMicrotask(_drain);
+     return VideoCoverRequest(current.result.future, () {
++      releaseFile();
+       current.users--;
+       if (current.users == 0 && !current.started) {
+         _queue.remove(current);
+@@ -87,7 +99,12 @@
+         final work = _queue.removeAt(0);
+         work.started = true;
+         try {
+-          work.result.complete(await _load(work));
++          work.result.complete(
++            await MediaFileAccess.reading(
++              work.media.localPath,
++              () => _load(work),
++            ),
++          );
+         } catch (error, stack) {
+           work.result.completeError(error, stack);
+         } finally {
+--- E05开工/app/lib/features/media/data/video_playback_lease.dart
++++ 当前/app/lib/features/media/data/video_playback_lease.dart
+@@ -1,4 +1,5 @@
+ import 'dart:async';
++import 'media_file_access.dart';
+ import 'package:video_player/video_player.dart';
+ 
+ class VideoPlaybackException implements Exception {
+@@ -8,7 +9,9 @@
+ 
+ /// 播放页共用串行所有权，先释放上一实例才允许创建下一实例
+ class VideoPlaybackLease {
+-  VideoPlaybackLease(this._create);
++  VideoPlaybackLease(this._create, {this.localPath});
++  final String? localPath;
++  void Function()? _releaseFile;
+   final VideoPlayerController Function() _create;
+   static Future<void>? _tail;
+   static VideoPlaybackLease? _current;
+@@ -49,6 +52,9 @@
+         if (!active) {
+           result.complete(null);
+           return;
++        }
++        if (localPath case final path?) {
++          _releaseFile = MediaFileAccess.use(path);
+         }
+         _current = this;
+         final created = controller = _create();
+@@ -96,6 +102,8 @@
+       }
+     }
+     controller = null;
++    _releaseFile?.call();
++    _releaseFile = null;
+     if (identical(_current, this)) _current = null;
+   }
+ }
+--- E05开工/app/lib/features/media/presentation/video_playback_page.dart
++++ 当前/app/lib/features/media/presentation/video_playback_page.dart
+@@ -130,6 +130,7 @@
+                 allowBackgroundPlayback: false,
+               ),
+             ),
++        localPath: media.localPath,
+       );
+       final controller = await lease.initialize();
+       if (!_valid(generation) || controller == null) {
+--- E05开工/app/lib/features/profile/presentation/local_record_page.dart
++++ 当前/app/lib/features/profile/presentation/local_record_page.dart
+@@ -3,10 +3,13 @@
+ 
+ import '../../../core/theme/app_theme.dart';
+ import '../data/local_record_repository.dart';
++import '../../media/data/local_media_cleanup.dart';
+ import '../domain/local_record_summary.dart';
+ 
+ class LocalRecordPage extends StatefulWidget {
+-  const LocalRecordPage({required this.repository, super.key});
++  const LocalRecordPage({required this.repository, this.cleanup, super.key});
++
++  final LocalMediaCleanup? cleanup;
+ 
+   final LocalRecordRepository repository;
+ 
+@@ -20,6 +23,20 @@
+   bool _loading = true;
+   // 避免较早的读取响应覆盖最近一次概览
+   int _requestId = 0;
++  bool _cleaning = false;
++  String? _cleanupNotice;
++
++  Future<void> _retryCleanup() async {
++    if (_cleaning) return;
++    setState(() => _cleaning = true);
++    final result = await widget.cleanup!.run();
++    if (!mounted) return;
++    setState(() {
++      _cleaning = false;
++      _cleanupNotice = result.message;
++    });
++    await _loadSummary(refresh: true);
++  }
+ 
+   @override
+   void initState() {
+@@ -114,7 +131,20 @@
+           ),
+         ),
+         const SizedBox(height: 20),
+-        const Text('旅程列表最多显示最近 50 段已结束旅程'),
++        if (widget.cleanup != null) ...[
++          const Text('分批检查已删除记录的关联文件；使用中或暂未确认的文件会保留，可再次重试'),
++          const SizedBox(height: 8),
++          Text(
++            _cleanupNotice ??
++                widget.cleanup!.lastResult?.message ??
++                '已删除记录的文件可在这里重试清理，共享文件会保留',
++          ),
++          OutlinedButton.icon(
++            onPressed: _cleaning ? null : _retryCleanup,
++            icon: const Icon(Icons.cleaning_services_outlined),
++            label: Text(_cleaning ? '正在清理' : '重试文件清理'),
++          ),
++        ],
+         const SizedBox(height: 8),
+         OutlinedButton.icon(
+           onPressed: _openJourneys,
+--- E05开工/app/lib/main.dart
++++ 当前/app/lib/main.dart
+@@ -1,4 +1,6 @@
++import 'dart:async';
+ import 'package:flutter/material.dart';
++import 'features/media/data/local_media_cleanup.dart';
+ 
+ import 'app.dart';
+ import 'core/storage/app_database.dart';
+@@ -56,12 +58,19 @@
+     } catch (_) {
+       imageRecoveryNotice = '上次照片暂未恢复，可回到原地点重试';
+     }
++    final cleanup = LocalMediaCleanup.production(
++      database.connection,
++      pickerGate,
++    );
+     runApp(
+       YixingApp(
+         hasSeenOnboarding: hasSeenOnboarding,
+         onOnboardingComplete: onboarding.markSeen,
+-        repository: TripRepository(database.connection),
+-        eventRepository: PlaceEventRepository(database.connection),
++        repository: TripRepository(database.connection, cleanup: cleanup),
++        eventRepository: PlaceEventRepository(
++          database.connection,
++          cleanup: cleanup,
++        ),
+         mediaRepository: mediaRepository,
+         imageImportService: imageImportService,
+         videoImportService: videoImportService,
+@@ -75,6 +84,8 @@
+         ),
+       ),
+     );
++    // 导入恢复完成后尝试一批，不等待清理阻塞首屏，也不自动循环
++    unawaited(cleanup.run());
+   } catch (_) {
+     runApp(
+       const MaterialApp(

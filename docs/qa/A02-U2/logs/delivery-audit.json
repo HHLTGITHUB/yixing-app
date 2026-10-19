@@ -1,0 +1,136 @@
+{
+  "branch": "codex/b02-ios-testflight",
+  "head": "26a39921539ce9571fe49dcd11b22ee92a52ac3b",
+  "baseline_directory": "D:\\yixing-app\\.runtime\\a02-u2\\baseline",
+  "checks": [
+    {
+      "file": "AGENTS.md",
+      "baseline_sha256": "405684332eb1d5437717be5b4610273b86328423dc14df3c4edc6b9c8b7de202",
+      "current_sha256": "405684332eb1d5437717be5b4610273b86328423dc14df3c4edc6b9c8b7de202",
+      "changed_in_this_batch": false
+    },
+    {
+      "file": "app/lib/app.dart",
+      "baseline_sha256": "173e361141a60f308167eff2b5866d1edc8f23c010e65d7addb8a7026083d2cc",
+      "current_sha256": "e194c439cb01bd8a106f2e46b441dba694143ad64442f36c7d44cdf3c02cc643",
+      "changed_in_this_batch": true
+    },
+    {
+      "file": "app/lib/core/theme/app_theme.dart",
+      "baseline_sha256": "b0935dc8df5d5c899604c17f2e8c3806f4a7011bd66f285e6311011ea0db0be6",
+      "current_sha256": "b0935dc8df5d5c899604c17f2e8c3806f4a7011bd66f285e6311011ea0db0be6",
+      "changed_in_this_batch": false
+    },
+    {
+      "file": "app/lib/features/journeys/data/place_event_repository.dart",
+      "baseline_sha256": "5253accbf99e8c28d99820f904cd2d9282b9a515d7afcab92df2914f87edbad6",
+      "current_sha256": "4957411c761aedcbf34bfe1e544fcafacc9690e5d98e156ee842e5ee437ae717",
+      "changed_in_this_batch": true
+    },
+    {
+      "file": "app/lib/features/journeys/presentation/journey_detail_page.dart",
+      "baseline_sha256": "0ab7d7352dc09cb4ee862de08ccd837cf2db64566006e98de8f95729bcd6a278",
+      "current_sha256": "8ad7445adbc96d516bd3a8831196cebb0773c95bc6e25f38792875c92e024e3b",
+      "changed_in_this_batch": true
+    },
+    {
+      "file": "app/lib/features/tracking/data/tracking_repository.dart",
+      "baseline_sha256": "89e3fa2ebd25168babe382a006d74a767bf38a6a8aa024e14c3181a473e5485d",
+      "current_sha256": "89e3fa2ebd25168babe382a006d74a767bf38a6a8aa024e14c3181a473e5485d",
+      "changed_in_this_batch": false
+    },
+    {
+      "file": "app/lib/main.dart",
+      "baseline_sha256": "2211c488650516b33983964cd880ce2cd3135612e1c72b92366b79c6df5c0a14",
+      "current_sha256": "2211c488650516b33983964cd880ce2cd3135612e1c72b92366b79c6df5c0a14",
+      "changed_in_this_batch": false
+    },
+    {
+      "file": "app/test/app_test.dart",
+      "baseline_sha256": "19becd51bffbc50dbda7ba3d4dbb46b83cce4d70e949d7df3fdb96ef6b3c87b3",
+      "current_sha256": "19becd51bffbc50dbda7ba3d4dbb46b83cce4d70e949d7df3fdb96ef6b3c87b3",
+      "changed_in_this_batch": false
+    },
+    {
+      "file": "app/test/c07_test.dart",
+      "baseline_sha256": "cadb30bba18cf40db7091148046f1caffee4605d5e85244cbd76103f3e45cb00",
+      "current_sha256": "44fc36ddd698fcfa347affd6cfec2b398c4d80935db93740a703d7542728515e",
+      "changed_in_this_batch": true
+    },
+    {
+      "file": "app/test/place_event_app_test.dart",
+      "baseline_sha256": "a53289edef3163ea3fa9af69c880806c77ee7bca179c7a8e66fcc80f1c796229",
+      "current_sha256": "8212fc7a72cf24f512592c66bd18b6d4b34c49a01a6ca976f80d5157b3c19dc2",
+      "changed_in_this_batch": true
+    },
+    {
+      "file": "conductor/tracks.md",
+      "baseline_sha256": "e72f1f6ee9976b36dba411fe8712550125f7bcc63d6f1e480cae3eac7361281b",
+      "current_sha256": "22e71a669ecd346bf1dcebc7ae6a585f6a1e9347b3ce939d26d4363dd6073a7e",
+      "changed_in_this_batch": true
+    },
+    {
+      "file": "docs/qa/a02-u1-review-probes.dart",
+      "baseline_sha256": "5c6c6fc6b38aa93cbda0544dea50919b13da223533fd8f795101e0bde43b843f",
+      "current_sha256": "5c6c6fc6b38aa93cbda0544dea50919b13da223533fd8f795101e0bde43b843f",
+      "changed_in_this_batch": false
+    },
+    {
+      "file": "docs/qa/i02-lifecycle-review-probes.dart",
+      "baseline_sha256": "5aad3db96f422540dba5ae42daaebe9f1dabcc681159fe45caf9556667643f22",
+      "current_sha256": "5aad3db96f422540dba5ae42daaebe9f1dabcc681159fe45caf9556667643f22",
+      "changed_in_this_batch": false
+    },
+    {
+      "file": "docs/qa/i02-recovery-review-probes.dart",
+      "baseline_sha256": "4d5c34f9cafec9e54bdba02608dc21d1bf790ee80d131c81c0dacf035c46775c",
+      "current_sha256": "4d5c34f9cafec9e54bdba02608dc21d1bf790ee80d131c81c0dacf035c46775c",
+      "changed_in_this_batch": false
+    },
+    {
+      "file": "docs/qa/i02-review-probes.dart",
+      "baseline_sha256": "8541c99b2457d66c82acd3ff7d1303d7bfd2f3bde4dbd6d9ef10f082035bf7d2",
+      "current_sha256": "8541c99b2457d66c82acd3ff7d1303d7bfd2f3bde4dbd6d9ef10f082035bf7d2",
+      "changed_in_this_batch": false
+    },
+    {
+      "file": "docs/qa/i02-start-race-review-probes.dart",
+      "baseline_sha256": "826b111a829ce9c4414dcbac50d930821149b0c0d5ed8cd18db43489b7d7784c",
+      "current_sha256": "826b111a829ce9c4414dcbac50d930821149b0c0d5ed8cd18db43489b7d7784c",
+      "changed_in_this_batch": false
+    },
+    {
+      "file": "大纲.md",
+      "baseline_sha256": "ec1fb3a29273151e7e96df7e4e189eeefd59a3cbdb3511c166621b6e0abc5b71",
+      "current_sha256": "ec1fb3a29273151e7e96df7e4e189eeefd59a3cbdb3511c166621b6e0abc5b71",
+      "changed_in_this_batch": false
+    },
+    {
+      "file": "开发计划.md",
+      "baseline_sha256": "115e3521bb30dfa42708b2acb7d67d32766518bd9942c881c97a2e0dfcf96281",
+      "current_sha256": "769d4f5b584982baa01d504995b0c1e25d093da9a50b9e3df72acd6c6d7737aa",
+      "changed_in_this_batch": true
+    },
+    {
+      "file": "技术架构路线图.md",
+      "baseline_sha256": "80703eb9e37af2e26f2697c6adce083aab385d195af1af39d3fc4c240c78bc17",
+      "current_sha256": "80703eb9e37af2e26f2697c6adce083aab385d195af1af39d3fc4c240c78bc17",
+      "changed_in_this_batch": false
+    }
+  ],
+  "new_source_files": [
+    "app/lib/features/journeys/presentation/journey_tracking_card.dart",
+    "app/test/a02_u2_test.dart",
+    "app/test/support/a02_u2_preview.dart"
+  ],
+  "formal_tests": 133,
+  "new_tests": 28,
+  "i02_probes": 9,
+  "u1_probes": 2,
+  "screenshots": 21,
+  "committed": false,
+  "pushed": false,
+  "protected_tracked_diff_count": 25,
+  "protected_tracked_diffs_equal": true,
+  "unexpected_tracked_diff_changes": []
+}

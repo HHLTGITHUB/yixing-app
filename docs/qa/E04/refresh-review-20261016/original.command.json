@@ -1,0 +1,15 @@
+{
+  "args": [
+    "D:/yixing-tools/flutter/bin/flutter.bat",
+    "--no-version-check",
+    "test",
+    "--concurrency=1",
+    "--reporter",
+    "expanded",
+    "D:\\yixing-app\\docs\\qa\\E04\\review-20261015\\suite\\e01-main-review-probes.dart",
+    "D:\\yixing-app\\docs\\qa\\E04\\review-20261015\\suite\\e02-review-probes.dart",
+    "D:\\yixing-app\\docs\\qa\\E04\\review-20261015\\suite\\a02-u1-compatible-probes.dart",
+    "D:\\yixing-app\\docs\\qa\\E04\\review-20261015\\suite\\e02-fix-review-probes.dart"
+  ],
+  "cwd": "D:\\yixing-app\\app"
+}

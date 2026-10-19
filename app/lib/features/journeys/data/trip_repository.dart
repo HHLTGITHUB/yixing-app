@@ -1,8 +1,10 @@
+import '../../media/data/local_media_cleanup.dart';
 import 'package:characters/characters.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../../core/utils/uuid_v4.dart';
 import '../domain/trip.dart';
+import 'trip_history_repository.dart';
 
 /// 旅程业务错误，页面直接展示这里的明确提示
 sealed class TripRepositoryException implements Exception {
@@ -50,14 +52,61 @@ final class TripRepository {
   TripRepository(
     this._database, {
     DateTime Function()? clock,
+    this.cleanup,
     String Function()? idGenerator,
   }) : _clock = clock ?? DateTime.now,
        _idGenerator = idGenerator ?? newUuidV4;
 
   // 由应用启动时创建的共享 SQLite 连接
   final Database _database;
+  final LocalMediaCleanup? cleanup;
   final DateTime Function() _clock;
   final String Function() _idGenerator;
+
+  /// 历史页和跨页封面共用连接，不影响旅程生命周期接口
+  late final history = TripHistoryRepository(_database);
+
+  /// 手动城市是旅程标签，修改不申请定位或改变地点与采集状态
+  Future<void> setCity(String id, String? cityName) async {
+    final normalized = cityName?.trim();
+    final value = normalized == null || normalized.isEmpty ? null : normalized;
+    if (value != null &&
+        (value.characters.length > 40 ||
+            RegExp(
+              r'[\u0000-\u001F\u007F-\u009F\u2028\u2029]',
+            ).hasMatch(cityName!))) {
+      throw const TripValidationException('城市标签最多 40 个字符，不能包含换行或控制字符');
+    }
+    try {
+      await _database.transaction((tx) async {
+        final rows = await tx.query(
+          'trip',
+          where: 'id = ? AND deleted_at IS NULL',
+          whereArgs: [id],
+          limit: 1,
+        );
+        if (rows.isEmpty) throw const TripNotFoundException();
+        if (rows.single['city_name'] == value) return;
+        final trip = Trip.fromRow(rows.single);
+        final now = _clock().toUtc();
+        if (now.isBefore(trip.startedAt) ||
+            now.isBefore(trip.updatedAt) ||
+            trip.endedAt != null && now.isBefore(trip.endedAt!)) {
+          throw const DeviceTimeRollbackException();
+        }
+        await tx.update(
+          'trip',
+          {'city_name': value, 'updated_at': now.millisecondsSinceEpoch},
+          where: 'id = ? AND deleted_at IS NULL',
+          whereArgs: [id],
+        );
+      });
+    } on TripRepositoryException {
+      rethrow;
+    } on DatabaseException {
+      throw const TripStorageException();
+    }
+  }
 
   Future<Trip> create(String title, {String timeZone = 'Asia/Shanghai'}) async {
     final normalizedTitle = title.trim();
@@ -111,6 +160,37 @@ final class TripRepository {
       }
       throw const TripStorageException();
     }
+  }
+
+  /// 首页只读聚合，不使用最近 50 条列表估算总量
+  Future<({int weeklyTrips, int events})> homeStatistics() async {
+    final local = _clock().toLocal();
+    // 用本地日历构造两端，避免夏令时切换周被固定 168 小时截断
+    final start = DateTime(
+      local.year,
+      local.month,
+      local.day - local.weekday + 1,
+    );
+    final end = DateTime(start.year, start.month, start.day + 7);
+    final rows = await _database.rawQuery(
+      '''
+      SELECT
+        (SELECT COUNT(*) FROM trip
+         WHERE deleted_at IS NULL AND started_at >= ? AND started_at < ?)
+          AS weekly_trips,
+        (SELECT COUNT(*) FROM place_event e
+         INNER JOIN trip t ON t.id = e.trip_id
+         WHERE e.deleted_at IS NULL AND t.deleted_at IS NULL) AS events
+      ''',
+      [
+        start.toUtc().millisecondsSinceEpoch,
+        end.toUtc().millisecondsSinceEpoch,
+      ],
+    );
+    return (
+      weeklyTrips: rows.single['weekly_trips'] as int,
+      events: rows.single['events'] as int,
+    );
   }
 
   Future<Trip?> getCurrent() async {
@@ -227,6 +307,8 @@ final class TripRepository {
         }
         throw const TripStorageException();
       });
+      // 只有删除持久化成功后才释放文件，清理失败不冒充记录删除失败
+      await cleanup?.run(tripId: id);
     } on TripRepositoryException {
       rethrow;
     } on DatabaseException {
@@ -261,6 +343,23 @@ final class TripRepository {
             ? trip.updatedAt.millisecondsSinceEpoch
             : trip.startedAt.millisecondsSinceEpoch;
         if (nowMillis < earliestNextTime) {
+          throw const DeviceTimeRollbackException();
+        }
+
+        // 轨迹点和记录段可能由原生服务并发提交，状态事务统一保护时间边界
+        final trackBoundary =
+            (await transaction.rawQuery(
+                  '''
+          SELECT MAX(value) AS latest FROM (
+            SELECT MAX(recorded_at) AS value FROM track_point WHERE trip_id = ?
+            UNION ALL
+            SELECT MAX(started_at) AS value FROM tracking_segment WHERE trip_id = ?
+          )
+        ''',
+                  [id, id],
+                )).single['latest']
+                as int?;
+        if (trackBoundary != null && nowMillis < trackBoundary) {
           throw const DeviceTimeRollbackException();
         }
 
@@ -300,6 +399,33 @@ final class TripRepository {
         );
         if (updatedRows != 1) {
           throw const TripStorageException();
+        }
+        if (target == TripStatus.paused || target == TripStatus.ended) {
+          final nextState = target == TripStatus.paused ? 'PAUSED' : 'ENDED';
+          await transaction.rawUpdate(
+            '''
+            UPDATE tracking_segment SET ended_at = COALESCE(ended_at, ?),
+              end_reason = COALESCE(end_reason, ?)
+            WHERE id = (SELECT current_segment_id FROM tracking_session WHERE trip_id = ?)
+          ''',
+            [nowMillis, nextState, id],
+          );
+          await transaction.rawUpdate(
+            '''
+            UPDATE tracking_session SET state = ?, current_segment_id = NULL,
+              enabled = CASE WHEN ? = 'ENDED' THEN 0 ELSE enabled END,
+              error = NULL, updated_at = ? WHERE trip_id = ?
+          ''',
+            [nextState, nextState, nowMillis, id],
+          );
+        } else if (target == TripStatus.active) {
+          await transaction.rawUpdate(
+            '''
+            UPDATE tracking_session SET state = 'INTERRUPTED', error = '等待重新启动记录',
+              updated_at = ? WHERE trip_id = ? AND enabled = 1
+          ''',
+            [nowMillis, id],
+          );
         }
         final updated = await transaction.query(
           'trip',

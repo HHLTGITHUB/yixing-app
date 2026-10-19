@@ -1,0 +1,57 @@
+{
+  "source": "本会话 2026-10-09 工具输出摘录；不是重新生成的完整运行日志",
+  "rotation": {
+    "session": 66996,
+    "exitCode": 0,
+    "passed": 7
+  },
+  "probes": {
+    "session": 78486,
+    "exitCode": 0,
+    "passed": 13
+  },
+  "defaultCheck": {
+    "session": 17498,
+    "exitCode": 1,
+    "passed": 289,
+    "failed": 2,
+    "format": "70 files, 0 changed",
+    "analyze": "No issues found",
+    "failures": [
+      {
+        "file": "app/test/e02_fix_test.dart:145",
+        "expected": "priority-0, priority-1, priority-4, priority-3",
+        "actual": "priority-1, priority-0, priority-4, priority-3",
+        "explanation": "两个已占槽同级任务到达 decodeFile 的顺序互换，后续预览/可见需求顺序仍正确"
+      },
+      {
+        "file": "app/test/e01_page_test.dart:452",
+        "error": "pumpAndSettle timed out"
+      }
+    ]
+  },
+  "individualReruns": [
+    {
+      "session": 13636,
+      "exitCode": 0,
+      "passed": 1
+    },
+    {
+      "session": 97365,
+      "exitCode": 0,
+      "passed": 1
+    }
+  ],
+  "interruptedSerial": {
+    "session": 8118,
+    "finalResult": "会话失效，最终结果不可恢复，不计通过"
+  },
+  "copyPathFailure": {
+    "session": 35903,
+    "result": "探针复制相对路径错误，4 个测试文件未加载；纠正绝对路径后重跑成功，不计功能失败"
+  },
+  "mediaAudit": {
+    "mediaRowCount": 4,
+    "mediaRowsUnchanged": true
+  }
+}

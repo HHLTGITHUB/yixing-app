@@ -1,0 +1,41 @@
+{
+  "manifestEntries": 201,
+  "changedPaths": [
+    {
+      "path": "开发计划.md",
+      "expectedStateChange": true,
+      "sha256": "0B7312D1E3F2BC1563F90C3D6A11AB0D6960C2882207FAFECE5569E1A89CFA87"
+    },
+    {
+      "path": "conductor/tracks.md",
+      "expectedStateChange": true,
+      "sha256": "1760E799F8FBAFB221585DA65C7CF5F15629807D99C0735FD107A1CD79F8B9CC"
+    },
+    {
+      "path": "docs/agent-handoff.md",
+      "expectedStateChange": true,
+      "sha256": "60D0E7C9832139046D9FEBF0C6D133E910EA8CECBACE4F8A63935D2653A7C7D0"
+    },
+    {
+      "path": "docs/qa/E03-checks.md",
+      "expectedStateChange": true,
+      "sha256": "64784C9966ECF43009C06F09EE41BF9CF53EE2F078BD6B9790F370482E117AC5"
+    },
+    {
+      "path": "docs/qa/E03-fix-checks.md",
+      "expectedStateChange": true,
+      "sha256": "6859CDE50F9DB70B04AF2707303D3505212F43B19F11DC7CEAEBD73A9121FBA4"
+    },
+    {
+      "path": "docs/qa/E03-review.md",
+      "expectedStateChange": true,
+      "sha256": "7B589FD9DE73F2BA2D78C3C2EA62A6FBA4E519BF7FEA32CB6E11E2E1257B8A12"
+    }
+  ],
+  "unexpectedChanges": [],
+  "temporaryProbeCopiesRemaining": [],
+  "missingReviewLinks": [],
+  "diffCheckExit": 0,
+  "reviewReportApkHashesVerified": true,
+  "oldReviewAndDeliveryPreserved": true
+}

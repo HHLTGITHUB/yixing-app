@@ -1,0 +1,12 @@
+[
+  {
+    "path": "app/build/app/outputs/flutter-apk/app-debug.apk",
+    "bytes": 270172028,
+    "sha256": "5EB4B3A4490496780CFD63B2539801726640649F3F16F1F01A559CFFA36311BC"
+  },
+  {
+    "path": ".runtime/e02-androidqa/app/build/app/outputs/flutter-apk/app-debug.apk",
+    "bytes": 234532464,
+    "sha256": "41C701FFCD05C79EF00C5E594156E0CF91967E3AA85B0A9492F4A59BBD06F702"
+  }
+]

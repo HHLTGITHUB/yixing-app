@@ -1,0 +1,114 @@
+[
+  {
+    "scene": "verified-20-player-before-play",
+    "labels": [
+      "返回",
+      "本机视频",
+      "100",
+      "0",
+      "00:00 / 00:08",
+      "播放",
+      "本机保存 · 返回或切换应用会停止播放"
+    ],
+    "observedAtHostUnix": 1791866072.6990497
+  },
+  {
+    "scene": "verified-21-player-position-first",
+    "observedAtHostUnix": 1791866077.8256774,
+    "evidence": "原生实际截图中的播放位置与画面"
+  },
+  {
+    "scene": "verified-22-player-position-second",
+    "observedAtHostUnix": 1791866080.3483377,
+    "evidence": "原生实际截图中的播放位置与画面"
+  },
+  {
+    "scene": "verified-23-player-paused",
+    "labels": [
+      "返回",
+      "本机视频",
+      "100",
+      "64",
+      "00:05 / 00:08",
+      "播放",
+      "本机保存 · 返回或切换应用会停止播放"
+    ],
+    "observedAtHostUnix": 1791866084.720942
+  },
+  {
+    "scene": "verified-24-player-pause-holds",
+    "labels": [
+      "返回",
+      "本机视频",
+      "100",
+      "64",
+      "00:05 / 00:08",
+      "播放",
+      "本机保存 · 返回或切换应用会停止播放"
+    ],
+    "observedAtHostUnix": 1791866089.69963
+  },
+  {
+    "scene": "verified-25-app-background",
+    "labels": [
+      "Profile picture, double tap to open Google Account",
+      "Settings",
+      "Search settings",
+      "Network & internet",
+      "Mobile, Wi‑Fi, hotspot",
+      "Connected devices",
+      "Bluetooth, pairing",
+      "Apps",
+      "Assistant, recent apps, default apps",
+      "Notifications",
+      "Notification history, conversations",
+      "Battery",
+      "Charged",
+      "Storage",
+      "47% used - 8.42 GB free",
+      "Sound & vibration",
+      "Volume, haptics, Do Not Disturb",
+      "Display & touch"
+    ],
+    "observedAtHostUnix": 1791866096.4895182
+  },
+  {
+    "scene": "verified-26-player-resumed-paused",
+    "labels": [
+      "返回",
+      "本机视频",
+      "100",
+      "74",
+      "00:05 / 00:08",
+      "播放",
+      "本机保存 · 返回或切换应用会停止播放"
+    ],
+    "observedAtHostUnix": 1791866104.6326127
+  },
+  {
+    "scene": "verified-27-detail-return",
+    "labels": [
+      "返回",
+      "地点事件",
+      "编辑地点记录",
+      "删除地点记录",
+      "照片与短视频 · 测试数据\n景点\n手动记录 · 已确认\n到达时间\n2026-05-02 14:01\n离开时间\n未填写\n停留时长\n尚未确定",
+      "照片",
+      "排序",
+      "共 2 张",
+      "这一站的照片",
+      "这一站的照片",
+      "添加照片\n添加照片",
+      "视频",
+      "共 4 段",
+      "添加视频",
+      "00:08",
+      "本机视频\n00:08 · 0.6 MiB\n点击播放",
+      "00:08",
+      "本机视频\n00:08 · 0.6 MiB\n点击播放",
+      "00:08",
+      "本机视频\n00:08 · 0.6 MiB\n点击播放"
+    ],
+    "observedAtHostUnix": 1791866109.633449
+  }
+]

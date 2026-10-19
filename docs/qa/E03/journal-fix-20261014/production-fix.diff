@@ -1,0 +1,23 @@
+--- 本轮修复前/app/lib/features/media/data/video_import_service.dart
++++ 本轮修复后/app/lib/features/media/data/video_import_service.dart
+@@ -370,7 +370,19 @@
+       return await _save(journal);
+     } catch (error) {
+       if (_invalidTarget(error)) {
+-        if (await _cleanOwned(journal)) await _clearQuietly();
++        // 保存层可能新增副本路径，只按同一操作的最新日志确认补偿结果
++        try {
++          final latest = await store.readJournal();
++          if (latest != null &&
++              latest.id == journal.id &&
++              latest.tripId == journal.tripId &&
++              latest.eventId == journal.eventId &&
++              await _cleanOwned(latest)) {
++            await _clearQuietly();
++          }
++        } catch (_) {
++          // 最新日志无法确认时保留现场，继续反馈原始恢复错误
++        }
+       }
+       rethrow;
+     }

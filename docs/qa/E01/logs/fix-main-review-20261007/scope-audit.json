@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-08",
+  "started": "2026-10-07",
+  "baselineCount": 998,
+  "changed": [
+    {
+      "path": "conductor/tracks.md",
+      "before": "3572A035DB3E05112FADD9F2CD3962CB8F60BA465E729227A284F236F54BA587",
+      "after": "3929B50D6200582A229CBDB91D93A18E605C66EC9C637601A72476419AAA61A0"
+    },
+    {
+      "path": "docs/qa/E01-review.md",
+      "before": "8014A8320079B0AD68158BE3FDC63EF84CA23BC462A3B1BDE3DC29115B99D0B2",
+      "after": "15F0E01F75BEF9FB7DB5E7EB51B65AAF8E6A1EBAA0A0729A32F9EF0E7AA63A8C"
+    }
+  ],
+  "missing": [],
+  "productionChanged": [],
+  "firstReviewBodyPreserved": true,
+  "temporaryProbePresent": false,
+  "note": "本地忽略的开发计划另行同步；生产源码、原正式测试与原独立探针未修改，未提交或推送"
+}

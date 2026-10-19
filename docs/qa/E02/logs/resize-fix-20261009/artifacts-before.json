@@ -1,0 +1,19 @@
+{
+  "installedBefore": {
+    "bytes": 261222119,
+    "sha256": "c993e62cc245a1e13540b1fd802fcac3b5205fa55314dfbd08ef96d4b5c3cd38"
+  },
+  "databaseBeforeSha256": "374ad9ccb1603011d39120e97163334f1330da041fbe673217b516c47fe10dc2",
+  "workApks": [
+    {
+      "path": "D:\\yixing-app\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+      "bytes": 270172028,
+      "sha256": "671afe3e43e9662b3d4adf0063b88afa76c48439e786c889f7958163ab3b17f7"
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e02-androidqa\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+      "bytes": 261222119,
+      "sha256": "c993e62cc245a1e13540b1fd802fcac3b5205fa55314dfbd08ef96d4b5c3cd38"
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "name": "args",
+    "licenseSha256": "DFB09C74E29386CD3E2719F32D4995D59526179753931D31840757C77FBF2791",
+    "manifest": [
+      "version: 2.7.0",
+      "repository: https://github.com/dart-lang/core/tree/main/pkgs/args"
+    ]
+  },
+  {
+    "name": "cross_file",
+    "licenseSha256": "420F7739F169097F0AAD1242045169CD643C8F1D94E62866FAD265AE4C369B7D",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/cross_file",
+      "version: 0.3.5+5"
+    ]
+  },
+  {
+    "name": "file_selector_linux",
+    "licenseSha256": "420F7739F169097F0AAD1242045169CD643C8F1D94E62866FAD265AE4C369B7D",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/file_selector/file_selector_linux",
+      "version: 0.9.4+1"
+    ]
+  },
+  {
+    "name": "file_selector_macos",
+    "licenseSha256": "420F7739F169097F0AAD1242045169CD643C8F1D94E62866FAD265AE4C369B7D",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/file_selector/file_selector_macos",
+      "version: 0.9.5+1"
+    ]
+  },
+  {
+    "name": "file_selector_platform_interface",
+    "licenseSha256": "420F7739F169097F0AAD1242045169CD643C8F1D94E62866FAD265AE4C369B7D",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/file_selector/file_selector_platform_interface",
+      "version: 2.7.0"
+    ]
+  },
+  {
+    "name": "file_selector_windows",
+    "licenseSha256": "420F7739F169097F0AAD1242045169CD643C8F1D94E62866FAD265AE4C369B7D",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/file_selector/file_selector_windows",
+      "version: 0.9.3+6"
+    ]
+  },
+  {
+    "name": "flutter_plugin_android_lifecycle",
+    "licenseSha256": "420F7739F169097F0AAD1242045169CD643C8F1D94E62866FAD265AE4C369B7D",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/flutter_plugin_android_lifecycle",
+      "version: 2.0.35"
+    ]
+  },
+  {
+    "name": "http",
+    "licenseSha256": "3C32B53167C7DAE9190C38DAB5DD9FE1789C53623EBC7D1BABCB29914C5B3F16",
+    "manifest": [
+      "version: 1.6.0",
+      "repository: https://github.com/dart-lang/http/tree/master/pkgs/http"
+    ]
+  },
+  {
+    "name": "http_parser",
+    "licenseSha256": "3C32B53167C7DAE9190C38DAB5DD9FE1789C53623EBC7D1BABCB29914C5B3F16",
+    "manifest": [
+      "version: 4.1.2",
+      "repository: https://github.com/dart-lang/http/tree/master/pkgs/http_parser"
+    ]
+  },
+  {
+    "name": "image_picker",
+    "licenseSha256": "5BE052679CB82ADE21607D199DAD720F03F00B8C4FB1E91629273F89FBE0FD60",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/image_picker/image_picker",
+      "version: 1.2.0"
+    ]
+  },
+  {
+    "name": "image_picker_android",
+    "licenseSha256": "8E22FAE63E4E8AC897F0CB3018ED94ED730B3E5DA5D42C6856A26BA524F0FD88",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/image_picker/image_picker_android",
+      "version: 0.8.13+25"
+    ]
+  },
+  {
+    "name": "image_picker_for_web",
+    "licenseSha256": "420F7739F169097F0AAD1242045169CD643C8F1D94E62866FAD265AE4C369B7D",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/image_picker/image_picker_for_web",
+      "version: 3.1.1"
+    ]
+  },
+  {
+    "name": "image_picker_ios",
+    "licenseSha256": "8E22FAE63E4E8AC897F0CB3018ED94ED730B3E5DA5D42C6856A26BA524F0FD88",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/image_picker/image_picker_ios",
+      "version: 0.8.13+9"
+    ]
+  },
+  {
+    "name": "image_picker_linux",
+    "licenseSha256": "89519ECA6F7B9529B35BDDDD623A58C3AF06A88C458DBD6531DDB4675ACF75A9",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/image_picker/image_picker_linux",
+      "version: 0.2.2"
+    ]
+  },
+  {
+    "name": "image_picker_macos",
+    "licenseSha256": "420F7739F169097F0AAD1242045169CD643C8F1D94E62866FAD265AE4C369B7D",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/image_picker/image_picker_macos",
+      "version: 0.2.2+1"
+    ]
+  },
+  {
+    "name": "image_picker_platform_interface",
+    "licenseSha256": "420F7739F169097F0AAD1242045169CD643C8F1D94E62866FAD265AE4C369B7D",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/image_picker/image_picker_platform_interface",
+      "version: 2.11.2"
+    ]
+  },
+  {
+    "name": "image_picker_windows",
+    "licenseSha256": "89519ECA6F7B9529B35BDDDD623A58C3AF06A88C458DBD6531DDB4675ACF75A9",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/image_picker/image_picker_windows",
+      "version: 0.2.2"
+    ]
+  },
+  {
+    "name": "jni",
+    "licenseSha256": "08A004AA8956C3CF3B24F7F69C966247233953E18E6AFAA61191EA47B7EB70F6",
+    "manifest": [
+      "version: 1.1.0",
+      "repository: https://github.com/dart-lang/native/tree/main/pkgs/jni"
+    ]
+  },
+  {
+    "name": "jni_flutter",
+    "licenseSha256": "B1FCB475D67817411F335AC92872507011E574C4CB29CFDAAF7707B75641932C",
+    "manifest": [
+      "version: 1.0.4+1",
+      "repository: https://github.com/dart-lang/native/tree/main/pkgs/jni_flutter"
+    ]
+  },
+  {
+    "name": "jni_util",
+    "licenseSha256": "B1FCB475D67817411F335AC92872507011E574C4CB29CFDAAF7707B75641932C",
+    "manifest": [
+      "version: 1.0.0",
+      "repository: https://github.com/dart-lang/native/tree/main/pkgs/jni_util"
+    ]
+  },
+  {
+    "name": "mime",
+    "licenseSha256": "FF15FAA32A2E638107B7789592B14426162A75BA620044EE2340A20EC6CE5E73",
+    "manifest": [
+      "version: 2.1.0",
+      "repository: https://github.com/dart-lang/tools/tree/main/pkgs/mime"
+    ]
+  },
+  {
+    "name": "objective_c",
+    "licenseSha256": "1CDA25A8DE6880C5338DE0B4A06EE89E8537C213EB1379C16A4C035BFD198B5C",
+    "manifest": [
+      "version: 9.5.0",
+      "repository: https://github.com/dart-lang/native/tree/main/pkgs/objective_c"
+    ]
+  },
+  {
+    "name": "package_config",
+    "licenseSha256": "0371D1DA6A57FB791DB29D29B95333429205F51F3CB2EB3A0C12D91838A38744",
+    "manifest": [
+      "version: 3.0.0",
+      "repository: https://github.com/dart-lang/tools/tree/main/pkgs/package_config"
+    ]
+  },
+  {
+    "name": "path_provider",
+    "licenseSha256": "89519ECA6F7B9529B35BDDDD623A58C3AF06A88C458DBD6531DDB4675ACF75A9",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/path_provider/path_provider",
+      "version: 2.1.5"
+    ]
+  },
+  {
+    "name": "path_provider_android",
+    "licenseSha256": "420F7739F169097F0AAD1242045169CD643C8F1D94E62866FAD265AE4C369B7D",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/path_provider/path_provider_android",
+      "version: 2.3.1"
+    ]
+  },
+  {
+    "name": "path_provider_foundation",
+    "licenseSha256": "420F7739F169097F0AAD1242045169CD643C8F1D94E62866FAD265AE4C369B7D",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/path_provider/path_provider_foundation",
+      "version: 2.6.0"
+    ]
+  },
+  {
+    "name": "path_provider_linux",
+    "licenseSha256": "420F7739F169097F0AAD1242045169CD643C8F1D94E62866FAD265AE4C369B7D",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/path_provider/path_provider_linux",
+      "version: 2.2.2"
+    ]
+  },
+  {
+    "name": "path_provider_platform_interface",
+    "licenseSha256": "420F7739F169097F0AAD1242045169CD643C8F1D94E62866FAD265AE4C369B7D",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/path_provider/path_provider_platform_interface",
+      "version: 2.1.3"
+    ]
+  },
+  {
+    "name": "path_provider_windows",
+    "licenseSha256": "89519ECA6F7B9529B35BDDDD623A58C3AF06A88C458DBD6531DDB4675ACF75A9",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/path_provider/path_provider_windows",
+      "version: 2.3.0"
+    ]
+  },
+  {
+    "name": "xdg_directories",
+    "licenseSha256": "89519ECA6F7B9529B35BDDDD623A58C3AF06A88C458DBD6531DDB4675ACF75A9",
+    "manifest": [
+      "repository: https://github.com/flutter/packages/tree/main/packages/xdg_directories",
+      "version: 1.1.0"
+    ]
+  }
+]

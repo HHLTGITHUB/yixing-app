@@ -1,0 +1,110 @@
+--- 修复前/photo_thumbnail.dart
++++ 修复后/photo_thumbnail.dart
+@@ -24,20 +24,18 @@
+ 
+ class _PhotoThumbnailState extends State<PhotoThumbnail> {
+   late Future<CachedThumbnail> _thumbnail;
+-  late _CachedThumbnailProvider _provider;
+-  ThumbnailRequest? _request;
++  _CachedThumbnailProvider? _provider;
+   bool _displayed = true;
+   bool _pixelsReady = false;
+ 
+   /// 初次显示、目标变化和显式重试都替换本组件的需求句柄
+   void _requestThumbnail() {
+-    _request?.release();
++    _provider?.release();
+     _pixelsReady = false;
+     if (!_displayed) return;
+     final request = widget.cache.requestThumbnail(widget.media);
+-    _request = request;
+     _thumbnail = request.future;
+-    _provider = _CachedThumbnailProvider(request, widget.cache);
++    _provider = _CachedThumbnailProvider(request, widget.cache, widget.media);
+   }
+ 
+   @override
+@@ -50,10 +48,14 @@
+     if (displayed == _displayed) return;
+     _displayed = displayed;
+     if (displayed) {
+-      // 已显示像素保留原图片流，普通返回不再启动异步 IO
+-      if (!_pixelsReady) _requestThumbnail();
++      // 普通返回保留图片流，尺寸变化或缓存淘汰后才重新登记读取需求
++      if (_pixelsReady) {
++        _provider?.resume();
++      } else {
++        _requestThumbnail();
++      }
+     } else {
+-      _request?.release();
++      _provider?.release();
+     }
+   }
+ 
+@@ -75,7 +77,7 @@
+ 
+   @override
+   void dispose() {
+-    _request?.release();
++    _provider?.release();
+     super.dispose();
+   }
+ 
+@@ -139,7 +141,7 @@
+                 }
+                 // 解码/缓存失败仍走同一图片错误管线，不重复解码坏原图
+                 return Image(
+-                  image: _provider,
++                  image: _provider!,
+                   errorBuilder: (_, _, _) => problem,
+                 );
+               }
+@@ -166,7 +168,7 @@
+                               .clamp(1, 384);
+                       return Image(
+                         image: ResizeImage(
+-                          _provider,
++                          _provider!,
+                           width: edge,
+                           height: edge,
+                           policy: ResizeImagePolicy.fit,
+@@ -222,9 +224,19 @@
+ 
+ /// 图片管线只读取已完成的派生文件，也能向 Image.errorBuilder 传递缓存错误
+ class _CachedThumbnailProvider extends ImageProvider<_CachedThumbnailProvider> {
+-  const _CachedThumbnailProvider(this.request, this.cache);
+-  final ThumbnailRequest request;
++  _CachedThumbnailProvider(this.request, this.cache, this.media);
++  ThumbnailRequest request;
+   final ThumbnailCache cache;
++  final ImageMedia media;
++  bool _displayed = true;
++
++  // 句柄随提供者保留，避免旧图片流在切换目标后借用新照片的请求
++  void release() {
++    _displayed = false;
++    request.release();
++  }
++
++  void resume() => _displayed = true;
+   @override
+   Future<_CachedThumbnailProvider> obtainKey(
+     ImageConfiguration configuration,
+@@ -241,9 +253,14 @@
+   }
+ 
+   Future<ImageInfo> _load(ImageDecoderCallback decode) async {
+-    final result = await request.future;
++    if (_displayed && !request.active) {
++      // ResizeImage 新尺寸或 ImageCache 淘汰会重载，同一提供者按需获得有效句柄
++      request = cache.requestThumbnail(media);
++    }
++    final current = request;
++    final result = await current.future;
+     return ImageInfo(
+-      image: await cache.loadRequestedImage(request, result.path, decode),
++      image: await cache.loadRequestedImage(current, result.path, decode),
+     );
+   }
+ }

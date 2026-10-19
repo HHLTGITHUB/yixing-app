@@ -1,0 +1,222 @@
+{
+  "package": "com.yixing.app.e03qa",
+  "stage": "after",
+  "readOnlyStoppedExport": true,
+  "androidVersion": "15",
+  "api": "35",
+  "accelerometerRotation": "1",
+  "userRotation": "0",
+  "installedApkSha256": "992EF349005C9C5EE901A78D2F6000EFEAACD22A8E10CB2C265052A73E6C1D9F",
+  "databaseSha256": "1DAE0FBA9A047E166C25C5A9588EF534FAFBA327B4389C3590B0425E9E87757B",
+  "databaseVersion": 5,
+  "integrity": [
+    [
+      "ok"
+    ]
+  ],
+  "foreignKeyErrors": [],
+  "mediaCounts": [
+    [
+      "IMAGE",
+      2
+    ],
+    [
+      "VIDEO",
+      5
+    ]
+  ],
+  "mediaRows": [
+    {
+      "id": "32a08117-c802-4a9c-9abf-0f6965b907da",
+      "trip_id": "e0300000-0000-4000-8000-000000000010",
+      "event_id": "e0300000-0000-4000-8000-000000000020",
+      "media_type": "IMAGE",
+      "local_path": "/data/user/0/com.yixing.app.e03qa/files/media/images-v2/32a08117-c802-4a9c-9abf-0f6965b907da.png",
+      "object_key": null,
+      "byte_size": 6896,
+      "content_type": "image/png",
+      "captured_at": null,
+      "sort_order": 3,
+      "version": 0,
+      "updated_at": 1791649167079,
+      "deleted_at": null,
+      "duration_ms": null,
+      "video_width": null,
+      "video_height": null,
+      "video_rotation": null,
+      "video_codec": null
+    },
+    {
+      "id": "50643df3-b193-4217-9068-c5eb06087a9a",
+      "trip_id": "e0300000-0000-4000-8000-000000000010",
+      "event_id": "e0300000-0000-4000-8000-000000000020",
+      "media_type": "IMAGE",
+      "local_path": "/data/user/0/com.yixing.app.e03qa/files/media/images-v2/50643df3-b193-4217-9068-c5eb06087a9a.png",
+      "object_key": null,
+      "byte_size": 6206,
+      "content_type": "image/png",
+      "captured_at": null,
+      "sort_order": 4,
+      "version": 0,
+      "updated_at": 1791649167348,
+      "deleted_at": null,
+      "duration_ms": null,
+      "video_width": null,
+      "video_height": null,
+      "video_rotation": null,
+      "video_codec": null
+    },
+    {
+      "id": "d7da4995-9482-4fa2-bc49-bf942c0a186c",
+      "trip_id": "e0300000-0000-4000-8000-000000000010",
+      "event_id": "e0300000-0000-4000-8000-000000000020",
+      "media_type": "VIDEO",
+      "local_path": "/data/user/0/com.yixing.app.e03qa/files/media/videos/d7da4995-9482-4fa2-bc49-bf942c0a186c.mp4",
+      "object_key": null,
+      "byte_size": 631053,
+      "content_type": "video/mp4",
+      "captured_at": null,
+      "sort_order": 3,
+      "version": 0,
+      "updated_at": 1791864541099,
+      "deleted_at": null,
+      "duration_ms": 8023,
+      "video_width": 640,
+      "video_height": 360,
+      "video_rotation": 0,
+      "video_codec": "h264"
+    },
+    {
+      "id": "e03-intentionally-missing",
+      "trip_id": "e0300000-0000-4000-8000-000000000010",
+      "event_id": "e03-test-event-60",
+      "media_type": "VIDEO",
+      "local_path": "/data/user/0/com.yixing.app.e03qa/files/e03-self-made-v2/intentionally-missing.mp4",
+      "object_key": null,
+      "byte_size": 100,
+      "content_type": "video/mp4",
+      "captured_at": null,
+      "sort_order": 0,
+      "version": 0,
+      "updated_at": 1791649167404,
+      "deleted_at": null,
+      "duration_ms": 8023,
+      "video_width": 640,
+      "video_height": 360,
+      "video_rotation": 0,
+      "video_codec": "h264"
+    },
+    {
+      "id": "e0300000-0000-4000-8000-000000000100",
+      "trip_id": "e0300000-0000-4000-8000-000000000010",
+      "event_id": "e0300000-0000-4000-8000-000000000020",
+      "media_type": "VIDEO",
+      "local_path": "/data/user/0/com.yixing.app.e03qa/files/media/videos-v2/e0300000-0000-4000-8000-000000000100.mp4",
+      "object_key": null,
+      "byte_size": 631053,
+      "content_type": "video/mp4",
+      "captured_at": null,
+      "sort_order": 0,
+      "version": 0,
+      "updated_at": 1791649163308,
+      "deleted_at": null,
+      "duration_ms": 8023,
+      "video_width": 640,
+      "video_height": 360,
+      "video_rotation": 0,
+      "video_codec": "h264"
+    },
+    {
+      "id": "e0300000-0000-4000-8000-000000000101",
+      "trip_id": "e0300000-0000-4000-8000-000000000010",
+      "event_id": "e0300000-0000-4000-8000-000000000020",
+      "media_type": "VIDEO",
+      "local_path": "/data/user/0/com.yixing.app.e03qa/files/media/videos-v2/e0300000-0000-4000-8000-000000000101.mp4",
+      "object_key": null,
+      "byte_size": 672615,
+      "content_type": "video/mp4",
+      "captured_at": null,
+      "sort_order": 1,
+      "version": 0,
+      "updated_at": 1791649164115,
+      "deleted_at": null,
+      "duration_ms": 8023,
+      "video_width": 360,
+      "video_height": 640,
+      "video_rotation": 0,
+      "video_codec": "h264"
+    },
+    {
+      "id": "e0300000-0000-4000-8000-000000000102",
+      "trip_id": "e0300000-0000-4000-8000-000000000010",
+      "event_id": "e0300000-0000-4000-8000-000000000020",
+      "media_type": "VIDEO",
+      "local_path": "/data/user/0/com.yixing.app.e03qa/files/media/videos-v2/e0300000-0000-4000-8000-000000000102.mp4",
+      "object_key": null,
+      "byte_size": 631053,
+      "content_type": "video/mp4",
+      "captured_at": null,
+      "sort_order": 2,
+      "version": 0,
+      "updated_at": 1791649164919,
+      "deleted_at": null,
+      "duration_ms": 8023,
+      "video_width": 640,
+      "video_height": 360,
+      "video_rotation": 90,
+      "video_codec": "h264"
+    }
+  ],
+  "mediaFiles": [
+    {
+      "id": "32a08117-c802-4a9c-9abf-0f6965b907da",
+      "exists": true,
+      "sha256": "3941755C5C76CB0CFE777C6ADB040A92CC686398A4526A7C54396851F8F4D1A4",
+      "bytes": 6896
+    },
+    {
+      "id": "50643df3-b193-4217-9068-c5eb06087a9a",
+      "exists": true,
+      "sha256": "88B46B656B760A280B7E831C842E38C90C01026E683662918CBCB013A93FFB45",
+      "bytes": 6206
+    },
+    {
+      "id": "d7da4995-9482-4fa2-bc49-bf942c0a186c",
+      "exists": true,
+      "sha256": "E815ADCB7227DC1A651479A6E976B7AE48E162C029E413D99F9C59A5F84C4677",
+      "bytes": 631053
+    },
+    {
+      "id": "e03-intentionally-missing",
+      "exists": true,
+      "sha256": "9EC7EAB2650EF35D643F8195355ADFA43A29D887E4032AB26691FA19D0BFA70D",
+      "bytes": 115
+    },
+    {
+      "id": "e0300000-0000-4000-8000-000000000100",
+      "exists": true,
+      "sha256": "E815ADCB7227DC1A651479A6E976B7AE48E162C029E413D99F9C59A5F84C4677",
+      "bytes": 631053
+    },
+    {
+      "id": "e0300000-0000-4000-8000-000000000101",
+      "exists": true,
+      "sha256": "CA75C89276467D0CB8E77AB051DF3D3CC1D2A1783E1538C00BB8289DD744E6B8",
+      "bytes": 672615
+    },
+    {
+      "id": "e0300000-0000-4000-8000-000000000102",
+      "exists": true,
+      "sha256": "84A6BF3848E00D379473F9009CE2B02587D75C8EDBE11F0B308A4064938DC938",
+      "bytes": 631053
+    }
+  ],
+  "nativeInvalidSamplesRejected": true,
+  "matchesBefore": {
+    "mediaRows": true,
+    "mediaFiles": true,
+    "databaseVersion": true,
+    "accelerometerRotation": true,
+    "userRotation": true
+  }
+}

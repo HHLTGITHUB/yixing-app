@@ -1,0 +1,22 @@
+[
+  {
+    "file": "D:\\yixing-app\\.runtime\\e02-fix-delivery-20261008\\yixing-e02-fixed-debug.apk",
+    "kernelSha256": "5ee3053e7d112ca1aaa17c2fd1c2b017184204460eeb9d918454b102dc1bf081",
+    "markers": {
+      "ThumbnailRequest": true,
+      "PreviewRequest": true,
+      "request_cancelled": true,
+      "_selectDate": true
+    }
+  },
+  {
+    "file": "D:\\yixing-app\\.runtime\\e02-fix-delivery-20261008\\yixing-e02-fixed-qa-debug.apk",
+    "kernelSha256": "ceeac6077839093359f47b2b7072b612226cd5957a4e500f701525271b52c0f2",
+    "markers": {
+      "ThumbnailRequest": true,
+      "PreviewRequest": true,
+      "request_cancelled": true,
+      "_selectDate": true
+    }
+  }
+]

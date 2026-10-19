@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-08",
+  "baselineFiles": 194,
+  "changedOriginals": [
+    "开发计划.md",
+    "app/lib\\app.dart",
+    "app/lib\\features\\journeys\\presentation\\place_event_detail_page.dart",
+    "app/lib\\features\\journeys\\presentation\\place_timeline_page.dart",
+    "app/lib\\features\\journeys\\presentation\\trip_tab_page.dart",
+    "app/lib\\features\\media\\data\\media_repository.dart",
+    "app/lib\\features\\media\\domain\\image_media.dart",
+    "app/lib\\features\\media\\presentation\\event_photo_section.dart",
+    "app/lib\\main.dart",
+    "conductor/tracks.md",
+    "docs/open-source.md"
+  ],
+  "missingOriginals": [],
+  "originalTestsUnchanged": true,
+  "e01ImportServiceUnchanged": true,
+  "artifactAudit": [
+    {
+      "fixedPath": "D:\\yixing-app\\.runtime\\e02-delivery-20261008\\yixing-e02-debug.apk",
+      "fixedMatch": true,
+      "workspaceMatch": true
+    },
+    {
+      "fixedPath": "D:\\yixing-app\\.runtime\\e02-delivery-20261008\\yixing-e02-qa-debug.apk",
+      "fixedMatch": true,
+      "workspaceMatch": true
+    }
+  ],
+  "sourceDifferencesAfterBuild": [],
+  "temporaryProbes": [],
+  "head": "26a39921539ce9571fe49dcd11b22ee92a52ac3b",
+  "branch": "codex/b02-ios-testflight",
+  "newFiles": [
+    "app/test\\e02_media_test.dart",
+    "app/test\\e02_page_test.dart",
+    "app/test\\support\\e02_preview.dart",
+    "app/test\\support\\e02_fixture.dart",
+    "app/test\\support\\e02_android_preview.dart",
+    "docs/qa/E02\\logs\\e02-pages-third.log",
+    "docs/qa/E02\\logs\\e02-media-second.log",
+    "docs/qa/E02\\logs\\e02-media-first.log",
+    "docs/qa/E02\\logs\\e02-fixture-probe.log",
+    "docs/qa/E02\\logs\\e02-decode-diagnostic.log",
+    "app/lib\\features\\media\\data\\thumbnail_cache.dart",
+    "app/lib\\features\\media\\presentation\\photo_order_page.dart",
+    "app/lib\\features\\media\\presentation\\photo_preview_page.dart",
+    "app/lib\\features\\media\\presentation\\photo_thumbnail.dart"
+  ]
+}

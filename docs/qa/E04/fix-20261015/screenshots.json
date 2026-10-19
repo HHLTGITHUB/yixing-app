@@ -1,0 +1,170 @@
+[
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-normal-360-800-1.3.png",
+    "width": 360,
+    "height": 800,
+    "bytes": 45969,
+    "sha256": "e2b427a4d32b4f3609572841e97f1db554e8e0b5d65b445c251ba5957b70f95c"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-normal-390-844-1.0.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 43039,
+    "sha256": "de2572aecb3395663c2be318b530271f8e9eccb6895e96e8bd96ed5d24cd145b"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-refresh-missing-360-800-1.3.png",
+    "width": 360,
+    "height": 800,
+    "bytes": 46956,
+    "sha256": "99e4e27fbe97606faea7b73cd7b8586ac0a8c0668f131bd5ca0d06a903a5ae82"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-refresh-missing-390-844-1.0.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 43954,
+    "sha256": "63c70f2b4b9acb19b66ecb9499aeda2404e88eaacd7a689fe6abdf159da8601e"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-retry-restored-360-800-1.3.png",
+    "width": 360,
+    "height": 800,
+    "bytes": 45969,
+    "sha256": "e2b427a4d32b4f3609572841e97f1db554e8e0b5d65b445c251ba5957b70f95c"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-retry-restored-390-844-1.0.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 43039,
+    "sha256": "de2572aecb3395663c2be318b530271f8e9eccb6895e96e8bd96ed5d24cd145b"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-return-missing-360-800-1.3.png",
+    "width": 360,
+    "height": 800,
+    "bytes": 46956,
+    "sha256": "99e4e27fbe97606faea7b73cd7b8586ac0a8c0668f131bd5ca0d06a903a5ae82"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-return-missing-390-844-1.0.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 43954,
+    "sha256": "63c70f2b4b9acb19b66ecb9499aeda2404e88eaacd7a689fe6abdf159da8601e"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-return-no-cache-360-800-1.3.png",
+    "width": 360,
+    "height": 800,
+    "bytes": 43807,
+    "sha256": "10e54d6e85df2ad104ab7602d8d18304d805364a8d62c00ac96d6c38e02770b2"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-return-no-cache-390-844-1.0.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 39971,
+    "sha256": "88f39aa40b2662521d34a7ca5292f5c7d3a3d5e7e6246c5040ef9f66ef8d8cb9"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-return-restored-360-800-1.3.png",
+    "width": 360,
+    "height": 800,
+    "bytes": 45969,
+    "sha256": "e2b427a4d32b4f3609572841e97f1db554e8e0b5d65b445c251ba5957b70f95c"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/history-return-restored-390-844-1.0.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 43039,
+    "sha256": "de2572aecb3395663c2be318b530271f8e9eccb6895e96e8bd96ed5d24cd145b"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/home-normal-360-800-1.3.png",
+    "width": 360,
+    "height": 800,
+    "bytes": 55183,
+    "sha256": "ea58e8c654e56a39ea996b33ba5567981c3ef9e88964188ed3dc7c821396d9cc"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/home-normal-390-844-1.0.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 56166,
+    "sha256": "c09c6c0d91a16a40b224ff217c33eb0f03f5646c12759864619c785336a5e3ef"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/home-return-missing-360-800-1.3.png",
+    "width": 360,
+    "height": 800,
+    "bytes": 55651,
+    "sha256": "8d5dd937e479d4ea5929bffb1b0f46c8c64e80fb962ab62bf949ca7bbf49c2c3"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/home-return-missing-390-844-1.0.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 56966,
+    "sha256": "5fe8c7cdfc5f59aa1122db011f06edb621981e44b7b1a440ba389813519fa406"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/home-return-restored-360-800-1.3.png",
+    "width": 360,
+    "height": 800,
+    "bytes": 55183,
+    "sha256": "ea58e8c654e56a39ea996b33ba5567981c3ef9e88964188ed3dc7c821396d9cc"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/home-return-restored-390-844-1.0.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 56166,
+    "sha256": "c09c6c0d91a16a40b224ff217c33eb0f03f5646c12759864619c785336a5e3ef"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/journal-normal-360-800-1.3.png",
+    "width": 360,
+    "height": 800,
+    "bytes": 57275,
+    "sha256": "3d2389eb92f787edd7a77fd9cfb7bf74ff331233f2469b087fdabbd02185501d"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/journal-normal-390-844-1.0.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 50340,
+    "sha256": "93e2cc5875a59699fb9a7bf18a2652986c818e76e515323c6c177e61925ca6e3"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/journal-return-missing-360-800-1.3.png",
+    "width": 360,
+    "height": 800,
+    "bytes": 58063,
+    "sha256": "aa29a05365a61885fd9522f6190711fa45440c9960254bc3b89b0d87a57e97b5"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/journal-return-missing-390-844-1.0.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 51021,
+    "sha256": "141ac424a71b344469c4bb7d335c22604870dc71476e522dadb40a78b9ff7d86"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/journal-return-restored-360-800-1.3.png",
+    "width": 360,
+    "height": 800,
+    "bytes": 57275,
+    "sha256": "3d2389eb92f787edd7a77fd9cfb7bf74ff331233f2469b087fdabbd02185501d"
+  },
+  {
+    "path": "docs/qa/E04/fix-20261015/windows/journal-return-restored-390-844-1.0.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 50340,
+    "sha256": "93e2cc5875a59699fb9a7bf18a2652986c818e76e515323c6c177e61925ca6e3"
+  }
+]

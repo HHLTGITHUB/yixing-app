@@ -1,0 +1,1655 @@
+--- baseline/app/android/app/src/main/kotlin/com/yixing/app/TrackingStore.kt
++++ current/app/android/app/src/main/kotlin/com/yixing/app/TrackingStore.kt
+@@ -20,8 +20,8 @@
+             db.rawQuery("PRAGMA busy_timeout = 5000", null).use { it.moveToFirst() }
+             db.setForeignKeyConstraintsEnabled(true)
+             db.rawQuery("PRAGMA user_version", null).use {
+-                // v5 仅追加媒体元数据，轨迹表及采集事务与 v4 相同
+-                require(it.moveToFirst() && it.getInt(0) in 4..5) { "数据库版本未就绪" }
++                // v5 媒体、v6 封面和 v7 手动城市均不改变 v4 轨迹表与采集事务
++                require(it.moveToFirst() && it.getInt(0) in 4..7) { "数据库版本未就绪" }
+             }
+             return block(db)
+         } finally {
+--- baseline/app/lib/app.dart
++++ current/app/lib/app.dart
+@@ -136,6 +136,7 @@
+             builder: (_, _) => JourneysPage(
+               repository: widget.repository,
+               selection: _selection,
++              thumbnailCache: _cache,
+             ),
+           ),
+           GoRoute(
+@@ -165,6 +166,7 @@
+               repository: widget.repository,
+               selection: _selection,
+               selectOnly: state.uri.queryParameters['select'] == '1',
++              thumbnailCache: _cache,
+             ),
+           ),
+           GoRoute(
+--- baseline/app/lib/core/storage/app_database.dart
++++ current/app/lib/core/storage/app_database.dart
+@@ -21,7 +21,7 @@
+     final connection = await selectedFactory.openDatabase(
+       databasePath,
+       options: OpenDatabaseOptions(
+-        version: 5,
++        version: 7,
+         // 迁移可能重建父表，完成后会立即校验并重新开启外键
+         onConfigure: (db) => db.execute('PRAGMA foreign_keys = OFF'),
+         onCreate: (db, version) async {
+@@ -127,6 +127,8 @@
+           await batch.commit(noResult: true);
+ 
+           await _addVideoMetadata(db);
++          await _addHistoryMetadata(db);
++          await _addCityMetadata(db);
+ 
+           // 新库没有历史冲突，同时用唯一索引和触发器保护当前旅程
+           await _installOpenTripGuards(db);
+@@ -210,6 +212,8 @@
+             if (errors.isNotEmpty) throw StateError('数据库迁移后外键校验失败');
+           }
+           if (oldVersion < 5) await _addVideoMetadata(db);
++          if (oldVersion < 6) await _addHistoryMetadata(db);
++          if (oldVersion < 7) await _addCityMetadata(db);
+         },
+         onOpen: (db) => db.execute('PRAGMA foreign_keys = ON'),
+       ),
+@@ -270,6 +274,39 @@
+ 
+   Future<void> close() => connection.close();
+ 
++  /// 主 Agent 确认的 v7 只追加可空手动城市，旧数据与时间戳不回填
++  static Future<void> _addCityMetadata(Database db) async {
++    await db.execute('ALTER TABLE trip ADD COLUMN city_name TEXT');
++    await db.execute('''
++      CREATE INDEX idx_trip_city_history ON trip(city_name, started_at DESC, id)
++      WHERE deleted_at IS NULL
++    ''');
++  }
++
++  /// v6 只新增封面关联和有效历史索引，不回填或改写旧行
++  static Future<void> _addHistoryMetadata(Database db) async {
++    await db.execute(
++      'CREATE UNIQUE INDEX idx_media_trip_identity ON media(id, trip_id)',
++    );
++    await db.execute('''
++      CREATE TABLE trip_cover (
++        trip_id TEXT PRIMARY KEY REFERENCES trip(id),
++        media_id TEXT NOT NULL,
++        FOREIGN KEY(media_id, trip_id) REFERENCES media(id, trip_id)
++      )
++    ''');
++    await db.execute('''
++      CREATE INDEX idx_trip_history ON trip(started_at DESC, id)
++      WHERE deleted_at IS NULL
++    ''');
++    await db.execute('''
++      CREATE INDEX idx_event_history ON place_event(trip_id, category, id)
++      WHERE deleted_at IS NULL
++    ''');
++    final errors = await db.rawQuery('PRAGMA foreign_key_check');
++    if (errors.isNotEmpty) throw StateError('历史页迁移后外键校验失败');
++  }
++
+   /// 安装未结束旅程约束，历史冲突存在时保留原数据并阻止新增冲突
+   static Future<void> _installOpenTripGuards(Database db) async {
+     await db.execute('DROP TRIGGER IF EXISTS trip_single_open_insert');
+--- baseline/app/lib/features/journeys/data/trip_repository.dart
++++ current/app/lib/features/journeys/data/trip_repository.dart
+@@ -3,6 +3,7 @@
+ 
+ import '../../../core/utils/uuid_v4.dart';
+ import '../domain/trip.dart';
++import 'trip_history_repository.dart';
+ 
+ /// 旅程业务错误，页面直接展示这里的明确提示
+ sealed class TripRepositoryException implements Exception {
+@@ -58,6 +59,51 @@
+   final Database _database;
+   final DateTime Function() _clock;
+   final String Function() _idGenerator;
++
++  /// 历史页和跨页封面共用连接，不影响旅程生命周期接口
++  late final history = TripHistoryRepository(_database);
++
++  /// 手动城市是旅程标签，修改不申请定位或改变地点与采集状态
++  Future<void> setCity(String id, String? cityName) async {
++    final normalized = cityName?.trim();
++    final value = normalized == null || normalized.isEmpty ? null : normalized;
++    if (value != null &&
++        (value.characters.length > 40 ||
++            RegExp(
++              r'[\u0000-\u001F\u007F-\u009F\u2028\u2029]',
++            ).hasMatch(cityName!))) {
++      throw const TripValidationException('城市标签最多 40 个字符，不能包含换行或控制字符');
++    }
++    try {
++      await _database.transaction((tx) async {
++        final rows = await tx.query(
++          'trip',
++          where: 'id = ? AND deleted_at IS NULL',
++          whereArgs: [id],
++          limit: 1,
++        );
++        if (rows.isEmpty) throw const TripNotFoundException();
++        if (rows.single['city_name'] == value) return;
++        final trip = Trip.fromRow(rows.single);
++        final now = _clock().toUtc();
++        if (now.isBefore(trip.startedAt) ||
++            now.isBefore(trip.updatedAt) ||
++            trip.endedAt != null && now.isBefore(trip.endedAt!)) {
++          throw const DeviceTimeRollbackException();
++        }
++        await tx.update(
++          'trip',
++          {'city_name': value, 'updated_at': now.millisecondsSinceEpoch},
++          where: 'id = ? AND deleted_at IS NULL',
++          whereArgs: [id],
++        );
++      });
++    } on TripRepositoryException {
++      rethrow;
++    } on DatabaseException {
++      throw const TripStorageException();
++    }
++  }
+ 
+   Future<Trip> create(String title, {String timeZone = 'Asia/Shanghai'}) async {
+     final normalizedTitle = title.trim();
+--- baseline/app/lib/features/journeys/domain/trip.dart
++++ current/app/lib/features/journeys/domain/trip.dart
+@@ -10,6 +10,7 @@
+     required this.timeZone,
+     required this.updatedAt,
+     this.endedAt,
++    this.cityName,
+   });
+ 
+   final String id;
+@@ -19,6 +20,8 @@
+   final DateTime? endedAt;
+   final String timeZone;
+   final DateTime updatedAt;
++  // 用户为整段旅程手动标注的单城市标签，未知和旧记录保持 null
++  final String? cityName;
+ 
+   factory Trip.fromRow(Map<String, Object?> row) {
+     final status = switch (row['status']) {
+@@ -47,6 +50,7 @@
+         row['updated_at'] as int,
+         isUtc: true,
+       ),
++      cityName: row['city_name'] as String?,
+     );
+   }
+ }
+--- baseline/app/lib/features/journeys/presentation/journey_card.dart
++++ current/app/lib/features/journeys/presentation/journey_card.dart
+@@ -3,6 +3,9 @@
+ import '../../../core/theme/app_theme.dart';
+ import '../domain/journey_time.dart';
+ import '../domain/trip.dart';
++import '../domain/trip_history.dart';
++import '../../media/data/thumbnail_cache.dart';
++import 'journey_cover.dart';
+ 
+ /// 首页与轻量列表共用真实摘要，缺结束时间不推测时长
+ class JourneyCard extends StatelessWidget {
+@@ -10,11 +13,21 @@
+     required this.trip,
+     required this.onTap,
+     this.actions,
++    this.summary,
++    this.thumbnailCache,
++    this.expandedCover = false,
++    this.onEditCover,
++    this.onEditCity,
+     super.key,
+   });
+   final Trip trip;
+   final VoidCallback onTap;
+   final Widget? actions;
++  final TripHistoryItem? summary;
++  final ThumbnailCache? thumbnailCache;
++  final bool expandedCover;
++  final VoidCallback? onEditCover;
++  final VoidCallback? onEditCity;
+ 
+   @override
+   Widget build(BuildContext context) {
+@@ -27,28 +40,51 @@
+         padding: const EdgeInsets.symmetric(vertical: 8),
+         child: Column(
+           children: [
++            if (expandedCover && thumbnailCache != null)
++              Padding(
++                padding: const EdgeInsets.fromLTRB(14, 6, 14, 0),
++                child: SizedBox(
++                  height: 144,
++                  width: double.infinity,
++                  child: JourneyCover(item: summary, cache: thumbnailCache!),
++                ),
++              ),
+             ListTile(
+               contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+               minVerticalPadding: 8,
+-              leading: Container(
+-                width: 62,
+-                height: 70,
+-                decoration: BoxDecoration(
+-                  color: AppTheme.background,
+-                  borderRadius: BorderRadius.circular(16),
+-                ),
+-                child: const Column(
+-                  mainAxisAlignment: MainAxisAlignment.center,
+-                  children: [
+-                    Icon(Icons.landscape_outlined, color: AppTheme.muted),
+-                    SizedBox(height: 4),
+-                    Text(
+-                      '无封面',
+-                      style: TextStyle(fontSize: 11, color: AppTheme.muted),
++              leading: expandedCover
++                  ? null
++                  : thumbnailCache != null
++                  ? SizedBox(
++                      width: 62,
++                      height: 70,
++                      child: JourneyCover(
++                        item: summary,
++                        cache: thumbnailCache!,
++                      ),
++                    )
++                  : Container(
++                      width: 62,
++                      height: 70,
++                      decoration: BoxDecoration(
++                        color: AppTheme.background,
++                        borderRadius: BorderRadius.circular(16),
++                      ),
++                      child: const Column(
++                        mainAxisAlignment: MainAxisAlignment.center,
++                        children: [
++                          Icon(Icons.landscape_outlined, color: AppTheme.muted),
++                          SizedBox(height: 4),
++                          Text(
++                            '无封面',
++                            style: TextStyle(
++                              fontSize: 11,
++                              color: AppTheme.muted,
++                            ),
++                          ),
++                        ],
++                      ),
+                     ),
+-                  ],
+-                ),
+-              ),
+               title: Text(
+                 trip.title,
+                 maxLines: 2,
+@@ -61,7 +97,7 @@
+               subtitle: Padding(
+                 padding: const EdgeInsets.only(top: 6),
+                 child: Text(
+-                  '${formatJourneyDateTime(trip.startedAt, trip.timeZone)}\n${tripStatusLabel(trip.status)} · $duration',
++                  '${formatJourneyDateTime(trip.startedAt, trip.timeZone)} · ${trip.cityName ?? '未标注城市'}\n${tripStatusLabel(trip.status)} · $duration',
+                   style: const TextStyle(
+                     fontSize: 12,
+                     color: AppTheme.muted,
+@@ -72,6 +108,39 @@
+               trailing: const Icon(Icons.chevron_right, color: AppTheme.muted),
+               onTap: onTap,
+             ),
++            if (summary case final item?)
++              Padding(
++                padding: const EdgeInsets.symmetric(horizontal: 14),
++                child: Wrap(
++                  spacing: 8,
++                  runSpacing: 4,
++                  children: [
++                    Text('${item.events} 地点事件'),
++                    if (item.food > 0) Text('${item.food} 餐厅'),
++                    if (item.sights > 0) Text('${item.sights} 景点'),
++                    Text('${item.media} 素材'),
++                  ],
++                ),
++              ),
++            if (onEditCover != null)
++              Align(
++                alignment: Alignment.centerRight,
++                child: TextButton.icon(
++                  onPressed: onEditCover,
++                  icon: const Icon(Icons.image_outlined, size: 18),
++                  label: Text(summary?.coverId == null ? '选择封面' : '更换封面'),
++                ),
++              ),
++            if (onEditCity != null)
++              Align(
++                alignment: Alignment.centerRight,
++                child: TextButton.icon(
++                  key: ValueKey('edit-city-${trip.id}'),
++                  onPressed: onEditCity,
++                  icon: const Icon(Icons.edit_location_alt_outlined, size: 18),
++                  label: Text(trip.cityName == null ? '标注城市' : '修改城市'),
++                ),
++              ),
+             ?actions,
+           ],
+         ),
+--- baseline/app/lib/features/journeys/presentation/journey_list_page.dart
++++ current/app/lib/features/journeys/presentation/journey_list_page.dart
+@@ -2,136 +2,310 @@
+ import 'package:go_router/go_router.dart';
+ 
+ import '../../../core/theme/app_theme.dart';
++import '../../media/data/thumbnail_cache.dart';
+ import '../data/trip_repository.dart';
+ import '../domain/trip.dart';
++import '../domain/trip_history.dart';
++import '../domain/journey_time.dart';
++import 'cover_selection_page.dart';
+ import 'journey_card.dart';
+ import 'trip_selection.dart';
+-
+-/// 图 05 的过往旅程入口，使用本机真实旅程并保留旧的选择器模式
++import 'trip_city_editor.dart';
++
++/// 图 05 独立历史页，选择模式沿用显式 ID 返回约定
+ class JourneyListPage extends StatefulWidget {
+   const JourneyListPage({
+     required this.repository,
+     required this.selection,
+     this.selectOnly = false,
++    this.thumbnailCache,
+     super.key,
+   });
+   final TripRepository repository;
+   final TripSelection selection;
+   final bool selectOnly;
+-
++  final ThumbnailCache? thumbnailCache;
+   @override
+   State<JourneyListPage> createState() => _JourneyListPageState();
+ }
+ 
+ class _JourneyListPageState extends State<JourneyListPage> {
+-  Future<List<Trip>>? _trips;
+-
+-  Future<List<Trip>> _load() async => [
+-    ...await widget.repository.listOpen(),
+-    ...await widget.repository.listEnded(),
+-  ];
+-
+-  Future<void> _open(Trip trip) async {
++  final _search = TextEditingController();
++  final _scroll = ScrollController();
++  late final _cache = widget.thumbnailCache ?? ThumbnailCache.local();
++  List<TripHistoryItem> _items = [];
++  TripHistoryCursor? _cursor;
++  TripHistoryStatistics? _statistics;
++  DateTimeRange? _range;
++  DateTime _queryTime = DateTime.now().toUtc();
++  List<String> _cities = [];
++  String? _cityName;
++  bool _unmarkedCity = false;
++  String _time = '全部';
++  bool _loading = true, _loadingMore = false, _opening = false;
++  Object? _error, _moreError;
++  // 每次条件/重读使所有旧分页、偏移恢复失效
++  int _generation = 0, _moreGeneration = 0, _retainCount = 0;
++  double _retainOffset = 0;
++
++  @override
++  void initState() {
++    super.initState();
++    widget.selection.addListener(_selectionChanged);
++    _reload();
++  }
++
++  @override
++  void dispose() {
++    widget.selection.removeListener(_selectionChanged);
++    _search.dispose();
++    _scroll.dispose();
++    super.dispose();
++  }
++
++  void _selectionChanged() {
++    if (!_opening && (ModalRoute.of(context)?.isCurrent ?? true)) _reload();
++  }
++
++  TripHistoryFilter get _filter => TripHistoryFilter(
++    search: _search.text,
++    startDate: _range == null
++        ? null
++        : JourneyDate(
++            _range!.start.year,
++            _range!.start.month,
++            _range!.start.day,
++          ),
++    endDate: _range == null
++        ? null
++        : JourneyDate(_range!.end.year, _range!.end.month, _range!.end.day),
++    period: switch (_time) {
++      '近一周' => TripHistoryPeriod.week,
++      '本月' => TripHistoryPeriod.month,
++      '今年' => TripHistoryPeriod.year,
++      _ => TripHistoryPeriod.all,
++    },
++    referenceTime: _queryTime,
++    cityName: _cityName,
++    unmarkedCity: _unmarkedCity,
++  );
++
++  Future<void> _reload({bool reset = false}) async {
++    final generation = ++_generation;
++    ++_moreGeneration;
++    if (reset) {
++      _retainCount = 0;
++      _retainOffset = 0;
++      if (_scroll.hasClients) _scroll.jumpTo(0);
++    } else if (_error == null) {
++      _retainCount = _items.length;
++      _retainOffset = _scroll.hasClients ? _scroll.offset : _retainOffset;
++    }
++    _queryTime = DateTime.now().toUtc();
++    final filter = _filter;
++    setState(() {
++      _loading = true;
++      _loadingMore = false;
++      _error = null;
++      _moreError = null;
++      if (reset) {
++        _items = [];
++        _cursor = null;
++        _statistics = null;
++      }
++    });
++    try {
++      var page = await widget.repository.history.list(filter: filter);
++      if (!mounted || generation != _generation) return;
++      final items = [...page.items];
++      while (items.length < _retainCount && page.nextCursor != null) {
++        if (!mounted || generation != _generation) return;
++        page = await widget.repository.history.list(
++          filter: filter,
++          after: page.nextCursor,
++        );
++        items.addAll(page.items);
++      }
++      if (!mounted || generation != _generation) return;
++      final stats = await widget.repository.history.statistics(filter);
++      if (!mounted || generation != _generation) return;
++      final cities = await widget.repository.history.cities();
++      if (!mounted || generation != _generation) return;
++      setState(() {
++        _items = items;
++        _cursor = page.nextCursor;
++        _statistics = stats;
++        _cities = cities;
++        _loading = false;
++      });
++      WidgetsBinding.instance.addPostFrameCallback((_) {
++        if (mounted && generation == _generation && _scroll.hasClients) {
++          _scroll.jumpTo(
++            _retainOffset.clamp(0, _scroll.position.maxScrollExtent),
++          );
++        }
++      });
++    } catch (error) {
++      if (!mounted || generation != _generation) return;
++      setState(() {
++        _loading = false;
++        _error = error;
++        _statistics = null;
++      });
++    }
++  }
++
++  Future<void> _loadMore() async {
++    if (_loading || _loadingMore || _cursor == null) return;
++    final generation = _generation, more = ++_moreGeneration;
++    final filter = _filter;
++    setState(() {
++      _loadingMore = true;
++      _moreError = null;
++    });
++    try {
++      final page = await widget.repository.history.list(
++        filter: filter,
++        after: _cursor,
++      );
++      if (!mounted || generation != _generation || more != _moreGeneration) {
++        return;
++      }
++      setState(() {
++        final ids = _items.map((e) => e.trip.id).toSet();
++        _items = [..._items, ...page.items.where((e) => ids.add(e.trip.id))];
++        _cursor = page.nextCursor;
++        _loadingMore = false;
++      });
++    } catch (error) {
++      if (!mounted || generation != _generation || more != _moreGeneration) {
++        return;
++      }
++      setState(() {
++        _loadingMore = false;
++        _moreError = error;
++      });
++    }
++  }
++
++  Future<void> _open(Trip trip, {String? tab}) async {
++    if (_opening) return;
++    _opening = true;
+     widget.selection.select(trip.id);
+     if (widget.selectOnly) {
+       context.pop(trip.id);
+       return;
+     }
+-    await context.push('/journeys/${trip.id}');
+-    if (mounted) _retry();
+-  }
+-
+-  Future<void> _openTab(Trip trip, {required bool timeline}) async {
+-    widget.selection.select(trip.id);
+-    // 用显式 tripId 入栈，返回时保留图 05 列表上下文
+-    await context.push(
+-      timeline ? '/journeys/${trip.id}/journal' : '/journeys/${trip.id}/tracks',
++    await context.push('/journeys/${trip.id}${tab == null ? '' : '/$tab'}');
++    if (!mounted) return;
++    widget.selection.refresh();
++    _opening = false;
++    await _reload();
++  }
++
++  Future<void> _editCover(TripHistoryItem item) async {
++    if (_opening) return;
++    _opening = true;
++    await Navigator.of(context).push<bool>(
++      MaterialPageRoute(
++        builder: (_) => CoverSelectionPage(
++          tripId: item.trip.id,
++          repository: widget.repository.history,
++          cache: _cache,
++          selectedId: item.coverId,
++        ),
++      ),
+     );
+     if (!mounted) return;
+     widget.selection.refresh();
+-    _retry();
+-  }
+-
+-  void _retry() {
++    _opening = false;
++    await _reload();
++  }
++
++  Future<void> _editCity(Trip trip) async {
++    if (_opening) return;
++    _opening = true;
++    // 共用编辑入口保存后重读当前条件，城市变化可能使本旅程退出筛选
++    await editTripCity(context, widget.repository, trip);
++    if (!mounted) return;
++    widget.selection.refresh();
++    _opening = false;
++    await _reload();
++  }
++
++  void _timeChanged(String value) {
+     setState(() {
+-      _trips = null;
++      _time = value;
++      _range = null;
+     });
+-  }
+-
+-  Future<void> _refresh() async {
+-    _retry();
+-    // 等列表同帧订阅新 Future，快速读取失败也交给错误页显示
+-    await WidgetsBinding.instance.endOfFrame;
+-    final refreshed = _trips;
+-    if (refreshed == null) return;
+-    // 读取失败由页面显示错误和重试，手势本身不向外抛异常
+-    try {
+-      await refreshed;
+-    } catch (_) {}
++    _reload(reset: true);
++  }
++
++  Future<void> _pickRange() async {
++    final picked = await showDateRangePicker(
++      context: context,
++      firstDate: DateTime(1900),
++      lastDate: DateTime(2200),
++      initialDateRange: _range,
++      helpText: '按旅程开始日期筛选',
++    );
++    if (!mounted || picked == null) return;
++    setState(() {
++      _range = picked;
++      _time = '自定日期';
++    });
++    _reload(reset: true);
++  }
++
++  void _clear() {
++    _search.clear();
++    setState(() {
++      _range = null;
++      _time = '全部';
++      _cityName = null;
++      _unmarkedCity = false;
++    });
++    _reload(reset: true);
+   }
+ 
+   @override
+   Widget build(BuildContext context) => Scaffold(
+-    body: SafeArea(
+-      bottom: false,
+-      child: FutureBuilder<List<Trip>>(
+-        future: _trips ??= _load(),
+-        builder: (context, snapshot) {
+-          if (snapshot.connectionState != ConnectionState.done) {
+-            return const Center(child: CircularProgressIndicator());
+-          }
+-          if (snapshot.hasError) {
+-            return Center(
+-              child: Column(
+-                mainAxisSize: MainAxisSize.min,
+-                children: [
+-                  const Text('旅程暂时没有读取成功'),
+-                  TextButton(onPressed: _retry, child: const Text('重新读取')),
+-                ],
+-              ),
+-            );
+-          }
+-
+-          final trips = snapshot.data!;
+-          return RefreshIndicator(
+-            onRefresh: _refresh,
+-            child: ListView(
+-              // 重读加载帧会卸载列表，按页面用途分别恢复滚动位置
++    body: Stack(
++      children: [
++        SafeArea(
++          bottom: false,
++          child: RefreshIndicator(
++            onRefresh: _reload,
++            child: ListView.builder(
+               key: PageStorageKey(
+                 widget.selectOnly ? 'journey-list-select' : 'journey-list',
+               ),
++              controller: _scroll,
++              physics: const AlwaysScrollableScrollPhysics(),
+               padding: const EdgeInsets.fromLTRB(20, 20, 20, 96),
+-              physics: const AlwaysScrollableScrollPhysics(),
+-              children: [
+-                if (widget.selectOnly)
+-                  Text('选择旅程', style: Theme.of(context).textTheme.headlineSmall)
+-                else ...[
+-                  Text(
+-                    '过往旅程',
+-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+-                      fontWeight: FontWeight.w700,
+-                    ),
+-                  ),
+-                  const SizedBox(height: 4),
+-                  const Text(
+-                    '回看每一段被自动记录下来的旅行',
+-                    style: TextStyle(color: AppTheme.muted),
+-                  ),
+-                  const SizedBox(height: 16),
+-                  const _SearchHint(),
+-                  const SizedBox(height: 16),
+-                ],
+-                Text(
+-                  trips.isEmpty
+-                      ? '还没有旅程，请返回首页开始旅程'
+-                      : '共 ${trips.length} 段可查看旅程 · 已结束旅程最多显示最近 50 段',
+-                  style: const TextStyle(color: AppTheme.muted),
+-                ),
+-                const SizedBox(height: 16),
+-                for (final trip in trips) ...[
+-                  JourneyCard(
++              itemCount: (_error == null ? _items.length : 0) + 2,
++              itemBuilder: (context, index) {
++                if (index == 0) return _header(context);
++                if (_error != null || index == _items.length + 1) {
++                  return _footer();
++                }
++                final item = _items[index - 1];
++                final trip = item.trip;
++                return Padding(
++                  padding: const EdgeInsets.only(bottom: 16),
++                  child: JourneyCard(
++                    key: ValueKey('history-${trip.id}'),
+                     trip: trip,
++                    summary: item,
++                    thumbnailCache: _cache,
++                    expandedCover: !widget.selectOnly,
+                     onTap: () => _open(trip),
++                    onEditCover: widget.selectOnly
++                        ? null
++                        : () => _editCover(item),
++                    onEditCity: widget.selectOnly
++                        ? null
++                        : () => _editCity(trip),
+                     actions: widget.selectOnly
+                         ? null
+                         : Row(
+@@ -139,8 +313,7 @@
+                               Expanded(
+                                 child: TextButton.icon(
+                                   key: ValueKey('journey-${trip.id}-timeline'),
+-                                  onPressed: () =>
+-                                      _openTab(trip, timeline: true),
++                                  onPressed: () => _open(trip, tab: 'journal'),
+                                   icon: const Icon(Icons.menu_book_outlined),
+                                   label: const Text('旅记'),
+                                 ),
+@@ -148,8 +321,7 @@
+                               Expanded(
+                                 child: TextButton.icon(
+                                   key: ValueKey('journey-${trip.id}-tracks'),
+-                                  onPressed: () =>
+-                                      _openTab(trip, timeline: false),
++                                  onPressed: () => _open(trip, tab: 'tracks'),
+                                   icon: const Icon(Icons.route_outlined),
+                                   label: const Text('轨迹'),
+                                 ),
+@@ -157,34 +329,253 @@
+                             ],
+                           ),
+                   ),
+-                  const SizedBox(height: 16),
+-                ],
++                );
++              },
++            ),
++          ),
++        ),
++        if (_loading && _items.isNotEmpty)
++          const Positioned(
++            top: 12,
++            right: 24,
++            child: SizedBox.square(
++              dimension: 20,
++              child: CircularProgressIndicator(strokeWidth: 2),
++            ),
++          ),
++      ],
++    ),
++  );
++
++  Widget _header(BuildContext context) => Column(
++    crossAxisAlignment: CrossAxisAlignment.stretch,
++    children: [
++      Text(
++        widget.selectOnly ? '选择旅程' : '过往旅程',
++        style: Theme.of(
++          context,
++        ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
++      ),
++      const SizedBox(height: 4),
++      if (!widget.selectOnly)
++        const Text('回看每一段保存在本机的旅行', style: TextStyle(color: AppTheme.muted)),
++      const SizedBox(height: 16),
++      TextField(
++        key: const Key('history-search'),
++        controller: _search,
++        decoration: InputDecoration(
++          hintText: '搜索旅程名称、城市或地点',
++          filled: true,
++          fillColor: const Color(0xFFEFF4F8),
++          border: OutlineInputBorder(
++            borderRadius: BorderRadius.circular(16),
++            borderSide: BorderSide.none,
++          ),
++          prefixIcon: const Icon(Icons.search),
++          suffixIcon: _search.text.isEmpty
++              ? null
++              : IconButton(
++                  tooltip: '清空搜索',
++                  onPressed: () {
++                    _search.clear();
++                    _reload(reset: true);
++                  },
++                  icon: const Icon(Icons.close),
++                ),
++        ),
++        onChanged: (_) => _reload(reset: true),
++      ),
++      const SizedBox(height: 12),
++      if (_statistics case final stats? when !widget.selectOnly) ...[
++        Container(
++          padding: const EdgeInsets.symmetric(vertical: 16),
++          decoration: BoxDecoration(
++            color: AppTheme.primary,
++            borderRadius: BorderRadius.circular(20),
++          ),
++          child: Row(
++            children: [
++              Expanded(
++                child: Column(
++                  children: [
++                    Text(
++                      '${stats.trips}',
++                      style: const TextStyle(
++                        color: Colors.white,
++                        fontSize: 22,
++                        fontWeight: FontWeight.w700,
++                      ),
++                    ),
++                    const Text('段旅程', style: TextStyle(color: Colors.white)),
++                  ],
++                ),
++              ),
++              const SizedBox(
++                height: 32,
++                child: VerticalDivider(color: Colors.white38),
++              ),
++              Expanded(
++                child: Column(
++                  children: [
++                    Text(
++                      '${stats.events}',
++                      style: const TextStyle(
++                        color: Colors.white,
++                        fontSize: 22,
++                        fontWeight: FontWeight.w700,
++                      ),
++                    ),
++                    const Text('地点事件', style: TextStyle(color: Colors.white)),
++                  ],
++                ),
++              ),
++              const SizedBox(
++                height: 32,
++                child: VerticalDivider(color: Colors.white38),
++              ),
++              Expanded(
++                child: Column(
++                  children: [
++                    Text(
++                      '${stats.cities}',
++                      style: const TextStyle(
++                        color: Colors.white,
++                        fontSize: 22,
++                        fontWeight: FontWeight.w700,
++                      ),
++                    ),
++                    const Text('城市标签', style: TextStyle(color: Colors.white)),
++                  ],
++                ),
++              ),
++            ],
++          ),
++        ),
++        const SizedBox(height: 12),
++      ],
++      if (!widget.selectOnly)
++        Card(
++          child: Padding(
++            padding: const EdgeInsets.all(12),
++            child: Column(
++              crossAxisAlignment: CrossAxisAlignment.start,
++              children: [
++                const Text(
++                  '按开始日期 · 各旅程时区，未知时区按 UTC',
++                  style: TextStyle(color: AppTheme.muted, fontSize: 12),
++                ),
++                const SizedBox(height: 8),
++                Wrap(
++                  spacing: 6,
++                  runSpacing: 4,
++                  children: [
++                    for (final value in ['全部', '近一周', '本月', '今年'])
++                      ChoiceChip(
++                        label: Text(value),
++                        selected: _time == value,
++                        onSelected: (_) => _timeChanged(value),
++                      ),
++                    ActionChip(
++                      label: Text(
++                        _time == '自定日期'
++                            ? '${_dateLabel(_range!.start)}—${_dateLabel(_range!.end)}'
++                            : '自定日期',
++                      ),
++                      onPressed: _pickRange,
++                    ),
++                  ],
++                ),
++                const SizedBox(height: 8),
++                DropdownButton<({String? city, bool unmarked})>(
++                  key: const Key('history-city-filter'),
++                  isExpanded: true,
++                  value: (city: _cityName, unmarked: _unmarkedCity),
++                  items: [
++                    const DropdownMenuItem(
++                      value: (city: null, unmarked: false),
++                      child: Text('全部城市'),
++                    ),
++                    const DropdownMenuItem(
++                      value: (city: null, unmarked: true),
++                      child: Text('未标注城市'),
++                    ),
++                    for (final city in _cities)
++                      DropdownMenuItem(
++                        value: (city: city, unmarked: false),
++                        child: Text(
++                          city == '全部城市' || city == '未标注城市'
++                              ? '$city（手动标签）'
++                              : city,
++                          overflow: TextOverflow.ellipsis,
++                        ),
++                      ),
++                    if (_cityName != null && !_cities.contains(_cityName))
++                      DropdownMenuItem(
++                        value: (city: _cityName, unmarked: false),
++                        child: Text(
++                          '$_cityName（已无有效旅程）',
++                          overflow: TextOverflow.ellipsis,
++                        ),
++                      ),
++                  ],
++                  onChanged: (value) {
++                    if (value == null) return;
++                    setState(() {
++                      _cityName = value.city;
++                      _unmarkedCity = value.unmarked;
++                    });
++                    _reload(reset: true);
++                  },
++                ),
++                if (_filter.isActive)
++                  TextButton(onPressed: _clear, child: const Text('清空全部条件')),
+               ],
+             ),
+-          );
+-        },
+-      ),
+-    ),
++          ),
++        ),
++      const SizedBox(height: 12),
++      if (_statistics case final stats?) ...[
++        Text(
++          '共 ${stats.trips} 段可查看旅程 · ${stats.events} 个地点事件',
++          key: const Key('history-total'),
++          style: const TextStyle(color: AppTheme.muted),
++        ),
++        const Text(
++          '按旅程开始时间由新到旧排序',
++          style: TextStyle(color: AppTheme.muted, fontSize: 12),
++        ),
++      ],
++      if (_loading && _items.isNotEmpty) const LinearProgressIndicator(),
++      const SizedBox(height: 16),
++    ],
+   );
+-}
+-
+-class _SearchHint extends StatelessWidget {
+-  const _SearchHint();
+-
+-  @override
+-  Widget build(BuildContext context) => Container(
+-    height: 52,
+-    padding: const EdgeInsets.symmetric(horizontal: 16),
+-    decoration: BoxDecoration(
+-      color: const Color(0xFFEFF4F8),
+-      borderRadius: BorderRadius.circular(16),
+-    ),
+-    child: const Row(
++
++  Widget _footer() => Padding(
++    padding: const EdgeInsets.symmetric(vertical: 20),
++    child: Column(
+       children: [
+-        Icon(Icons.search, color: AppTheme.muted),
+-        SizedBox(width: 10),
+-        Text('搜索与筛选暂未接入', style: TextStyle(color: AppTheme.muted)),
++        if (_error != null) ...[
++          const Text('旅程暂时没有读取成功'),
++          TextButton(onPressed: _reload, child: const Text('重新读取')),
++        ] else if (_loading)
++          const CircularProgressIndicator()
++        else if (_items.isEmpty) ...[
++          Text(_filter.isActive ? '没有符合条件的旅程' : '还没有旅程，请返回首页开始旅程'),
++          if (_filter.isActive)
++            TextButton(onPressed: _clear, child: const Text('清空条件')),
++        ] else if (_moreError != null) ...[
++          const Text('更多旅程暂时没有读取成功'),
++          TextButton(onPressed: _loadMore, child: const Text('重试加载更多')),
++        ] else if (_loadingMore)
++          const CircularProgressIndicator()
++        else if (_cursor != null)
++          TextButton(onPressed: _loadMore, child: const Text('加载更多旅程'))
++        else
++          const Text('已显示全部匹配旅程', style: TextStyle(color: AppTheme.muted)),
+       ],
+     ),
+   );
+ }
++
++String _dateLabel(DateTime value) =>
++    '${value.year}-${value.month.toString().padLeft(2, '0')}-${value.day.toString().padLeft(2, '0')}';
+--- baseline/app/lib/features/journeys/presentation/journeys_page.dart
++++ current/app/lib/features/journeys/presentation/journeys_page.dart
+@@ -4,6 +4,8 @@
+ import '../../../core/theme/app_theme.dart';
+ import '../data/trip_repository.dart';
+ import '../domain/trip.dart';
++import '../domain/trip_history.dart';
++import '../../media/data/thumbnail_cache.dart';
+ import 'journey_card.dart';
+ import 'trip_selection.dart';
+ 
+@@ -12,16 +14,19 @@
+   List<Trip> history,
+   int weeklyTrips,
+   int events,
++  Map<String, TripHistoryItem> summaries,
+ });
+ 
+ class JourneysPage extends StatefulWidget {
+   const JourneysPage({
+     required this.repository,
+     required this.selection,
++    this.thumbnailCache,
+     super.key,
+   });
+   final TripRepository repository;
+   final TripSelection selection;
++  final ThumbnailCache? thumbnailCache;
+ 
+   @override
+   State<JourneysPage> createState() => _JourneysPageState();
+@@ -30,6 +35,7 @@
+ class _JourneysPageState extends State<JourneysPage> {
+   late Future<_HomeData> _data;
+   bool _opening = false;
++  late final _cache = widget.thumbnailCache ?? ThumbnailCache.local();
+ 
+   @override
+   void initState() {
+@@ -48,11 +54,15 @@
+     final openTrips = await widget.repository.listOpen();
+     final history = await widget.repository.listEnded();
+     final stats = await widget.repository.homeStatistics();
++    final summaries = await widget.repository.history.summaries(
++      history.take(2).map((trip) => trip.id).toList(),
++    );
+     return (
+       openTrips: openTrips,
+       history: history,
+       weeklyTrips: stats.weeklyTrips,
+       events: stats.events,
++      summaries: summaries,
+     );
+   }
+ 
+@@ -268,7 +278,12 @@
+                           ),
+                         // 首页只放两张真实摘要卡，更多记录走轻量列表
+                         for (final trip in data.history.take(2)) ...[
+-                          JourneyCard(trip: trip, onTap: () => _openTrip(trip)),
++                          JourneyCard(
++                            trip: trip,
++                            onTap: () => _openTrip(trip),
++                            summary: data.summaries[trip.id],
++                            thumbnailCache: _cache,
++                          ),
+                           const SizedBox(height: 12),
+                         ],
+                       ],
+--- baseline/app/lib/features/journeys/presentation/place_timeline_page.dart
++++ current/app/lib/features/journeys/presentation/place_timeline_page.dart
+@@ -16,7 +16,11 @@
+ import '../domain/journey_time.dart';
+ import '../domain/place_event.dart';
+ import '../domain/trip.dart';
++import '../domain/trip_history.dart';
+ import 'journey_card.dart';
++import 'journey_cover.dart';
++import 'cover_selection_page.dart';
++import 'trip_city_editor.dart';
+ 
+ class PlaceTimelinePage extends StatefulWidget {
+   const PlaceTimelinePage({
+@@ -51,6 +55,8 @@
+   late final _fallbackVideoCache = VideoCoverCache.production();
+   bool _mediaError = false;
+   Trip? _trip;
++  TripHistoryItem? _historyItem;
++  bool _coverError = false;
+   List<JourneyDate> _dates = const [];
+   JourneyDate? _selectedDate;
+   List<PlaceEvent> _events = const [];
+@@ -149,6 +155,15 @@
+       final trip = await widget.tripRepository.getById(widget.tripId);
+       final dates = await widget.eventRepository.listDates(widget.tripId);
+       dates.sort();
++      TripHistoryItem? historyItem;
++      var coverError = false;
++      try {
++        historyItem = (await widget.tripRepository.history.summaries([
++          widget.tripId,
++        ]))[widget.tripId];
++      } catch (_) {
++        coverError = true;
++      }
+       if (!mounted || request != _overviewRequest) return;
+       final previousDate = _selectedDate;
+       final selectedDate = switch (preferredDate) {
+@@ -160,6 +175,8 @@
+       };
+       setState(() {
+         _trip = trip;
++        _historyItem = historyItem;
++        _coverError = coverError;
+         _dates = dates;
+         _selectedDate = selectedDate;
+         if (!preservePosition) {
+@@ -353,6 +370,20 @@
+     if (mounted) await _loadOverview(preservePosition: true);
+   }
+ 
++  Future<void> _editCover() async {
++    await Navigator.of(context).push<bool>(
++      MaterialPageRoute(
++        builder: (_) => CoverSelectionPage(
++          tripId: widget.tripId,
++          repository: widget.tripRepository.history,
++          cache: widget.thumbnailCache ?? _fallbackCache,
++          selectedId: _historyItem?.coverId,
++        ),
++      ),
++    );
++    if (mounted) await _loadOverview(preservePosition: true);
++  }
++
+   @override
+   Widget build(BuildContext context) {
+     return Scaffold(
+@@ -406,39 +437,34 @@
+     }
+     final trip = _trip!;
+     if (_dates.isEmpty) {
+-      return _MessageState(
+-        icon: Icons.location_on_outlined,
+-        message: '还没有地点记录\n可以补记旅途中到过的一站',
+-        actionLabel: journeyTimeZoneOffset(trip.timeZone) == null
+-            ? null
+-            : '补记这一站',
+-        onAction: journeyTimeZoneOffset(trip.timeZone) == null
+-            ? null
+-            : _addEvent,
++      return Column(
++        children: [
++          _coverHeader(),
++          Expanded(
++            child: _MessageState(
++              icon: Icons.location_on_outlined,
++              message: '还没有地点记录\n可以补记旅途中到过的一站',
++              actionLabel: journeyTimeZoneOffset(trip.timeZone) == null
++                  ? null
++                  : '补记这一站',
++              onAction: journeyTimeZoneOffset(trip.timeZone) == null
++                  ? null
++                  : _addEvent,
++            ),
++          ),
++        ],
+       );
+     }
+ 
+     return Column(
+       children: [
++        _coverHeader(),
+         if (!widget.embedded)
+           Padding(
+             padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
+             child: Row(
+               crossAxisAlignment: CrossAxisAlignment.start,
+               children: [
+-                Container(
+-                  width: 60,
+-                  height: 60,
+-                  decoration: BoxDecoration(
+-                    color: const Color(0xFFEAF0F4),
+-                    borderRadius: BorderRadius.circular(16),
+-                  ),
+-                  child: const Icon(
+-                    Icons.landscape_outlined,
+-                    color: AppTheme.muted,
+-                  ),
+-                ),
+-                const SizedBox(width: 14),
+                 Expanded(
+                   child: Column(
+                     crossAxisAlignment: CrossAxisAlignment.start,
+@@ -490,6 +516,78 @@
+         ),
+         Expanded(child: _buildEventList(trip)),
+       ],
++    );
++  }
++
++  Future<void> _editCity() async {
++    if (_trip == null) return;
++    // 共用编辑入口保持同一 tripId，重读时保留日期与滚动上下文
++    await editTripCity(context, widget.tripRepository, _trip!);
++    if (mounted) await _loadOverview(preservePosition: true);
++  }
++
++  /// 空旅记同样提供封面入口，读取失败不能被当作用户未选择
++  Widget _coverHeader() {
++    // 同一旅程的两个编辑操作并列，给长时间线保留有效视口
++    final actionStyle = TextButton.styleFrom(
++      textStyle: const TextStyle(fontSize: 12),
++      padding: const EdgeInsets.symmetric(horizontal: 8),
++    );
++    return Padding(
++      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
++      child: Row(
++        children: [
++          SizedBox(
++            width: 72,
++            height: 72,
++            child: JourneyCover(
++              item: _historyItem,
++              cache: widget.thumbnailCache ?? _fallbackCache,
++            ),
++          ),
++          const SizedBox(width: 12),
++          Expanded(
++            child: Column(
++              crossAxisAlignment: CrossAxisAlignment.start,
++              children: [
++                Text(
++                  _trip?.cityName ?? '未标注城市',
++                  maxLines: 1,
++                  overflow: TextOverflow.ellipsis,
++                ),
++                if (_coverError) const Text('封面信息暂不可用'),
++                Wrap(
++                  children: [
++                    TextButton.icon(
++                      style: actionStyle,
++                      onPressed: _coverError
++                          ? () => _loadOverview(preservePosition: true)
++                          : _editCover,
++                      icon: const Icon(Icons.image_outlined, size: 18),
++                      label: Text(
++                        _coverError
++                            ? '重试封面信息'
++                            : _historyItem?.coverId == null
++                            ? '选择封面'
++                            : '更换封面',
++                      ),
++                    ),
++                    TextButton.icon(
++                      style: actionStyle,
++                      onPressed: _editCity,
++                      icon: const Icon(
++                        Icons.edit_location_alt_outlined,
++                        size: 18,
++                      ),
++                      label: Text(_trip?.cityName == null ? '标注城市' : '修改城市'),
++                    ),
++                  ],
++                ),
++              ],
++            ),
++          ),
++        ],
++      ),
+     );
+   }
+ 
+--- baseline/app/test/a02_u1_test.dart
++++ current/app/test/a02_u1_test.dart
+@@ -80,6 +80,10 @@
+     expect(find.text('过往旅程'), findsOneWidget);
+     expect(find.text('card-trip'), findsOneWidget);
+ 
++    await tester.ensureVisible(
++      find.byKey(const ValueKey('journey-card-trip-timeline')),
++    );
++    await tester.pumpAndSettle();
+     await tester.tap(find.byKey(const ValueKey('journey-card-trip-timeline')));
+     await tester.pumpAndSettle();
+     expect(find.byType(NavigationDestination), findsNWidgets(3));
+@@ -93,8 +97,17 @@
+     );
+     await tester.binding.handlePopRoute();
+     await tester.pumpAndSettle();
++    await tester.scrollUntilVisible(
++      find.text('过往旅程'),
++      -450,
++      scrollable: _listScroll(),
++    );
+     expect(find.text('过往旅程'), findsOneWidget);
+ 
++    await tester.ensureVisible(
++      find.byKey(const ValueKey('journey-card-trip-tracks')),
++    );
++    await tester.pumpAndSettle();
+     await tester.tap(find.byKey(const ValueKey('journey-card-trip-tracks')));
+     await tester.pumpAndSettle();
+     final trackPage = tester.widget<TripTabPage>(find.byType(TripTabPage));
+@@ -108,6 +121,11 @@
+     expect(find.text('轨迹回看尚未接入'), findsOneWidget);
+     await tester.binding.handlePopRoute();
+     await tester.pumpAndSettle();
++    await tester.scrollUntilVisible(
++      find.text('过往旅程'),
++      -450,
++      scrollable: _listScroll(),
++    );
+     expect(find.text('过往旅程'), findsOneWidget);
+ 
+     router.go('/journeys/other-trip/tracks');
+@@ -123,11 +141,20 @@
+       where: 'id = ?',
+       whereArgs: ['card-trip'],
+     );
++    await tester.ensureVisible(
++      find.byKey(const ValueKey('journey-card-trip-timeline')),
++    );
++    await tester.pumpAndSettle();
+     await tester.tap(find.byKey(const ValueKey('journey-card-trip-timeline')));
+     await tester.pumpAndSettle();
+     expect(find.text('这段旅程已不存在或已删除'), findsOneWidget);
+     await tester.tap(find.text('返回旅程列表'));
+     await tester.pumpAndSettle();
++    await tester.scrollUntilVisible(
++      find.text('过往旅程'),
++      -450,
++      scrollable: _listScroll(),
++    );
+     expect(find.text('过往旅程'), findsOneWidget);
+ 
+     router.go('/journeys/missing/tracks');
+@@ -135,6 +162,11 @@
+     expect(find.text('这段旅程已不存在或已删除'), findsOneWidget);
+     await tester.tap(find.text('返回旅程列表'));
+     await tester.pumpAndSettle();
++    await tester.scrollUntilVisible(
++      find.text('过往旅程'),
++      -450,
++      scrollable: _listScroll(),
++    );
+     expect(find.text('过往旅程'), findsOneWidget);
+   });
+ 
+@@ -407,6 +439,12 @@
+     expect(position.pixels, inInclusiveRange(0, position.maxScrollExtent));
+     await tester.drag(listScroll, const Offset(0, 600));
+     await tester.pumpAndSettle();
++    // 封面卡片更高且列表按需构建，滚回统计所在的页头再核对原总数
++    await tester.scrollUntilVisible(
++      find.textContaining('共 3 段可查看旅程'),
++      -450,
++      scrollable: listScroll,
++    );
+     expect(find.textContaining('共 3 段可查看旅程'), findsOneWidget);
+     expect(tester.takeException(), isNull);
+   });
+@@ -613,7 +651,11 @@
+ 
+ Finder _listScroll() => find.descendant(
+   of: find.byType(JourneyListPage),
+-  matching: find.byType(Scrollable),
++  // E04 搜索框自带横向滚动，原位置断言继续只针对纵向旅程列表
++  matching: find.byWidgetPredicate(
++    (widget) =>
++        widget is Scrollable && widget.axisDirection == AxisDirection.down,
++  ),
+ );
+ 
+ Future<void> _event(
+--- baseline/app/test/c07_test.dart
++++ current/app/test/c07_test.dart
+@@ -401,7 +401,17 @@
+     expect(find.text('1'), findsNWidgets(3));
+     await tester.tap(find.text('查看旅程'));
+     await tester.pumpAndSettle();
+-    expect(find.text('共 1 段可查看旅程 · 已结束旅程最多显示最近 50 段'), findsOneWidget);
++    // E04 已移除 50 条限制，保留真实旅程和事件总数的原验收语义
++    expect(find.text('共 1 段可查看旅程 · 1 个地点事件'), findsOneWidget);
++    await tester.scrollUntilVisible(
++      find.text('山海旅程'),
++      450,
++      scrollable: find.byWidgetPredicate(
++        (widget) =>
++            widget is Scrollable && widget.axisDirection == AxisDirection.down,
++      ),
++    );
++    await tester.pumpAndSettle();
+     await tester.tap(find.text('山海旅程'));
+     await tester.pumpAndSettle();
+     await tester.tap(find.text('删除旅程'));
+--- baseline/app/test/database_test.dart
++++ current/app/test/database_test.dart
+@@ -303,7 +303,7 @@
+       final restored = await TripRepository(database.connection).getCurrent();
+       expect(restored?.title, '持久化旅程');
+       expect(restored?.status, TripStatus.paused);
+-      expect(await database.connection.getVersion(), 5);
++      expect(await database.connection.getVersion(), 7);
+     } finally {
+       await database.close();
+       // 只移除本用例创建的临时目录
+@@ -389,7 +389,7 @@
+       expect(resumed.status, TripStatus.active);
+       await repository.end('old-open');
+       expect((await repository.listOpen()).single.id, 'new-open');
+-      expect(await database.connection.getVersion(), 5);
++      expect(await database.connection.getVersion(), 7);
+     } finally {
+       await database.close();
+       if (directory.path.startsWith(Directory.systemTemp.path) &&
+@@ -465,7 +465,7 @@
+         }),
+         throwsA(isA<DatabaseException>()),
+       );
+-      expect(await database.connection.getVersion(), 5);
++      expect(await database.connection.getVersion(), 7);
+     } finally {
+       await database.close();
+       if (directory.path.startsWith(Directory.systemTemp.path) &&
+@@ -544,7 +544,7 @@
+       path: path,
+     );
+     try {
+-      expect(await upgraded.connection.getVersion(), 5);
++      expect(await upgraded.connection.getVersion(), 7);
+       expect(
+         (await upgraded.connection.query('track_point')).single['segment_id'],
+         isNull,
+--- baseline/app/test/e02_fix_test.dart
++++ current/app/test/e02_fix_test.dart
+@@ -60,6 +60,8 @@
+         500,
+         scrollable: scroll,
+       );
++      // E04 封面头部改变有效视口，等待最终布局再进入地点详情
++      await tester.pumpAndSettle();
+       expect(
+         tester.state<ScrollableState>(scroll).position.pixels,
+         greaterThan(1000),
+--- baseline/app/test/e02_page_test.dart
++++ current/app/test/e02_page_test.dart
+@@ -415,6 +415,8 @@
+         scrollable: scroll,
+         maxScrolls: 150,
+       );
++      // E04 封面区域改变视口高度，等待 ensureVisible 的最终布局后再点击
++      await tester.pumpAndSettle();
+       await tester.tap(find.text('继续加载'));
+       await settle(tester);
+     }
+--- baseline/app/test/e03_media_test.dart
++++ current/app/test/e03_media_test.dart
+@@ -462,6 +462,17 @@
+       'media',
+       columns: ['id', 'local_path', 'sort_order', 'updated_at'],
+     );
++    // E04 新结构从当前夹具移除后，才是原测试要求的 v4 起点
++    await db.execute('DROP TABLE trip_cover');
++    await db.execute('DROP INDEX idx_trip_city_history');
++    await db.execute('ALTER TABLE trip DROP COLUMN city_name');
++    for (final index in [
++      'idx_media_trip_identity',
++      'idx_trip_history',
++      'idx_event_history',
++    ]) {
++      await db.execute('DROP INDEX $index');
++    }
+     await db.execute('DROP INDEX idx_media_event_type');
+     for (final column in [
+       'duration_ms',
+@@ -474,7 +485,7 @@
+     }
+     await db.setVersion(4);
+     await f.base.reopen();
+-    expect(await f.base.database.connection.getVersion(), 5);
++    expect(await f.base.database.connection.getVersion(), 7);
+     for (final table in tables) {
+       expect(await f.base.database.connection.query(table), before[table]);
+     }
+--- baseline/conductor/tech-stack.md
++++ current/conductor/tech-stack.md
+@@ -1,13 +1,13 @@
+ # 实际技术栈
+ 
+-更新：2026-10-12（E03 视频依赖与 SQLite v5；保留既有工具链和历史范围）
++更新：2026-10-14（E04 增量封面 v6、主 Agent 确认的手动城市 v7；E04 待独立复审，Android 隔离启动待查，保留既有范围）
+ 
+ | 部分 | 当前选择 | 说明 |
+ | --- | --- | --- |
+ | 客户端 | Flutter 3.44.9 / Dart 3.12.2 | 官方 SDK，保留 Android 与 iOS 工程 |
+ | 路由 | go_router 18.0.1 | 简单页面路由，不引入额外状态框架 |
+ | Flutter UI 兼容约束 | material_ui 1.2.0 / cupertino_ui 1.0.1 | 临时避开当前 SDK 不支持的 `awaitNotRequired` 注解，升级 Flutter 后重新验证 |
+-| 本地数据库 | sqflite 2.4.4 / SQLite schema v5 | E03 增量视频元数据列与查询索引，旧照片/轨迹保持；测试使用 sqflite_common_ffi 2.4.3，原生采集兼容 v4/v5 |
++| 本地数据库 | sqflite 2.4.4 / SQLite schema v7 | 保留 E03 v5；E04 v6 新增封面关联，v7 单独追加手动城市和索引，不回填旧数据；测试使用 sqflite_common_ffi 2.4.3，原生采集门禁兼容 v4～v7；本批结果见 E04 QA |
+ | 本地图片导入 | image_picker 1.2.0 / path_provider 2.1.5 | 2026-10-07 E01：主动单张系统选择，复制应用支持目录；解析平台包版本由 pubspec.lock 固定，来源/许可见 open-source.md，验证结果见 E01 QA |
+ | 本地短视频 | video_player 2.10.1 / Android 2.12.2 / AVFoundation 2.12.1 | 复用 image_picker 1.2.0 单段选择；系统元数据/封面桥接，Media3 1.9.2；Windows 明确无播放后端，iOS 未编译/实测，来源/许可与边界见 E03 QA |
+ | Android 基础地图与前台定位 | 高德 Android 官方合包 `com.amap.api:3dmap-location-search:11.3.100_loc11.3.000_sea9.8.1`；Kotlin PlatformView / MethodChannel | 含地图 11.3.100、定位 11.3.000、搜索 9.8.1；本批未调用搜索；服务同意后才初始化；Android debug APK 已构建，真机待验收 |
+--- baseline/conductor/tracks.md
++++ current/conductor/tracks.md
+@@ -1,3 +1,5 @@
++> 最新 E04 实现交付（2026-10-14）：**E04 待验收，待主 Agent 独立复审**。默认再次 401/401；首轮 395/6 及历史稳定性观察保留，原样探针 4/4、5/5、11/2（U1 选择器），适配 13/13。52 张 Windows 页面、双 debug APK，手动城市经主 Agent 局部确认，v6/v7 增量不回填旧数据。新隔离包安装与哈希核对成功，启动未取得前台页面，设备功能不计通过；其他任务与平台范围不关闭。见 [E04 自检](../docs/qa/E04-checks.md)，未提交、未推送
++
+ > 最新 E03 追加修复独立复审（2026-10-14）：**P2-2 复审通过并关闭，P2-1 本地关闭保留；E03 本地功能范围已完成（独立复审通过）**。主 agent 默认一次 377/377、最新日志探针 4/4、原审查 5/5、历史 13/13 全部通过；212 项当前/固定源码、工作/固定 APK 及历史产物核对一致。新 APK 仍未安装，设备只读核对的是旧包；真机/iOS、中途暂停新证据及 E02 稳定性观察保留，不关闭整阶段、整图、A02 或 I03。未改生产/正式测试，未提交、未推送，见 [E03 追加修复独立复审](../docs/qa/E03-journal-review.md)
+ 
+ 以下保留历次交付与复审，当前状态以顶部最新复审为准
+@@ -77,7 +79,7 @@
+ | B01 / R02：iOS 未签名构建 | B01 已完成；R02 进行中 | 同一提交两次在 GitHub Actions macOS 15 / Xcode 16.4 编译成功，日志与首次下载包已复核，见 [B01 复审](../docs/qa/B01-B02-checks.md#b01-主-agent-复审2026-09-24)；私有仓库长期配额待确认 |
+ | B02 / R01：签名与 iPhone 安装 | 受阻 | 主 agent 已完成 `26a3992` 本地代码审查，未发现已确认的阻断级缺陷，20 项定向检查通过；未独立重跑 59 项业务测试。用户尚未加入 Apple Developer Program，正式标识与凭据未落实；Xcode 26 编译、真实签名归档/导出/上传、Apple 处理和 iPhone 安装更新仍未验证，见 [B02 复审](../docs/qa/B02-checks.md#b02-主-agent-代码审查2026-09-24) |
+ | D：轨迹、识别与地图 | 正式集成待开始 | I02 已保存轨迹与摘要，恢复 P2 已在本地确定性范围关闭，平台实测仍待验；D06 负责图 07 分段路线/回放与图 03/04/06 联动，不能用当前位置地图代替 |
+-| E：媒体、完整回看与备份 | 进行中（E01/E02/E03 本地功能范围已完成；平台与后续任务待验） | [E03 追加修复独立复审](../docs/qa/E03-journal-review.md)：P2-2 关闭，P2-1 本地关闭保留；默认一次 377/377、最新 4/4、原审查 5/5、历史 13/13 独立通过。212 项源码及新工作/固定 APK 一致；新包未安装，旧设备仅只读核对。真机/iOS、中途暂停新证据、E04～E07、整图/A02/I03 未关闭，原 E02 稳定性观察保留 |
++| E：媒体、完整回看与备份 | 进行中（E01/E02/E03 本地范围已完成；E04 待验收） | [E04 自检](../docs/qa/E04-checks.md)：完整历史 SQL、手动城市与旅程时区筛选、真实封面，v6/v7 增量；默认首次 395/6、再次 401/401，原样最新 4/4、首轮 5/5、历史 11/2（U1 选择器），适配 13/13，52 张 Windows 实际图，双 debug APK。新隔离包已安装但启动未通过/待查；E01～E03 原独立复审、真机/iOS/整图/A02/I03/D06 及 E02 稳定性观察保留 |
+ | F / G：账号、业务接口与同步 | 待开始 | 后端仅有基础边界和健康检查；APP 本地记录未接业务 API，登录、上传、跨设备恢复未做 |
+ | H / I：发布与 Android 正式适配 | I02 本次修复通过，平台及前台旧复审待验 | I02 恢复 P2 本地关闭；API 24/25、实际服务生命周期、I05 及完整发布验收仍未完成，见 [I02 再次独立复审](../docs/qa/Android-background-tracking-review.md#并发恢复修复后的再次独立复审2026-09-30) |
+ | 会员、支付、分享等 | 后续方向 | 尚未实现，未纳入当前批次 |
+--- baseline/docs/agent-handoff.md
++++ current/docs/agent-handoff.md
+@@ -1,3 +1,5 @@
++> E04 最新交付（2026-10-14）：**待验收，待主 Agent 独立复审**。完整历史/稳定分页、名称/手动城市/地点搜索、旅程时区与城市组合筛选、照片封面和跨页刷新已实现，schema v6/v7 增量及原生门禁 v4～v7。城市局部契约已获主 Agent 确认，不关闭 A09 整体。默认再次 401/401，首轮 395/6 与 E01/E02 稳定性观察保留；原样探针最新 4/4、首轮 5/5、历史 11/2（U1 选择器），仅收紧纵向定位后 13/13。52 张 Windows 实际页面和双 debug APK已固定；新隔离 APK 安装哈希匹配，但三次启动未取得前台页面，根因待查，不能计设备功能通过。优先复审启动失败、迁移/时区边界、异步竞争、封面失效/需求释放与旧测试适配。完整证据见 [E04 自检](./qa/E04-checks.md)。E01～E03 原通过范围及所有平台边界保留，不关闭整图/A02/I03/D06/E 阶段。未提交、未推送
++
+ > 最新 E03 追加修复独立复审（2026-10-14）：**P2-2 复审通过并关闭，P2-1 本地关闭保留；E03 本地功能范围已完成（独立复审通过）**。主 agent 默认一次 377/377、最新日志探针 4/4、原审查 5/5、历史 13/13 全部通过；212 项当前/固定源码、工作/固定 APK 及历史产物核对一致。新 APK 仍未安装，设备只读核对的是旧包；真机/iOS、中途暂停新证据及 E02 稳定性观察保留，不关闭整阶段、整图、A02 或 I03。未改生产/正式测试，未提交、未推送，见 [E03 追加修复独立复审](./qa/E03-journal-review.md)
+ 
+ 以下保留历次交付与复审，当前状态以顶部最新复审为准
+--- baseline/docs/contracts/app-api-v1.md
++++ current/docs/contracts/app-api-v1.md
+@@ -68,4 +68,17 @@
+ 
+ ## 变更规则
+ 
++### E04 本地封面与历史查询（2026-10-14，实现待独立复审）
++
++- SQLite v5→v6 增量新增 `trip_cover(trip_id PRIMARY KEY, media_id NOT NULL)`，`trip_id` 引用 trip，`(media_id, trip_id)` 复合外键引用 media 的同名唯一索引；只存稳定身份，不复制路径或原图
++- 写入事务同时校验旅程、事件和素材有效、归属一致且媒体类型为 IMAGE；本批旅程封面只选已持久化照片，不把视频帧或系统临时路径保存为封面
++- 默认无封面；关联对象软删除、缺失或读取失败显示中性回退，保留用户关联直到主动更换/清除，不按素材排序自动改选。读取失效不触发物理删除
++- v6 不回填、不改变原旅程/事件/轨迹/会话/记录段/媒体的任一既有值；新增有效历史/事件查询索引。Android TrackingStore 同步接受 v4～v6，采集事务不变
++- 历史覆盖全部未删除旅程（含 ACTIVE/PAUSED 与旧冲突），按 `started_at DESC, id ASC` 游标分页。名称/有效地点采用参数化、trim 后字面包含搜索；`%`、`_`、反斜杠为普通字符；SQLite 默认 LIKE 的 ASCII 大小写折叠保留，不承诺拼音/全文分词
++- 时间筛选使用 started_at，各旅程按自己的时区计算开始日期；支持 Asia/Shanghai、UTC，未知时区回退 UTC 且卡片明确标识。起始日零点包含、结束日次日零点排除；未结束旅程同样按开始日期匹配。相对一周/本月/今年按各时区日历计算并固定一次查询的参考时间，后续分页不跨午夜悄悄改变范围
++- 主 Agent 于 2026-10-14 确认手动城市契约，记录见 `docs/qa/E04/city-contract-proposal.md`；保留已运行的 v6，**v7 仅追加 trip.city_name TEXT NULL 与有效旅程城市/时间索引**，TrackingStore 同步接受 v4～v7。新建与直升按同一增量链完成，不回填旧数据或改变任何旧列值
++- city_name 归属旅程，是用户手动设置的单城市标签，不是自动识别的行政区或全部途经城市；trim 后空白为 NULL，最多 40 个用户可见字符，拒绝控制字符，保留内部空格，不自动合并“杭州/杭州市”。多城市旅程可以不标注
++- 城市选项仅来自有效旅程已保存的非空标签，独立提供“未标注城市”；城市精确筛选可与时间和关键词组合。关键词同时匹配名称、城市标签与有效事件地点。统计中的城市数量为匹配旅程的不同已标注标签数，不将未知值计作城市
++- 用户实际更改/清除城市时按既有 UTC 时钟规则更新 trip.updated_at，拒绝早于已有开始/结束/更新时间的回拨；相同值保持幂等。迁移不更新任何历史行的时间戳/状态/删除标记，也不加入定位、反查、同步或网络请求
++
+ 主 agent 维护此文档和共享表结构。实现 agent 如需修改字段、状态或接口格式，先提交影响说明。已经在测试数据上运行过的版本化 SQL 不静默覆盖，后续增加 V002 等变更脚本
+--- baseline/docs/open-source.md
++++ current/docs/open-source.md
+@@ -1,4 +1,12 @@
+ # 开源来源与采用记录
++
++## E04 历史页复用评估（2026-10-14）
++
++本批先检索 GitHub 与官方资料，继续使用现有 Flutter 3.44.9 / Dart 3.12.2、sqflite 2.4.4（BSD-2-Clause）、go_router 18.0.1（BSD-3-Clause）与 E02 ThumbnailCache/PhotoThumbnail；没有新增 package 或提取上游源码。来源为 [sqflite 上游](https://github.com/tekartik/sqflite)、[固定 sqflite 版本](https://pub.dev/packages/sqflite/versions/2.4.4)、[固定 go_router 版本](https://pub.dev/packages/go_router/versions/18.0.1)、[Flutter 仓库](https://github.com/flutter/flutter)。发布页、上游近期活动、官方维护与既有跨平台使用共同支持继续复用；不只以 star 判断维护情况，也不因检索到新版本擅自升级已锁依赖
++
++[infinite_scroll_pagination](https://github.com/EdsonBueno/infinite_scroll_pagination) 的懒加载、错误和重试组件与部分目标匹配，但仍需要自行维护 SQLite 条件、游标、代次保护和原返回上下文。本批现有 ListView.builder 已满足展示职责，没有引入该候选，因此不声称候选版本已在当前 SDK 验证，也没有新增其依赖树或分发义务。游标参考 [SQLite 滚动查询说明](https://www.sqlite.org/rowvalue.html)，采用兼容旧 Android SQLite 的显式二元条件；LIKE 规则参考 [SQLite 表达式文档](https://sqlite.org/lang_expr.html)
++
++基本安全范围：所有用户条件通过占位符，LIKE 转义 `%`、`_` 与反斜杠；不拼接用户 SQL、路径或文件名，不加入网络请求/定位/反序列化；封面稳定 ID、复合外键及事务复核父对象，列表只读按页元数据，缩略图复用原有可取消需求。本批不新增原生依赖，锁文件与依赖来源由交付哈希核对。已核对 [sqflite 许可](https://github.com/tekartik/sqflite/blob/master/LICENSE)、[go_router 许可](https://github.com/flutter/packages/blob/main/packages/go_router/LICENSE)与现有 SDK 许可，保留原声明及关于页展示；未做全依赖安全审计，不把本次无新增依赖写成不存在已知或未知漏洞
+ 
+ | 项目 | 用法 | 许可证及状态 |
+ | --- | --- | --- |
+--- baseline/开发计划.md
++++ current/开发计划.md
+@@ -1,3 +1,7 @@
++> 最新 E04 实现交付（2026-10-14）：**E04 待验收，待主 Agent 独立复审**。完整历史 SQL/稳定分页、主 Agent 确认的手动城市与各旅程时区筛选、真实照片封面及 v6/v7 增量已实现。默认首次 395/6，原 E01 不改，相关组 40/40、再次默认 401/401；最新 4/4、首轮 5/5、原样历史 11/2（U1 选择器）、适配 13/13。52 张 Windows 实际页面，正式/隔离 debug APK 已固定；新隔离包安装哈希一致，但启动未取得有效前台页面，原因待查，不能计设备通过。E01～E03 原范围、E02 稳定性观察及整图/A02/I03/D06/平台边界保留，见 [E04 自检](./docs/qa/E04-checks.md)。未提交、未推送
++
++以下保留历次交付与复审，当前状态以顶部最新交付及对应独立复审为准
++
+ > 最新 E03 追加修复独立复审（2026-10-14）：**P2-2 复审通过并关闭，P2-1 本地关闭保留；E03 本地功能范围已完成（独立复审通过）**。主 agent 默认一次 377/377、最新日志探针 4/4、原审查 5/5、历史 13/13 全部通过；212 项当前/固定源码、工作/固定 APK 及历史产物核对一致。新 APK 仍未安装，设备只读核对的是旧包；真机/iOS、中途暂停新证据及 E02 稳定性观察保留，不关闭整阶段、整图、A02 或 I03。未改生产/正式测试，未提交、未推送，见 [E03 追加修复独立复审](./docs/qa/E03-journal-review.md)
+ 
+ 以下保留历次交付与复审，当前状态以顶部最新复审为准
+@@ -78,7 +82,7 @@
+ | C07：设置与数据操作 | 已完成，本地业务验收通过 | 本机统计、存储与隐私说明、已结束旅程逻辑删除及页面刷新；原 2 项 P2 与 1 项 P3 已关闭 | [C07 第二轮复审](./docs/qa/C07-review.md#第二轮复审)通过；主 agent 独立重跑 59 项正式测试及 6 项原审查探针全部通过；Android debug APK 已构建，双端真机未验证 |
+ | B：iPhone 构建、签名与定位验证 | 部分完成 | [B01 iOS 未签名云构建](./docs/qa/B01-B02-checks.md#b01-主-agent-复审2026-09-24)已通过主 agent 复审；[B02 本地代码审查](./docs/qa/B02-checks.md#b02-主-agent-代码审查2026-09-24)未发现已确认的阻断级缺陷，20 项定向检查通过 | B02/R01 仍受阻：用户尚未加入 Apple Developer Program；正式标识、真实签名、云端新工具链运行与 iPhone 安装更新未验证，定位和锁屏未实测 |
+ | D：轨迹、自动地点识别与地图 | 正式集成待开始 | I02 已有本地轨迹写入与摘要，顺序/并发恢复 P2 本地复审通过；I03 有独立当前位置地图 | I02/I05 设备证据及正式分段路线、停留识别、地点候选、图 03/04/07 联动与回放仍需完成 |
+-| E：照片视频、完整回看与备份 | 进行中（E01/E02/E03 本地功能范围已完成；平台与后续任务待验） | E03 两项 P2 本地均关闭；主 agent 默认一次 377/377、最新探针 4/4、原审查 5/5、历史 13/13 通过；新 APK 构建/产物核对，未安装 | [E03 追加修复独立复审](./docs/qa/E03-journal-review.md)；真机/iOS、中途暂停新证据、E04～E07、整图及整阶段未关闭，E02 稳定性观察保留 |
++| E：照片视频、完整回看与备份 | 进行中（E01/E02/E03 本地范围已完成；E04 待验收） | E04 历史、搜索组合筛选、真实封面与 v6/v7 已实现；Windows 默认 401/401、52 张页面，双 debug APK；E01/E02/E03 原独立复审通过范围保留 | [E04 自检](./docs/qa/E04-checks.md) 待主 Agent 独立复审；新隔离包安装成功但启动未通过/待查，原样历史 11/2 与适配 13/13 分列；真机/iOS、E05～E07、整图/整阶段未关闭，E02 稳定性观察保留 |
+ | F：APP 账号与后端业务 | 待开始 | 若依骨架、独立 APP 安全边界与初始业务表 | 手机号、Apple、微信登录及旅程业务接口未实现；APP 目前仍使用本机 SQLite |
+ | G：云同步与媒体上传 | 待开始 | 稳定 ID、版本和删除标记已预留 | 同步队列、上传、跨设备恢复、冲突及删除传播未做 |
+ | H / I：iOS 发布与 Android 正式适配 | I02 进行中（本次 P2 已关闭），平台及 I05 待验 | [I02 再次独立复审](./docs/qa/Android-background-tracking-review.md#并发恢复修复后的再次独立复审2026-09-30)：正式 105/105、独立探针 9/9 通过；Android assemble 完成 | Lint 本机两项错误未通过，API 24/25、真实服务/进程恢复及锁屏外出待验；前台旧修复与双端另验 |
+@@ -365,7 +369,7 @@
+ | E01 | 导入图片并接入事件详情照片区 | C06、A06；A02 视觉基线 | 按图 04 用户选择后保存到 APP 管理目录，取消/拒绝不影响已有数据；照片计数/添加入口真实有效，无媒体状态清楚，截图复核 | 已完成（本地代码范围，独立复审通过）：原两项 P2 关闭，主 agent 原样探针 4/4、正式 232/232 重跑通过；18 张截图和固定/工作 APK、40 个源码哈希匹配；Android 真机/iOS 仍待验，见 [第二轮复审](./docs/qa/E01-review.md#修复后的第二轮独立复审2026-10-08)，整张图 04 与后续任务不关闭 |
+ | E02 | 缩略图、预览、排序及时间轴/详情视觉 | E01、C05；A02 视觉基线 | 按图 04/06 接入照片网格、时间节点、摘要与图文预览；按需解码，跨天/长列表正确；无封面用中性状态，E04 完成后联调真实封面；有实际截图 | 已完成，本地功能范围：旋转 P2 独立复审关闭；原探针 13/13、串行全量 291/291、模拟器横屏完整照片通过；默认并行 check 曾 289/2，稳定性观察保留；真机/权限回收/API 24/25/iOS 未验，见 [旋转复审](./docs/qa/E02-resize-review.md) |
+ | E03 | 短视频导入、封面与播放 | E01、A06；E02 页面插槽 | 按图 04/06 接入视频时长、封面和真实播放；处理格式/旋转/超限/空间不足；本地素材不称已上传；图 03 媒体计数联调并截图 | 已完成，本地功能范围独立复审通过：P2-2 最新日志归属/清理保护关闭，P2-1 本地关闭保留；主 agent 默认一次 377/377、最新探针 4/4、原审查 5/5、历史 13/13 通过。212 项源码与新工作/固定 APK 一致，新包未安装；真机/iOS、权限回收、中途暂停新证据与原测试稳定性观察保留，见 [追加修复独立复审](./docs/qa/E03-journal-review.md) |
+-| E04 | 独立历史页、封面、搜索与筛选 | C04、E02；轨迹入口联调依赖 D06；城市字段先经 A09 确认 | 按图 05 展示封面卡和统计；本地旅程名称/已保存城市/地点名称搜索，时间与城市组合筛选、分页和无结果；未标城市可找回；完整查询不截断为最近 50 条，旅记/轨迹保持 tripId；图 02/06 封面联调并截图 | 待开始：基本搜索筛选明确纳入 V0 |
++| E04 | 独立历史页、封面、搜索与筛选 | C04、E02；轨迹入口联调依赖 D06；城市字段先经 A09 确认 | 按图 05 展示封面卡和统计；本地旅程名称/已保存城市/地点名称搜索，时间与城市组合筛选、分页和无结果；未标城市可找回；完整查询不截断为最近 50 条，旅记/轨迹保持 tripId；图 02/06 封面联调并截图 | 待验收，待主 Agent 独立复审：完整 SQL 历史/稳定分页、手动城市与旅程时区组合筛选、真实照片封面及 v6/v7 增量已实现；默认首次 395/6，复跑默认 401/401；最新探针 4/4、首轮 5/5，原样历史 11/2（U1 选择器失败）、适配 13/13；52 张 Windows 页面与正式/隔离 APK。新隔离包已安装并核对哈希，但启动未取得前台页面，真机/iOS 等待验，见 [E04 自检](./docs/qa/E04-checks.md) |
+ | E05 | 补齐删除与磁盘清理规则 | E01～E04 | 删除事件和旅程后关联文件按规则处理，不误删其他事件仍使用的媒体 | 待开始 |
+ | E06 | 实现本地备份导出并验证恢复 | E05、C02 | 备份含必要元数据和选定媒体，可在隔离测试数据中恢复；说明容量与保存范围 | 待开始 |
+ | E07 | 完整一日出游、UI 总体验收与缺陷修复 | D08、E01～E06、A02-U1～U3 | 建议记录 4～8 小时覆盖移动、至少三次停留、弱网与回看；7 图逐页目标/实际对照通过，业务/视觉/平台三列结果；Android 与 iOS 分别报告，不把缺平台证据记完成 | 待开始 |
+--- baseline/技术架构路线图.md
++++ current/技术架构路线图.md
+@@ -160,7 +160,7 @@
+ | 文字记录 | 备忘录、个人评价、所属事件 |
+ | 同步记录 | 上传状态、失败原因、重试和去重所需信息 |
+ 
+-以上为概念结构。实际字段以现有 SQLite、领域对象和 [数据契约](./docs/contracts/app-api-v1.md) 为准；C01/C02 的 v3 验收保留，I02 已迁移到 v4 并新增会话/段，不能为还原图片直接重建数据或重写迁移。城市、评分/标签等尚未具备的字段须先评估，不把概念表当已实现结构
++以上为概念结构。实际字段以现有 SQLite、领域对象和 [数据契约](./docs/contracts/app-api-v1.md) 为准；C01/C02 的 v3 验收保留，I02 轨迹基础为 v4，E03 v5 媒体、E04 v6 封面/v7 手动城市均为增量，不能为还原图片重建数据。E04 手动单城市标签已获主 Agent 局部确认，未回填旧数据；地点级行政区、自动识别、评分/标签等仍未具备，不把概念表或本地自检当独立验收
+ 
+ ### 4. 页面、数据与平台边界
+ 
+@@ -172,7 +172,7 @@
+ | 首页当前旅程/最近记录 | TripRepository 现有查询和状态 | 新建、旧数据冲突、暂停/结束语义不变；保持旧路由可达 |
+ | 首页统计 | SQLite 只读聚合投影，复用现有 repository 模式 | 本周与全部计数不从有限列表推算、不逐条加载事件；旅程和事件删除联动排除；读失败与真实零分开。U1 可新增必要只读查询与注入，不改数据库结构/写接口 |
+ | 里程/时间/记录状态 | TrackingRepository 摘要、D02 分段聚合 | 页面区分旅程状态、原生服务状态、持久化会话和权限；不得仅看 ACTIVE 或残留 current_segment_id 宣称采集中；里程按段处理缺口，未可靠计算显示未知 |
+-| 地区/城市/地点 | 授权后的地图/定位入口和 D04；E04 使用已保存的城市信息 | U1 不为页头自动申请权限或启动 SDK；没有已获准来源时用“位置未获取”。城市模型若需扩展先更新 A09/迁移方案 |
++| 地区/城市/地点 | E04 使用用户手动保存的旅程级城市标签；定位与地点级行政区按 D04 后续接入 | 城市局部契约已确认、schema v7 增量，旧值保持 NULL，不猜标题/反查/自动定位；各旅程时区筛选与卡片一致；U1 页头无来源时仍为“位置未获取”，A09 整体及 D04 不因此关闭 |
+ | 天气 | 尚未选择服务 | 不引入新 SDK 或联网请求，保留诚实缺省；后续先确定来源、配额、缓存、失效和隐私，再单独安排实现 |
+ | 事件/时间轴 | PlaceEventRepository + C05/C06 的现有分页与时间规则 | 布局与媒体预览由 E01～E03 接入，不改变来源/确认状态；评分、标签、扩展分类暂缓 |
+ | 媒体/封面 | E01～E04 的本地文件、缩略图和元数据 | 无素材用中性占位，测试图片只在隔离样例；保持按需加载和文件失效处理 |

@@ -1,0 +1,98 @@
+ M AGENTS.md
+ M README.md
+ M app/android/app/build.gradle.kts
+ M app/android/app/src/main/AndroidManifest.xml
+ D app/android/app/src/main/kotlin/com/example/yixing/MainActivity.kt
+ M app/android/build.gradle.kts
+ M app/android/gradle.properties
+ M app/ios/Runner.xcodeproj/project.pbxproj
+ M app/ios/Runner/Info.plist
+ M app/lib/app.dart
+ M app/lib/core/storage/app_database.dart
+ M app/lib/features/journeys/data/place_event_repository.dart
+ M app/lib/features/journeys/data/trip_repository.dart
+ M app/lib/features/journeys/presentation/journey_detail_page.dart
+ M app/lib/features/journeys/presentation/journeys_page.dart
+ M app/lib/features/journeys/presentation/place_event_detail_page.dart
+ M app/lib/features/journeys/presentation/place_timeline_page.dart
+ M app/lib/features/profile/presentation/local_record_page.dart
+ M app/lib/features/profile/presentation/profile_page.dart
+ M app/lib/main.dart
+ M app/pubspec.lock
+ M app/pubspec.yaml
+ M app/test/app_test.dart
+ M app/test/c07_test.dart
+ M app/test/database_test.dart
+ M app/test/place_event_app_test.dart
+ M conductor/index.md
+ M conductor/product.md
+ M conductor/tech-stack.md
+ M conductor/tracks.md
+ M conductor/workflow.md
+ M docs/agent-handoff.md
+ M docs/open-source.md
+ M docs/qa/C03-C04-checks.md
+ M docs/qa/C03-C04-review.md
+?? "UI\350\256\276\350\256\241\345\233\276/"
+?? app/android/app/src/androidTest/
+?? app/android/app/src/main/kotlin/com/yixing/
+?? app/lib/core/theme/
+?? app/lib/features/journeys/presentation/journey_card.dart
+?? app/lib/features/journeys/presentation/journey_list_page.dart
+?? app/lib/features/journeys/presentation/journey_tracking_card.dart
+?? app/lib/features/journeys/presentation/trip_selection.dart
+?? app/lib/features/journeys/presentation/trip_tab_page.dart
+?? app/lib/features/map/
+?? app/lib/features/media/
+?? app/lib/features/profile/data/onboarding_store.dart
+?? app/lib/features/profile/presentation/authorization_page.dart
+?? app/lib/features/profile/presentation/authorization_state.dart
+?? app/lib/features/profile/presentation/privacy_page.dart
+?? app/lib/features/tracking/
+?? app/test/a02_u1_test.dart
+?? app/test/a02_u2_test.dart
+?? app/test/a02_u3_test.dart
+?? app/test/e01_media_test.dart
+?? app/test/e01_page_test.dart
+?? app/test/e02_media_test.dart
+?? app/test/e02_page_test.dart
+?? app/test/map_page_test.dart
+?? app/test/support/
+?? app/test/tracking_recovery_test.dart
+?? app/test/tracking_repository_test.dart
+?? docs/qa/A02-U1-checks.md
+?? docs/qa/A02-U1-review.md
+?? docs/qa/A02-U1/
+?? docs/qa/A02-U2-checks.md
+?? docs/qa/A02-U2-review.md
+?? docs/qa/A02-U2/
+?? docs/qa/A02-U3-checks.md
+?? docs/qa/A02-U3-fix-checks.md
+?? docs/qa/A02-U3-review.md
+?? docs/qa/A02-U3/
+?? docs/qa/A04-A05-checks.md
+?? docs/qa/Android-background-tracking-checks.md
+?? docs/qa/Android-background-tracking-review.md
+?? docs/qa/Android-map-location-checks.md
+?? docs/qa/Android-map-location-review.md
+?? docs/qa/B01-B02-checks.md
+?? docs/qa/B02-checks.md
+?? docs/qa/C05-C06-checks.md
+?? docs/qa/C05-C06-review.md
+?? docs/qa/C07-checks.md
+?? docs/qa/C07-review.md
+?? docs/qa/E01-checks.md
+?? docs/qa/E01-fix-checks.md
+?? docs/qa/E01-review.md
+?? docs/qa/E01/
+?? docs/qa/E02-checks.md
+?? docs/qa/E02/
+?? docs/qa/UI-planning-checks.md
+?? docs/qa/a02-u1-review-probes.dart
+?? docs/qa/a02-u3-fix-probes.dart
+?? docs/qa/a02-u3-review-probes.dart
+?? docs/qa/e01-main-review-probes.dart
+?? docs/qa/i02-lifecycle-review-probes.dart
+?? docs/qa/i02-recovery-review-probes.dart
+?? docs/qa/i02-review-probes.dart
+?? docs/qa/i02-start-race-review-probes.dart

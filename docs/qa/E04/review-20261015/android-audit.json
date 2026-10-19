@@ -1,0 +1,128 @@
+{
+  "fixedSha256": "ddfae0c7f3d4c51a70fb39de265c61d5510fdc9f4d77bdbffe116d0aaf45bc20",
+  "extractedInstalledSha256": "ddfae0c7f3d4c51a70fb39de265c61d5510fdc9f4d77bdbffe116d0aaf45bc20",
+  "matches": true,
+  "archives": [
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-device-installed-20261014\\app-data.tar",
+      "sha256": "891406eb29f4462e0440cb79752d99c6179366993f4176e9865d4501001218e3",
+      "bytes": 2560,
+      "members": [
+        {
+          "name": ".",
+          "bytes": 0
+        },
+        {
+          "name": "./cache",
+          "bytes": 0
+        },
+        {
+          "name": "./code_cache",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "path": "D:\\yixing-app\\.runtime\\e04-device-after-20261014\\app-data.tar",
+      "sha256": "891406eb29f4462e0440cb79752d99c6179366993f4176e9865d4501001218e3",
+      "bytes": 2560,
+      "members": [
+        {
+          "name": ".",
+          "bytes": 0
+        },
+        {
+          "name": "./cache",
+          "bytes": 0
+        },
+        {
+          "name": "./code_cache",
+          "bytes": 0
+        }
+      ]
+    }
+  ],
+  "sameArchive": true,
+  "initializationFailures": 3,
+  "startTimeouts": 3,
+  "pids": [
+    "12665",
+    "12622",
+    "12573"
+  ],
+  "zipInvalidEntry": null,
+  "libraries": [
+    {
+      "name": "lib/arm64-v8a/libAMapSDK_MAP_v11_3_100.so",
+      "bytes": 34494320,
+      "sha256": "f51193a1188f40e3a460f8764b8c397d02844f166ead601bf55653b14e5e2bd1"
+    },
+    {
+      "name": "lib/arm64-v8a/libVkLayer_khronos_validation.so",
+      "bytes": 15240080,
+      "sha256": "ae445f7e74d402e3a367adb230b1edd9841899fcb3310166e5cc96a09ad37a3f"
+    },
+    {
+      "name": "lib/arm64-v8a/libapssdk.so",
+      "bytes": 1473904,
+      "sha256": "80a0b6d2f40a91554d368a6b4eb19c917d69ac98a358f3c56059ca2750615f75"
+    },
+    {
+      "name": "lib/arm64-v8a/libdartjni.so",
+      "bytes": 97920,
+      "sha256": "1a73219934744c399f59542a5b98af23f5feda7f804a72232f42e1b7d4ca1833"
+    },
+    {
+      "name": "lib/arm64-v8a/libflutter.so",
+      "bytes": 37584608,
+      "sha256": "75d9b5007f143253529cb7e8e81fed78c6982f67f0bb3225702ecd821b0d5f47"
+    },
+    {
+      "name": "lib/arm64-v8a/libsqlite3.so",
+      "bytes": 1732360,
+      "sha256": "081df67ee9ab852daea6a0679427e90fc89a0245d06f93dafe2309875c609c5c"
+    },
+    {
+      "name": "lib/armeabi-v7a/libAMapSDK_MAP_v11_3_100.so",
+      "bytes": 23573576,
+      "sha256": "4df6c58ba29129f5a7c2630ade148f57e69d47df53c2b6409cbc5307bef0f12e"
+    },
+    {
+      "name": "lib/armeabi-v7a/libapssdk.so",
+      "bytes": 826744,
+      "sha256": "a38d68221087fc3a75ec80fb91ab282cc0b784d282401843ee21fdb4fcba61b2"
+    },
+    {
+      "name": "lib/armeabi-v7a/libdartjni.so",
+      "bytes": 57572,
+      "sha256": "6b70d26ae54804693075048a2d0136fb72f1412ff19b9d43f5f17f3e8e7c9f49"
+    },
+    {
+      "name": "lib/armeabi-v7a/libflutter.so",
+      "bytes": 31959500,
+      "sha256": "ca1319e8be651f9c3a4e27a7e2ffb1dc53f944dcf404ac5ebf756c9999ca9512"
+    },
+    {
+      "name": "lib/armeabi-v7a/libsqlite3.so",
+      "bytes": 1713736,
+      "sha256": "5f331b44ef2549f1e3fa2153ad22d60d85c5a43766e4690a29cc49a0652db772"
+    },
+    {
+      "name": "lib/x86_64/libdartjni.so",
+      "bytes": 99936,
+      "sha256": "74fd130a0bf978ce54911f36f488d311d20e85d09fe8264252a565510a9baafe"
+    },
+    {
+      "name": "lib/x86_64/libflutter.so",
+      "bytes": 38828136,
+      "sha256": "d7f0730c084bbac151022082bcde2a1b0d42c8cac20fafdd4b2848fc440e1615"
+    },
+    {
+      "name": "lib/x86_64/libsqlite3.so",
+      "bytes": 1709544,
+      "sha256": "c773c3a25e4c11a450cc700ac95d665c3a1ae75ad426a204fc9b7a7a69b0e191"
+    }
+  ],
+  "badgingExit": 0,
+  "liveDevice": "本轮 adb devices -l 无设备，仅离线复核，不声称重新从设备提取"
+}

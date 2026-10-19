@@ -1,0 +1,115 @@
+{
+  "device": "emulator-5554 Android 15 API 35",
+  "package": "com.yixing.app.e02qa",
+  "apk": {
+    "bytes": 261222584,
+    "sha256": "9CE2DB1FE6F3225C2DDED71F43F197A38418C30BDC4957B2223DB5D000064654"
+  },
+  "databaseAfterSha256": "374AD9CCB1603011D39120E97163334F1330DA041FBE673217B516C47FE10DC2",
+  "screenshots": [
+    {
+      "name": "android-home",
+      "size": [
+        1080,
+        2400
+      ],
+      "sha256": "6cd69bafcc92c542103d0b63324606b9e7e700971db77ef262dcead3b86a0bb4",
+      "packages": [
+        "com.yixing.app.e02qa"
+      ],
+      "errorCount": 0
+    },
+    {
+      "name": "android-list",
+      "size": [
+        1080,
+        2400
+      ],
+      "sha256": "d29e975183cb7c9c26ad8d07eb061d65899aee3170dc0dfe2ea011462d24dee7",
+      "packages": [
+        "com.yixing.app.e02qa"
+      ],
+      "errorCount": 0
+    },
+    {
+      "name": "android-journey-tab",
+      "size": [
+        1080,
+        2400
+      ],
+      "sha256": "65ac47ffca5e7ec723221d01d09c3ca08f139411352181d13c2f8647c1d2be7c",
+      "packages": [
+        "com.yixing.app.e02qa"
+      ],
+      "errorCount": 0
+    },
+    {
+      "name": "android-journal",
+      "size": [
+        1080,
+        2400
+      ],
+      "sha256": "3a31c110fba3b3d9ab406968b0aa32051a7c6d410acfdd9bfb3f833694d03fd0",
+      "packages": [
+        "com.yixing.app.e02qa"
+      ],
+      "errorCount": 0
+    },
+    {
+      "name": "android-journal-photos",
+      "size": [
+        1080,
+        2400
+      ],
+      "sha256": "3a31c110fba3b3d9ab406968b0aa32051a7c6d410acfdd9bfb3f833694d03fd0",
+      "packages": [
+        "com.yixing.app.e02qa"
+      ],
+      "errorCount": 0
+    },
+    {
+      "name": "android-detail-fixed",
+      "size": [
+        1080,
+        2400
+      ],
+      "sha256": "a23c0bb5a01c1461d1c472c95d7246a4f8d1a04680a11c8d2a3273c27525d3a3",
+      "packages": [
+        "com.yixing.app.e02qa"
+      ],
+      "errorCount": 0
+    },
+    {
+      "name": "android-preview-fixed",
+      "size": [
+        1080,
+        2400
+      ],
+      "sha256": "cef235d0143b65fd9a60e8003802359845c0c274ae1b9a9d71ed3d937d64ed68",
+      "packages": [
+        "com.yixing.app.e02qa"
+      ],
+      "errorCount": 0
+    },
+    {
+      "name": "android-landscape-fixed",
+      "size": [
+        2400,
+        1080
+      ],
+      "sha256": "ff02924765e7befd20ca4072a74d5c55e1dd9aa5bd62380d7d10c928b9c6dc75",
+      "packages": [
+        "com.yixing.app.e02qa"
+      ],
+      "errorCount": 0
+    }
+  ],
+  "notVerified": [
+    "真实手机",
+    "双指缩放手势",
+    "系统相册/权限",
+    "选择中 Activity/系统进程回收",
+    "低内存",
+    "iOS"
+  ]
+}

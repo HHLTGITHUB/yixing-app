@@ -1,0 +1,254 @@
+{
+  "changedBaselineFiles": [
+    "app/android/app/src/main/kotlin/com/yixing/app/TrackingStore.kt",
+    "app/lib/app.dart",
+    "app/lib/core/storage/app_database.dart",
+    "app/lib/features/journeys/data/trip_repository.dart",
+    "app/lib/features/journeys/domain/trip.dart",
+    "app/lib/features/journeys/presentation/journey_card.dart",
+    "app/lib/features/journeys/presentation/journey_list_page.dart",
+    "app/lib/features/journeys/presentation/journeys_page.dart",
+    "app/lib/features/journeys/presentation/place_timeline_page.dart",
+    "app/test/a02_u1_test.dart",
+    "app/test/c07_test.dart",
+    "app/test/database_test.dart",
+    "app/test/e02_fix_test.dart",
+    "app/test/e02_page_test.dart",
+    "app/test/e03_media_test.dart",
+    "conductor/tech-stack.md",
+    "conductor/tracks.md",
+    "docs/agent-handoff.md",
+    "docs/contracts/app-api-v1.md",
+    "docs/open-source.md",
+    "开发计划.md",
+    "技术架构路线图.md"
+  ],
+  "newFixedFiles": [
+    "app/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+    "app/android/gradle/wrapper/gradle-wrapper.jar",
+    "app/android/gradlew",
+    "app/android/gradlew.bat",
+    "app/ios/Flutter/Generated.xcconfig",
+    "app/ios/Flutter/flutter_export_environment.sh",
+    "app/ios/Runner/GeneratedPluginRegistrant.h",
+    "app/ios/Runner/GeneratedPluginRegistrant.m",
+    "app/lib/features/journeys/data/trip_history_repository.dart",
+    "app/lib/features/journeys/domain/trip_history.dart",
+    "app/lib/features/journeys/presentation/cover_selection_page.dart",
+    "app/lib/features/journeys/presentation/journey_cover.dart",
+    "app/lib/features/journeys/presentation/trip_city_editor.dart",
+    "app/test/e04_history_page_test.dart",
+    "app/test/e04_history_repository_test.dart",
+    "app/test/support/e04_android_preview.dart",
+    "app/test/support/e04_preview.dart",
+    "docs/qa/E03/fixtures/self-made-landscape.mp4.generation.log",
+    "docs/qa/E03/fixtures/self-made-portrait.mp4.generation.log",
+    "docs/qa/E03/fixtures/self-made-too-long.mp4.generation.log",
+    "docs/qa/E03/fixtures/self-made-unsupported.mp4.generation.log",
+    "docs/qa/E04-checks.md",
+    "docs/qa/E04/adapted-u1-probes.dart",
+    "docs/qa/E04/android-evidence.py",
+    "docs/qa/E04/audit-device.py",
+    "docs/qa/E04/build-android-qa.ps1",
+    "docs/qa/E04/capture-baseline.py",
+    "docs/qa/E04/city-contract-proposal.md",
+    "docs/qa/E04/freeze-delivery.py",
+    "docs/qa/E04/index-evidence.py",
+    "docs/qa/E04/process-failures.md",
+    "docs/qa/E04/run-delivery.ps1",
+    "docs/qa/E04/run-probes.ps1",
+    "docs/qa/E04/update-status.py"
+  ],
+  "sourceErrors": [],
+  "oldApks": [
+    {
+      "path": ".runtime\\a02-u1\\app-debug-p2-preview.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\a02-u1\\app-debug-preview.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\a02-u1\\app-debug-production.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e01-fix-delivery-20261007\\app-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e01-fix-delivery-20261007\\e01-qa-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e02-baseline-20261008\\preexisting-app-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e02-delivery-20261008\\yixing-e02-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e02-delivery-20261008\\yixing-e02-qa-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e02-fix-delivery-20261008\\yixing-e02-fixed-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e02-fix-delivery-20261008\\yixing-e02-fixed-qa-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e02-pre-final-20261008\\app-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e02-resize-baseline-20261009\\installed-before.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e02-resize-delivery-20261009\\installed-after.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e02-resize-delivery-20261009\\yixing-e02-fixed-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e02-resize-delivery-20261009\\yixing-e02-fixed-qa-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e03-baseline-20261012\\app-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e03-delivery-20261012\\yixing-e03-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e03-delivery-20261012\\yixing-e03-qa-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e03-fix-baseline-20261013\\production-before.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e03-fix-baseline-20261013\\qa-before.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e03-fix-delivery-20261013\\yixing-e03-fix-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e03-fix-delivery-20261013\\yixing-e03-fix-qa-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e03-journal-fix-baseline-20261014\\production-before.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e03-journal-fix-baseline-20261014\\qa-before.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e03-journal-fix-delivery-20261014\\yixing-e03-journal-fix-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e03-journal-fix-delivery-20261014\\yixing-e03-journal-fix-qa-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e03-androidqa\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e03-androidqa\\app\\build\\app\\outputs\\apk\\debug\\app-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e02-androidqa\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e02-androidqa\\app\\build\\app\\outputs\\apk\\debug\\app-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e01-fix-baseline-20261007\\artifacts\\app-debug-before.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e01-androidqa\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": ".runtime\\e01-androidqa\\app\\build\\app\\outputs\\apk\\debug\\app-debug.apk",
+      "matches": true,
+      "expectedWorkingApkChange": false
+    },
+    {
+      "path": "app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+      "matches": false,
+      "expectedWorkingApkChange": true
+    }
+  ],
+  "newApks": [
+    {
+      "kind": "正式 Android debug",
+      "sourceMatches": true,
+      "fixedMatches": true,
+      "sizeMatches": true
+    },
+    {
+      "kind": "E04 隔离 Android debug",
+      "sourceMatches": true,
+      "fixedMatches": true,
+      "sizeMatches": true
+    }
+  ],
+  "branch": "codex/b02-ios-testflight",
+  "head": "26a39921539ce9571fe49dcd11b22ee92a52ac3b",
+  "baselineManifestFiles": 1745,
+  "fixedSources": 229,
+  "screenshots": 52
+}
