@@ -1,0 +1,20 @@
+[
+  {
+    "path": "D:\\yixing-app\\.runtime\\e06-fix-20261019\\delivery\\yixing-e06-fix-debug.apk",
+    "symbols": {
+      "BackupRecordValidation": true,
+      "RestoreDirectoryClaim": true,
+      "CreateDirectoryW": true,
+      "mkdir": true
+    }
+  },
+  {
+    "path": "D:\\yixing-app\\.runtime\\e06-fix-20261019\\delivery\\yixing-e06-fix-qa-debug.apk",
+    "symbols": {
+      "BackupRecordValidation": true,
+      "RestoreDirectoryClaim": true,
+      "CreateDirectoryW": true,
+      "mkdir": true
+    }
+  }
+]

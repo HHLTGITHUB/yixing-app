@@ -1,0 +1,19 @@
+{
+  "sourceScopeAudit": "audit-after.json",
+  "pageChecks": 20,
+  "screenshots": 18,
+  "manuallyViewed": 9,
+  "postCommitFieldsVerified": true,
+  "flutterToolExitCodes": {
+    "crash": 2,
+    "resume": 2
+  },
+  "reviewStatus": "changes_requested",
+  "reportLinksChecked": 43,
+  "missingLinks": [],
+  "indexExcludes": [
+    "artifact-index.json",
+    "finish.log",
+    "finish.exit.txt"
+  ]
+}

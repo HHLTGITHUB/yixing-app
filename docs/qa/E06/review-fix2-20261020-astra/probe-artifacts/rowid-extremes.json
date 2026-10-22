@@ -1,0 +1,8 @@
+{
+  "rows": 513,
+  "min": -9223372036854775808,
+  "max": 9223372036854775807,
+  "zeroIncluded": true,
+  "sameFieldsAfterRestore": true,
+  "internalCursorExcluded": true
+}

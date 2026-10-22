@@ -1,0 +1,7 @@
+{
+  "restoreReturned": false,
+  "rejection": "隔离恢复失败：记录损坏、ID 冲突或写入失败；请保留现场并用新目录重试",
+  "existingMarkerAfter": "existing-owner-marker",
+  "createdDatabase": false,
+  "unknownAfter": "keep"
+}

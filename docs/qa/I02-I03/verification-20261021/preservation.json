@@ -1,0 +1,28 @@
+{
+  "BaselineCount": 3795,
+  "UnchangedCount": 3792,
+  "Changes": [
+    {
+      "Path": "开发计划.md",
+      "State": "changed",
+      "Allowed": true,
+      "SHA256": "6C2AB87A4604A8D676F955ACE4BF0EAF96656FA34A7FCA9137D041B7C992F246"
+    },
+    {
+      "Path": "conductor/tracks.md",
+      "State": "changed",
+      "Allowed": true,
+      "SHA256": "2F41756B09B6CA332FD10465E32CCD49AD5886B8B50DCDC8338BC94B26D87526"
+    },
+    {
+      "Path": "docs/agent-handoff.md",
+      "State": "changed",
+      "Allowed": true,
+      "SHA256": "EFA617A66648E51636E6D82F78C4C5077B3F2566559F58A1B11E8D2D013222FB"
+    }
+  ],
+  "UnexpectedCount": 0,
+  "Head": "6cb91c1de1f273931b0c9de46876d5e2c6d914fd",
+  "HeadUnchanged": true,
+  "StagedPaths": []
+}

@@ -1,0 +1,9 @@
+{
+  "args": [
+    "D:/yixing-tools/android-sdk/build-tools/36.0.0/aapt.exe",
+    "dump",
+    "badging",
+    "D:\\yixing-app\\.runtime\\e06-fix2-20261020\\delivery\\yixing-e06-fix-debug.apk"
+  ],
+  "cwd": "D:\\yixing-app"
+}

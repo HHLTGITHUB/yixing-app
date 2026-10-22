@@ -1,0 +1,14 @@
+{
+  "Head": "6cb91c1de1f273931b0c9de46876d5e2c6d914fd",
+  "HeadUnchanged": true,
+  "StagedPaths": [],
+  "UnexpectedExistingChanges": [],
+  "NewOutsideQa": [],
+  "KnownKeyMatches": [],
+  "OriginalFixedApkCount": 60,
+  "Status": "待主 Agent 独立复审",
+  "ProductionCodeChanged": false,
+  "FormalTestsChanged": false,
+  "DevicesOnline": 0,
+  "IosExecuted": false
+}

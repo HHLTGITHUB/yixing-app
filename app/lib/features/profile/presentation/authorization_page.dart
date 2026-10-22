@@ -12,6 +12,7 @@ class AuthorizationPage extends StatefulWidget {
     this.onFirstUseComplete,
     this.imageImportAvailable = false,
     this.videoImportAvailable = false,
+    this.backupAvailable = false,
     super.key,
   });
 
@@ -20,6 +21,7 @@ class AuthorizationPage extends StatefulWidget {
   final Future<void> Function()? onFirstUseComplete;
   final bool imageImportAvailable;
   final bool videoImportAvailable;
+  final bool backupAvailable;
 
   @override
   State<AuthorizationPage> createState() => _AuthorizationPageState();
@@ -216,7 +218,7 @@ class _AuthorizationPageState extends State<AuthorizationPage> {
                 icon: Icons.shield_outlined,
                 title: '本机保存与隐私',
                 description:
-                    '旅程、地点、文字及明确开启后的轨迹保存在本机。没有登录、云同步或云备份；卸载或清除数据可能导致丢失，导出与恢复尚未开放。撤回本页业务同意不会删除已有记录，也不会自动停止正在运行的采集。',
+                    '旅程、地点、文字及明确开启后的轨迹保存在本机。没有登录、云同步或云备份；卸载或清除数据可能导致丢失。${widget.backupAvailable ? '本机记录页已开放本地备份，可选择已结束旅程及是否包含照片、视频原件；备份文件未加密，请妥善保管并确认已完成保存。' : '当前平台的本地备份导出尚未开放。'}普通用户恢复入口尚未开放。撤回本页业务同意不会删除已有记录，也不会自动停止正在运行的采集。',
                 extra: [
                   TextButton(
                     onPressed: () => context.push('/privacy'),

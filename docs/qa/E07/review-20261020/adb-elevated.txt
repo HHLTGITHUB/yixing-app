@@ -1,0 +1,3 @@
+List of devices attached
+192.168.31.219:5555    offline transport_id:4
+

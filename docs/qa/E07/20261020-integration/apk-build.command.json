@@ -1,0 +1,11 @@
+{
+  "cwd": "D:\\\\yixing-app",
+  "args": [
+    "pwsh",
+    "-NoProfile",
+    "-File",
+    ".\\\\scripts\\\\app.ps1",
+    "-Action",
+    "apk"
+  ]
+}

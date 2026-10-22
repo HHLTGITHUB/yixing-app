@@ -1,0 +1,30 @@
+[
+  {
+    "path": "app/build/app/outputs/flutter-apk/app-debug.apk",
+    "aaptExit": 0,
+    "identity": [
+      "package: name='com.yixing.app' versionCode='1' versionName='0.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+      "sdkVersion:'24'",
+      "targetSdkVersion:'36'",
+      "application-label:'忆行'"
+    ],
+    "expectedPackage": "com.yixing.app",
+    "packageMatches": true,
+    "e06DartSymbols": true,
+    "e06NativeBridge": true
+  },
+  {
+    "path": ".runtime/e06-fix-20261019/androidqa/app/build/app/outputs/flutter-apk/app-debug.apk",
+    "aaptExit": 0,
+    "identity": [
+      "package: name='com.yixing.app.e06qa' versionCode='1' versionName='0.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+      "sdkVersion:'24'",
+      "targetSdkVersion:'36'",
+      "application-label:'忆行E06测试'"
+    ],
+    "expectedPackage": "com.yixing.app.e06qa",
+    "packageMatches": true,
+    "e06DartSymbols": true,
+    "e06NativeBridge": true
+  }
+]

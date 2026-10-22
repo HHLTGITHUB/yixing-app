@@ -1,0 +1,16 @@
+[
+  {
+    "long": false,
+    "targetLength": 157,
+    "stage": "complete",
+    "error": null,
+    "targetExists": true
+  },
+  {
+    "long": true,
+    "targetLength": 305,
+    "stage": "prepare",
+    "error": "PathNotFoundException: Creation of temporary directory failed, path = 'C:\\Users\\xuxuelin\\AppData\\Local\\Temp\\yixing-e06-review-longpath-d17362cc\\中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中\\文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文\\路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路路\\.yixing-restore-claim-' (OS Error: 系统找不到指定的路径。, errno = 3)",
+    "targetExists": false
+  }
+]

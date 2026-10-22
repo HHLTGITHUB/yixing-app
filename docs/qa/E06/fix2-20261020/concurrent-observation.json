@@ -1,0 +1,27 @@
+{
+  "path": "server/ruoyi-admin/src/main/resources/application.yml",
+  "baselineSha256": "c90b064376e490449bd9f123394ae83e31d1fba17790524b8231c62edff7b5fb",
+  "observedSha256": "aa471e859115fc4e7282c90e028d1516f833a383cd35a9a2f36634af6616dff5",
+  "privatePreservedPath": "D:\\yixing-app\\.runtime\\e06-fix2-20261020\\concurrent\\server\\ruoyi-admin\\src\\main\\resources\\application.yml",
+  "details": [
+    {
+      "kind": "replace",
+      "beforeLines": [
+        94,
+        94
+      ],
+      "afterLines": [
+        94,
+        94
+      ],
+      "beforeKeys": [
+        "api-key"
+      ],
+      "afterKeys": [
+        "api-key"
+      ]
+    }
+  ],
+  "valuesRedacted": true,
+  "classification": "开工后观察到的并行后端配置变动，作者未归因，不属于E06，不覆盖、不复制配置值到QA"
+}

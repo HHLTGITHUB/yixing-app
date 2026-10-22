@@ -1,5 +1,9 @@
 # 开源来源与采用记录
 
+## E06 恢复边界修复（2026-10-19，待独立复审）
+
+已有官方 [ffi 2.2.0](https://pub.dev/packages/ffi/versions/2.2.0) 提升为直接固定依赖，用于系统原子 mkdir 的字符指针分配/释放；无新增解析包或升级。Dart 官方 native 仓库、BSD-3-Clause、包哈希、无运行依赖、OSV 空响应及检索限制见 [本轮评估](./qa/E06/fix-20261019/dependencies.md)。未复制上游源码，Windows 实测与 Android 构建/实机、iOS 边界分列
+
 ## E04 历史页复用评估（2026-10-14）
 
 本批先检索 GitHub 与官方资料，继续使用现有 Flutter 3.44.9 / Dart 3.12.2、sqflite 2.4.4（BSD-2-Clause）、go_router 18.0.1（BSD-3-Clause）与 E02 ThumbnailCache/PhotoThumbnail；没有新增 package 或提取上游源码。来源为 [sqflite 上游](https://github.com/tekartik/sqflite)、[固定 sqflite 版本](https://pub.dev/packages/sqflite/versions/2.4.4)、[固定 go_router 版本](https://pub.dev/packages/go_router/versions/18.0.1)、[Flutter 仓库](https://github.com/flutter/flutter)。发布页、上游近期活动、官方维护与既有跨平台使用共同支持继续复用；不只以 star 判断维护情况，也不因检索到新版本擅自升级已锁依赖
@@ -24,6 +28,8 @@
 若依来源与下载包 SHA256 保存在 [upstream-lock.json](./upstream-lock.json)。上游代码保留，项目自己的新增业务不自动声明为 MIT；项目整体对外发布许可仍由用户决定
 
 ## 已评估但本轮未采用
+
+E06（2026-10-19）将既有 `crypto 3.0.7` 提升为直接依赖，用于流式 SHA-256；无新解析包或版本升级。来源 [dart-lang/core](https://github.com/dart-lang/core/tree/main/pkgs/crypto)，BSD-3-Clause，保留包许可与现有关于页入口。Android 保存复用官方系统文档 API，未复制示例代码；维护、替代方案、依赖树和精确版本漏洞核对见 [E06 依赖评估](./qa/E06/20261019-implementation/dependencies.md)。
 
 - [android/platform-samples](https://github.com/android/platform-samples)：Apache-2.0，仍维护的 Android 官方前台服务和位置权限参考；本轮只参考系统规则，定位实现继续使用已验证的高德合包，未复制示例源码
 - [android/location-samples](https://github.com/android/location-samples)：Apache-2.0，2023 年已归档；不采用其旧前台服务实现

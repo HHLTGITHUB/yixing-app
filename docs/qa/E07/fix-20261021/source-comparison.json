@@ -1,0 +1,12 @@
+{
+  "Checked": 262,
+  "Unchanged": 257,
+  "Changes": [
+    "D:\\yixing-app\\app\\lib\\app.dart",
+    "D:\\yixing-app\\app\\lib\\features\\profile\\presentation\\authorization_page.dart",
+    "D:\\yixing-app\\app\\lib\\features\\profile\\presentation\\privacy_page.dart",
+    "D:\\yixing-app\\app\\test\\c07_test.dart",
+    "D:\\yixing-app\\app\\test\\e07_integration_test.dart"
+  ],
+  "Unexpected": []
+}

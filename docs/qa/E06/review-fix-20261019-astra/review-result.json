@@ -1,0 +1,74 @@
+{
+  "status": "changes_requested",
+  "reportPath": "D:/yixing-app/docs/qa/E06/review-fix-20261019-astra/report.md",
+  "reviewDate": "2026-10-19",
+  "head": "6cb91c1de1f273931b0c9de46876d5e2c6d914fd",
+  "closedFindings": [
+    {
+      "id": "P2-1",
+      "scope": "第一轮恢复字段原复现，Windows 本地范围关闭；不包含新 P2-3 导出分页遗漏"
+    },
+    {
+      "id": "P2-2",
+      "scope": "第一轮目标认领原复现和阶段间本地竞态关闭；不包含 Android 实机或同权限恶意逐调用抢占"
+    }
+  ],
+  "findings": [
+    {
+      "id": "P2-3",
+      "priority": 2,
+      "blocking": true,
+      "title": "源库空或 NULL ID 被游标过滤，成功备份遗漏选中内容",
+      "location": {
+        "path": "app/lib/features/backup/data/local_backup_service.dart",
+        "startLine": 315,
+        "endLine": 320
+      },
+      "impact": "空 ID 旅程导出 recordCount=0 且保存成功但恢复拒绝；空/NULL 事件、轨迹点和媒体被静默漏掉，恢复无错误。",
+      "reproductionEvidence": [
+        "independent_test.dart",
+        "independent.log",
+        "probe-artifacts/source-empty-trip.json",
+        "probe-artifacts/source-place_event.json",
+        "probe-artifacts/source-track_point.json",
+        "probe-artifacts/source-media.json"
+      ],
+      "requestedFix": "在同一快照事务内使选定有效范围中的坏 ID 在分页过滤前被检查，明确拒绝，不自动修库、不漏记录、不返回伪成功；保持分批效率和删除/媒体选择语义。"
+    },
+    {
+      "id": "P3-1",
+      "priority": 3,
+      "blocking": false,
+      "title": "Windows 长路径在父锚点 createTempSync 阶段失败",
+      "location": {
+        "path": "app/lib/features/backup/data/restore_directory_claim.dart",
+        "startLine": 20,
+        "endLine": 22
+      },
+      "impact": "305 字符有效父路径下恢复在 prepare 抛 PathNotFoundException，目标尚未建立；157 字符对照完整成功。无伪成功或错误目标写入。",
+      "reproductionEvidence": [
+        "independent.log",
+        "long_path_diagnostic_test.dart",
+        "long-path-diagnostic.log",
+        "long-path-diagnostic.json"
+      ],
+      "requestedFix": "让父锚点同样支持长路径独占创建，或入口明确检查并提示路径限制；该项单独不阻断本轮。"
+    }
+  ],
+  "validation": {
+    "default": "498/498，退出 0",
+    "e06": "60/60，退出 0",
+    "e05": "22/22 和原独立 7/7",
+    "originalIndependent": "原十项 10/10，逐字节相同源码沙盒，旧证据未覆盖",
+    "newIndependent": "7 通过/5 失败，退出 1；四项 P2-3、一项 P3-1",
+    "diagnostic": "短路径成功，长路径 prepare 失败；诊断退出 0 不代表长路径通过",
+    "windowsPages": "18 张/20 项，Flutter 错误 0，人工查看 8 张",
+    "processes": "提交前 3420→51548 回滚 0；提交后 32248→37964 保留 1；旧目标拒绝、新目录恢复成立；提交后两命令退出 2",
+    "android": "原双 debug 构建和本轮固定包/输入核对，未重建安装，无设备；系统保存与 mkdir 未实机验证",
+    "ios": "保存入口未启用，构建和设备未验",
+    "historical": "U1 原样 11/2、旧适配 13/13 分列，E02 观察与原平台边界保留"
+  },
+  "nextPromptPath": null,
+  "nextTaskStatus": "not_generated_review_failed",
+  "artifactIndexPath": "D:/yixing-app/docs/qa/E06/review-fix-20261019-astra/artifact-index.json"
+}

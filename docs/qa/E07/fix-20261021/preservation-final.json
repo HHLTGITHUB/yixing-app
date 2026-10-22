@@ -1,0 +1,17 @@
+{
+  "Head": "6cb91c1de1f273931b0c9de46876d5e2c6d914fd",
+  "StatusCount": 37,
+  "StagedFiles": [],
+  "SourceChecked": 262,
+  "SourceChanges": [
+    "D:\\yixing-app\\app\\lib\\app.dart",
+    "D:\\yixing-app\\app\\lib\\features\\profile\\presentation\\authorization_page.dart",
+    "D:\\yixing-app\\app\\lib\\features\\profile\\presentation\\privacy_page.dart",
+    "D:\\yixing-app\\app\\test\\c07_test.dart",
+    "D:\\yixing-app\\app\\test\\e07_integration_test.dart"
+  ],
+  "UnexpectedSourceChanges": [],
+  "EvidenceChecked": 174,
+  "EvidenceChanges": [],
+  "BeforeStatusCount": 34
+}

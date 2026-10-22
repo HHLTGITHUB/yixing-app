@@ -1,0 +1,8 @@
+{
+  "cwd": "D:\\\\yixing-app",
+  "args": [
+    "C:\\\\Users\\\\xuxuelin\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\platform-tools\\\\adb.exe",
+    "devices",
+    "-l"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "Check": "map",
+  "ExitCode": 1,
+  "StartedUtc": "2026-10-22T13:31:57.0898017+00:00",
+  "EndedUtc": "2026-10-22T13:32:01.0554553+00:00",
+  "TestPaths": "test/map_page_test.dart"
+}

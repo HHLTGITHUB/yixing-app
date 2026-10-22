@@ -1,0 +1,80 @@
+{
+  "Captures": 18,
+  "Failed": 0,
+  "FlutterErrors": 0,
+  "SameImages": 18,
+  "Images": [
+    {
+      "File": "backup-cleanup-authorization-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "backup-cleanup-authorization-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "backup-cleanup-privacy-backup-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "backup-cleanup-privacy-backup-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "backup-cleanup-privacy-cleanup-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "backup-cleanup-privacy-cleanup-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "cleanup-only-authorization-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "cleanup-only-authorization-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "cleanup-only-privacy-backup-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "cleanup-only-privacy-backup-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "cleanup-only-privacy-cleanup-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "cleanup-only-privacy-cleanup-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "unavailable-authorization-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "unavailable-authorization-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "unavailable-privacy-backup-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "unavailable-privacy-backup-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "unavailable-privacy-cleanup-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "unavailable-privacy-cleanup-390x844-s1.0.png",
+      "SameHash": true
+    }
+  ]
+}

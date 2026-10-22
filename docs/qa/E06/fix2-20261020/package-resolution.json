@@ -1,0 +1,12 @@
+{
+  "packageConfig": "D:\\yixing-app\\.runtime\\e06-fix2-20261020\\probe-sandbox-confirm\\app\\.dart_tool\\package_config.json",
+  "packageEntry": {
+    "name": "yixing_app",
+    "rootUri": "../",
+    "packageUri": "lib/",
+    "languageVersion": "3.12"
+  },
+  "resolvedRootUri": "file:///D:/yixing-app/.runtime/e06-fix2-20261020/probe-sandbox-confirm/app/",
+  "expectedRootUri": "file:///D:/yixing-app/.runtime/e06-fix2-20261020/probe-sandbox-confirm/app/",
+  "matches": true
+}

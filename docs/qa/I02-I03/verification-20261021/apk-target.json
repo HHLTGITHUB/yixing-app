@@ -1,0 +1,5 @@
+{
+  "MainDartDependency": true,
+  "QaProbeDependency": false,
+  "Note": "原 depfile 转义 Windows 反斜杠，规范化后核对；不能把初次字符串匹配未命中当作目标错误"
+}

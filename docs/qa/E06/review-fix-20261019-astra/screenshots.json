@@ -1,0 +1,168 @@
+{
+  "items": [
+    {
+      "path": "windows/normal-390-844-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "126589417e036c5f2db4724b07dd0c2e78df887dcafc4a9a472212805e275b4b",
+      "manuallyViewed": true
+    },
+    {
+      "path": "windows/processing-390-844-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "900d0c1d93d7514fc10f250b96faa6c529c2265bee9c454671aea3ad94a7106b",
+      "manuallyViewed": false
+    },
+    {
+      "path": "windows/cancel-prepare-390-844-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "776d2d73a7ece6c53ba20e42f96602cfc2983ac696c09a16b9170a6d43ee67f7",
+      "manuallyViewed": false
+    },
+    {
+      "path": "windows/cancel-save-390-844-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "cf1e8eef31d98b3e45bd1052698344c5dc84ea36d58192fa8260843662cb1dd4",
+      "manuallyViewed": false
+    },
+    {
+      "path": "windows/handoff-failed-390-844-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "bbe9e4a34cfadba4a66f15a4e89aeff15c1877f26c794a278e6057f6136f3ce7",
+      "manuallyViewed": true
+    },
+    {
+      "path": "windows/metadata-success-390-844-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "9507369589bdd52404aff793c84e5c232dd70e84960b404e5499ef89c044d740",
+      "manuallyViewed": false
+    },
+    {
+      "path": "windows/media-success-390-844-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "70702dbccc56d7aa9088af166f5cbc4621152fa6e1ca9f3130da4c1c6f24349c",
+      "manuallyViewed": false
+    },
+    {
+      "path": "windows/missing-failed-390-844-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "3944a1b71c316ed4859baa650099feeb7367ff80c93b01c0c3daf39ab65925a4",
+      "manuallyViewed": false
+    },
+    {
+      "path": "windows/empty-390-844-1.0.png",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "711e73e8d7dfadcac1ef07fe208f19a3164375b1ef53502575a4378bed33ce85",
+      "manuallyViewed": false
+    },
+    {
+      "path": "windows/normal-360-800-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "sha256": "def4dde62b726214b7fb2b65243431eca73b549f25d15572a51dad15f7a18faf",
+      "manuallyViewed": true
+    },
+    {
+      "path": "windows/processing-360-800-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "sha256": "51a03507c904fa59e73218cb30aa98410f81e371443c32a51490beddd3bb66c8",
+      "manuallyViewed": false
+    },
+    {
+      "path": "windows/cancel-prepare-360-800-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "sha256": "e81ac6158b6fbc70a4beee22bd67a2deb3e74a9e29bf64d6c1a43ce5643f482d",
+      "manuallyViewed": false
+    },
+    {
+      "path": "windows/cancel-save-360-800-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "sha256": "b8368b568bff05517875789173892e0e59c9719ed011460ff5444b8ab5546910",
+      "manuallyViewed": false
+    },
+    {
+      "path": "windows/handoff-failed-360-800-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "sha256": "c4c040ce89d55b5ade91eb50134379a48a35d3d9c2d64614aa341922c7405eac",
+      "manuallyViewed": true
+    },
+    {
+      "path": "windows/metadata-success-360-800-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "sha256": "42e2cfffa25103fd6610c63548acf59acd4898b3f2e716a79b16b716f2e1cbfd",
+      "manuallyViewed": true
+    },
+    {
+      "path": "windows/media-success-360-800-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "sha256": "827e134489b50a92f24a4d273537cd9b11b4d10db48f06989abc7cf8c84ad984",
+      "manuallyViewed": true
+    },
+    {
+      "path": "windows/missing-failed-360-800-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "sha256": "aefcb4ba486336ffca4f76c043bc5eb701332fe85105f2ac46521bd8d6280251",
+      "manuallyViewed": true
+    },
+    {
+      "path": "windows/empty-360-800-1.3.png",
+      "size": [
+        360,
+        800
+      ],
+      "sha256": "f3ed185c8b9cb8043fa31eacfcf9ff9c80ba77b39132ef2cc58352a06577e8e7",
+      "manuallyViewed": true
+    }
+  ],
+  "manuallyViewedCount": 8,
+  "observations": "本轮实际查看八张；中文与长保存路径换行、窄屏滚动正常，所看视区未见横向溢出。不代表 Android 系统窗口或七图设计验收。"
+}

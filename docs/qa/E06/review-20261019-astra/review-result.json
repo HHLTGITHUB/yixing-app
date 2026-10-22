@@ -1,0 +1,37 @@
+{
+  "status": "changes_requested",
+  "reportPath": "D:/yixing-app/docs/qa/E06/review-20261019-astra/report.md",
+  "reviewDate": "2026-10-19",
+  "head": "6cb91c1de1f273931b0c9de46876d5e2c6d914fd",
+  "findings": [
+    {
+      "id": "P2-1",
+      "priority": 2,
+      "title": "恢复前缺少按列类型、稳定 ID 和时间范围校验",
+      "location": {"path": "app/lib/features/backup/data/local_backup_service.dart", "startLine": 593, "endLine": 599},
+      "impact": "哈希正确的非法业务字段被提交并写 complete，但现有 Trip/Media repository 回读失败，恢复成功结论不成立。",
+      "reproductionEvidence": ["independent_test.dart", "independent.log", "probe-artifacts/trip-time-text.json", "probe-artifacts/trip-time-fraction.json", "probe-artifacts/trip-time-out-of-range.json", "probe-artifacts/media-null-id.json"],
+      "requestedFix": "提交前按 v7 和领域读取契约校验必填/可空、列类型、稳定 ID 与时间可表示范围；拒绝异常包，不写 complete，保留原正常包和旧数据兼容性。"
+    },
+    {
+      "id": "P2-2",
+      "priority": 2,
+      "title": "容器校验期间出现的目标目录被错误认领并覆盖已有标记",
+      "location": {"path": "app/lib/features/backup/data/local_backup_service.dart", "startLine": 532, "endLine": 537},
+      "impact": "目标预检与写入之间没有可靠独占认领；已出现的目录仍被写入，既有 restore-operation.json 被替换为 complete。",
+      "reproductionEvidence": ["independent_test.dart", "independent.log", "probe-artifacts/target-appeared.json"],
+      "requestedFix": "确认目标和祖先身份及独占归属后才写入；不能把幂等 Directory.create 当作独占创建，无法确认归属时不得覆盖标记、写失败日志或清理。"
+    }
+  ],
+  "validation": {
+    "default": "468/468，退出 0",
+    "e06": "30/30，退出 0",
+    "e05": "22/22 与原独立 7/7，退出 0",
+    "newIndependent": "5 通过、5 失败，退出 1；对应两项 P2",
+    "windowsPages": "18 张、20/20 检查、Flutter 错误 0",
+    "postCommitProcess": "不同 PID、preparing 现场、旧目标拒绝、新目录回读成立；两条 Flutter 命令退出 2，不计工具成功",
+    "android": "固定双 debug 包及构建证据核对；本轮未重建，ADB 无设备，未安装，系统保存未实机验证",
+    "ios": "保存未实现且正式入口不启用，构建和设备未验证"
+  },
+  "nextPromptPath": null
+}

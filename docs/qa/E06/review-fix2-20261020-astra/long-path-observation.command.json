@@ -1,0 +1,13 @@
+{
+  "args": [
+    "D:/yixing-tools/flutter/bin/flutter.bat",
+    "--no-version-check",
+    "test",
+    "--no-pub",
+    "--concurrency=1",
+    "--reporter",
+    "expanded",
+    "D:\\yixing-app\\docs\\qa\\E06\\review-fix2-20261020-astra\\long_path_observation_test.dart"
+  ],
+  "cwd": "D:\\yixing-app\\app"
+}

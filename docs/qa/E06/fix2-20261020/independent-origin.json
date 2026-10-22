@@ -1,0 +1,22 @@
+{
+  "origins": [
+    {
+      "source": "D:\\yixing-app\\docs\\qa\\E06\\review-20261019-astra\\independent_test.dart",
+      "sha256": "f029771b29164cbc51f5eac8844babf9972340a13f784285467dfc30c6af92c5",
+      "unchangedFromBaseline": true,
+      "command": "independent-confirm.command.json",
+      "cwd": "D:\\yixing-app\\.runtime\\e06-fix2-20261020\\probe-sandbox-confirm\\app",
+      "packageConfig": "D:\\yixing-app\\.runtime\\e06-fix2-20261020\\probe-sandbox-confirm\\app\\.dart_tool\\package_config.json"
+    },
+    {
+      "source": "D:\\yixing-app\\docs\\qa\\E06\\review-fix-20261019-astra\\independent_test.dart",
+      "sha256": "0dcb193b6ed9b42872b814338ce967b6bd741a2dae3814e2a6cc4f418337b86b",
+      "unchangedFromBaseline": true,
+      "command": "second-confirm.command.json",
+      "cwd": "D:\\yixing-app\\.runtime\\e06-fix2-20261020\\probe-sandbox-confirm\\app",
+      "packageConfig": "D:\\yixing-app\\.runtime\\e06-fix2-20261020\\probe-sandbox-confirm\\app\\.dart_tool\\package_config.json"
+    }
+  ],
+  "sourceManifest": "sandbox-source.json",
+  "note": "绝对原测试源码与断言，当前源码逐项相同沙盒；相对输出隔离，不覆盖两轮旧证据"
+}

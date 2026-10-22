@@ -1,0 +1,18 @@
+[
+  {
+    "path": "app/build/app/outputs/flutter-apk/app-debug.apk",
+    "symbols": {
+      "__backup_rowid": true,
+      "nativePath": true,
+      "备份记录无效，未导出": true
+    }
+  },
+  {
+    "path": ".runtime/e06-fix2-20261020/androidqa/app/build/app/outputs/flutter-apk/app-debug.apk",
+    "symbols": {
+      "__backup_rowid": true,
+      "nativePath": true,
+      "备份记录无效，未导出": true
+    }
+  }
+]

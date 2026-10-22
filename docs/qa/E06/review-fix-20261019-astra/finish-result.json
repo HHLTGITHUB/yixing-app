@@ -1,0 +1,40 @@
+{
+  "status": "complete",
+  "reviewStatus": "changes_requested",
+  "audit": "audit-after.json",
+  "sandboxInputs": 125,
+  "pageChecks": 20,
+  "screenshots": 18,
+  "manuallyViewed": 8,
+  "processMarkersVerified": true,
+  "commandExitsVerified": {
+    "default": 0,
+    "e06": 0,
+    "e05": 0,
+    "e05-independent": 0,
+    "old-independent": 0,
+    "independent": 1,
+    "long-path-diagnostic": 0,
+    "pre-crash": 0,
+    "pre-resume": 0,
+    "crash": 2,
+    "resume": 2,
+    "original": 1,
+    "adapted": 0,
+    "windows": 0,
+    "adb": 0,
+    "latest": 0,
+    "first": 0,
+    "cover": 0,
+    "race": 0,
+    "boundary": 0,
+    "refresh": 0
+  },
+  "reportLinksChecked": 50,
+  "missingLinks": [],
+  "artifactIndexExcludes": [
+    "artifact-index.json",
+    "finish.log",
+    "finish.exit.txt"
+  ]
+}

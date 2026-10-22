@@ -1,0 +1,1967 @@
+--- 开工/app/android/app/src/main/kotlin/com/yixing/app/BackupDocumentBridge.kt
++++ 交付/app/android/app/src/main/kotlin/com/yixing/app/BackupDocumentBridge.kt
+@@ -0,0 +1,115 @@
++package com.yixing.app
++
++import android.app.Activity
++import android.content.Intent
++import android.provider.DocumentsContract
++import io.flutter.plugin.common.BinaryMessenger
++import io.flutter.plugin.common.MethodChannel
++import java.io.File
++import java.security.MessageDigest
++
++// 系统文档保存只处理应用生成的备份，不读取任意外部路径或申请存储权限
++class BackupDocumentBridge(private val activity: Activity, messenger: BinaryMessenger) {
++    private val channel = MethodChannel(messenger, "com.yixing.app/backup")
++    private var pending: MethodChannel.Result? = null
++    private var source: File? = null
++    private var expectedHash = ""
++    private val requestCode = 7416
++
++    init {
++        channel.setMethodCallHandler { call, result ->
++            if (call.method != "save") {
++                result.notImplemented()
++            } else if (pending != null) {
++                result.error("backup_busy", "备份保存正在进行", null)
++            } else {
++                try {
++                    val file = File(call.argument<String>("path") ?: "").canonicalFile
++                    val root = File(activity.filesDir, "backup-operations").canonicalFile
++                    val hash = call.argument<String>("sha256") ?: ""
++                    require(file.isFile && file.path.startsWith(root.path + File.separator))
++                    require(hash.matches(Regex("[0-9a-f]{64}")))
++                    source = file
++                    expectedHash = hash
++                    pending = result
++                    val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
++                        addCategory(Intent.CATEGORY_OPENABLE)
++                        type = "application/octet-stream"
++                        putExtra(Intent.EXTRA_TITLE, call.argument<String>("name") ?: "yixing.yxb")
++                    }
++                    activity.startActivityForResult(intent, requestCode)
++                } catch (_: Exception) {
++                    pending = null
++                    source = null
++                    result.error("backup_save_failed", "系统保存未能启动", null)
++                }
++            }
++        }
++    }
++
++    fun onActivityResult(code: Int, resultCode: Int, data: Intent?): Boolean {
++        if (code != requestCode) return false
++        val result = pending ?: return true
++        if (resultCode != Activity.RESULT_OK) {
++            pending = null
++            source = null
++            result.success(null)
++            return true
++        }
++        val uri = data?.data
++        val file = source
++        val hash = expectedHash
++        if (uri == null || uri.scheme != "content" || file == null) {
++            pending = null
++            result.error("backup_save_failed", "系统未返回有效保存位置", null)
++            return true
++        }
++        // 大文件复制和目标重读放在后台，未确认完整性前不能返回成功
++        Thread {
++            try {
++                val resolver = activity.contentResolver
++                resolver.openOutputStream(uri, "wt")?.use { output ->
++                    file.inputStream().use { it.copyTo(output, 65536) }
++                    output.flush()
++                } ?: error("保存位置不可写")
++                val digest = MessageDigest.getInstance("SHA-256")
++                var bytes = 0L
++                resolver.openInputStream(uri)?.use { input ->
++                    val buffer = ByteArray(65536)
++                    while (true) {
++                        val read = input.read(buffer)
++                        if (read < 0) break
++                        bytes += read
++                        digest.update(buffer, 0, read)
++                    }
++                } ?: error("保存位置无法校验")
++                val actual = digest.digest().joinToString("") { "%02x".format(it) }
++                check(bytes == file.length() && actual == hash)
++                activity.runOnUiThread {
++                    if (pending === result) {
++                        pending = null
++                        source = null
++                        result.success(uri.toString())
++                    }
++                }
++            } catch (_: Exception) {
++                try { DocumentsContract.deleteDocument(activity.contentResolver, uri) } catch (_: Exception) { }
++                activity.runOnUiThread {
++                    if (pending === result) {
++                        pending = null
++                        source = null
++                        result.error("backup_save_failed", "保存或校验失败，请检查目标位置，可能存在不完整文件", null)
++                    }
++                }
++            }
++        }.start()
++        return true
++    }
++
++    fun dispose() {
++        channel.setMethodCallHandler(null)
++        pending?.error("backup_interrupted", "保存被中断，请检查目标位置后重试", null)
++        pending = null
++        source = null
++    }
++}
+--- 开工/app/android/app/src/main/kotlin/com/yixing/app/MainActivity.kt
++++ 交付/app/android/app/src/main/kotlin/com/yixing/app/MainActivity.kt
+@@ -40,6 +40,7 @@
+     private var channel: MethodChannel? = null
+     private var trackingChannel: MethodChannel? = null
+     private var videoMediaBridge: VideoMediaBridge? = null
++    private var backupDocumentBridge: BackupDocumentBridge? = null
+     private val mainHandler = Handler(Looper.getMainLooper())
+     private var surface: MapSurface? = null
+     private var locationClient: AMapLocationClient? = null
+@@ -54,6 +55,7 @@
+     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+         super.configureFlutterEngine(flutterEngine)
+         videoMediaBridge = VideoMediaBridge(flutterEngine.dartExecutor.binaryMessenger)
++        backupDocumentBridge = BackupDocumentBridge(this, flutterEngine.dartExecutor.binaryMessenger)
+         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channelName).also {
+             it.setMethodCallHandler(::handleCall)
+         }
+@@ -392,7 +394,13 @@
+         surface?.resume()
+     }
+ 
++    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
++        if (backupDocumentBridge?.onActivityResult(requestCode, resultCode, data) == true) return
++        super.onActivityResult(requestCode, resultCode, data)
++    }
++
+     override fun onDestroy() {
++        backupDocumentBridge?.dispose()
+         videoMediaBridge?.close()
+         videoMediaBridge = null
+         stopLocation()
+--- 开工/app/lib/app.dart
++++ 交付/app/lib/app.dart
+@@ -4,6 +4,9 @@
+ import 'package:go_router/go_router.dart';
+ 
+ import 'core/theme/app_theme.dart';
++import 'features/backup/data/backup_saver.dart';
++import 'features/backup/data/local_backup_service.dart';
++import 'features/backup/presentation/backup_page.dart';
+ import 'features/journeys/presentation/trip_selection.dart';
+ import 'features/journeys/presentation/trip_tab_page.dart';
+ import 'features/journeys/presentation/journey_list_page.dart';
+@@ -45,9 +48,13 @@
+     this.videoCoverCache,
+     this.hasSeenOnboarding = false,
+     this.onOnboardingComplete,
++    this.backupService,
++    this.backupSaver,
+     super.key,
+   });
+   final TripRepository repository;
++  final LocalBackupService? backupService;
++  final BackupSaver? backupSaver;
+   final PlaceEventRepository eventRepository;
+   final LocalRecordRepository localRecordRepository;
+   final TrackingRepository? trackingRepository;
+@@ -201,9 +208,19 @@
+             builder: (_, _) => LocalRecordPage(
+               repository: widget.localRecordRepository,
+               cleanup: widget.repository.cleanup,
++              backupAvailable: widget.backupService != null,
+             ),
+           ),
+         ],
++      ),
++      GoRoute(
++        path: '/backup',
++        builder: (_, _) => widget.backupService == null
++            ? const Scaffold(body: Center(child: Text('备份暂不可用')))
++            : BackupPage(
++                service: widget.backupService!,
++                saver: widget.backupSaver ?? PlatformBackupSaver(),
++              ),
+       ),
+       GoRoute(
+         path: '/journeys/new',
+--- 开工/app/lib/features/backup/data/backup_saver.dart
++++ 交付/app/lib/features/backup/data/backup_saver.dart
+@@ -0,0 +1,73 @@
++import 'dart:io';
++
++import 'package:flutter/services.dart';
++import 'package:path/path.dart' as paths;
++import 'package:path_provider/path_provider.dart';
++
++import '../../../core/utils/uuid_v4.dart';
++import 'local_backup_service.dart';
++
++abstract class BackupSaver {
++  Future<String> destination();
++  Future<String?> save(BackupArtifact artifact);
++}
++
++/// Android 交给系统创建文档；桌面独占写入可取得的下载目录
++class PlatformBackupSaver implements BackupSaver {
++  static const channel = MethodChannel('com.yixing.app/backup');
++
++  @override
++  Future<String> destination() async {
++    if (Platform.isAndroid) return '生成后由系统选择保存位置，可取消';
++    if (Platform.isIOS) return '此平台暂未接入备份保存';
++    final downloads = await getDownloadsDirectory();
++    if (downloads == null) throw const BackupException('无法取得下载目录');
++    return downloads.path;
++  }
++
++  @override
++  Future<String?> save(BackupArtifact artifact) async {
++    if (Platform.isAndroid) {
++      return channel.invokeMethod<String>('save', {
++        'path': artifact.file.path,
++        'sha256': artifact.sha256Hex,
++        'name': '忆行备份-${newUuidV4()}.yxb',
++      });
++    }
++    if (Platform.isIOS) throw const BackupException('此平台暂未接入备份保存，未导出');
++    return saveBackupToDirectory(artifact, Directory(await destination()));
++  }
++}
++
++/// 保存成功须重新核对用户可取得的文件，独占新文件避免覆盖已有备份
++Future<String> saveBackupToDirectory(
++  BackupArtifact artifact,
++  Directory directory,
++) async {
++  if (!await directory.exists()) throw const BackupException('保存目录不存在，未导出');
++  final file = File(paths.join(directory.path, 'yixing-${newUuidV4()}.yxb'));
++  await file.create(exclusive: true);
++  try {
++    final output = await file.open(mode: FileMode.writeOnly);
++    try {
++      await for (final chunk in artifact.file.openRead()) {
++        await output.writeFrom(chunk);
++      }
++      await output.flush();
++    } finally {
++      await output.close();
++    }
++    if (await file.length() != await artifact.file.length() ||
++        await BackupContainer.hash(file) != artifact.sha256Hex) {
++      throw const BackupException('保存后的文件校验失败，未导出');
++    }
++    return file.path;
++  } catch (_) {
++    try {
++      await file.delete();
++    } catch (_) {
++      /* 仅本次新文件，失败时提示用户检查保存目录 */
++    }
++    throw const BackupException('保存失败，请检查空间和保存目录，可能留有不完整文件');
++  }
++}
+--- 开工/app/lib/features/backup/data/local_backup_service.dart
++++ 交付/app/lib/features/backup/data/local_backup_service.dart
+@@ -0,0 +1,735 @@
++import 'dart:convert';
++import 'dart:io';
++
++import 'package:crypto/crypto.dart';
++import 'package:path/path.dart' as paths;
++import 'package:sqflite/sqflite.dart';
++
++import '../../../core/storage/app_database.dart';
++import '../../../core/utils/uuid_v4.dart';
++import '../../media/data/media_file_access.dart';
++import '../../media/data/media_picker_gate.dart';
++
++class BackupException implements Exception {
++  const BackupException(this.message);
++  final String message;
++  @override
++  String toString() => message;
++}
++
++class BackupCancellation {
++  bool cancelled = false;
++  void check() {
++    if (cancelled) throw const BackupException('已取消，未导出备份');
++  }
++}
++
++class BackupSelection {
++  const BackupSelection(
++    this.tripIds, {
++    this.photos = false,
++    this.videos = false,
++  });
++  final Set<String> tripIds;
++  final bool photos;
++  final bool videos;
++}
++
++class BackupArtifact {
++  const BackupArtifact(this.file, this.manifest, this.sha256Hex);
++  final File file;
++  final Map<String, dynamic> manifest;
++  final String sha256Hex;
++}
++
++/// 顺序容器不解压任何路径，所有限额在分配内存和写入前检查
++class BackupContainer {
++  static const magic = 'YIXING_BACKUP_1';
++  static const maxHeader = 4 * 1024 * 1024;
++  static const maxLine = 128 * 1024;
++  static const maxEntries = 10000;
++  static const maxRecords = 1000000;
++  static const maxBytes = 20 * 1024 * 1024 * 1024;
++
++  static Future<String> hash(
++    File file, {
++    BackupCancellation? cancellation,
++  }) async {
++    final sink = _DigestSink();
++    final hashing = sha256.startChunkedConversion(sink);
++    await for (final chunk in file.openRead()) {
++      cancellation?.check();
++      hashing.add(chunk);
++    }
++    hashing.close();
++    return sink.value.toString();
++  }
++
++  static Future<List<int>> _line(RandomAccessFile input, int limit) async {
++    final bytes = <int>[];
++    while (true) {
++      final start = await input.position();
++      final chunk = await input.read(4096);
++      if (chunk.isEmpty) throw const BackupException('备份已截断');
++      final end = chunk.indexOf(10);
++      final used = end < 0 ? chunk.length : end;
++      if (bytes.length + used > limit) throw const BackupException('备份清单超限');
++      bytes.addAll(chunk.take(used));
++      if (end >= 0) {
++        await input.setPosition(start + end + 1);
++        return bytes;
++      }
++    }
++  }
++
++  /// 校验源文件；可选回调只收到已批准的名字，调用方不使用归档路径落盘
++  static Future<Map<String, dynamic>> read(
++    File file, {
++    BackupCancellation? cancellation,
++    Future<File> Function(String name)? extractTo,
++  }) async {
++    final input = await file.open();
++    try {
++      if (utf8.decode(await _line(input, 64)) != magic) {
++        throw const BackupException('备份格式或版本不支持');
++      }
++      final digest = utf8.decode(await _line(input, 64));
++      final header = await _line(input, maxHeader);
++      if (sha256.convert(header).toString() != digest) {
++        throw const BackupException('备份清单校验失败');
++      }
++      final manifest = jsonDecode(utf8.decode(header)) as Map<String, dynamic>;
++      if (manifest['formatVersion'] != 1 ||
++          manifest['schemaVersion'] != 7 ||
++          manifest['encrypted'] != false) {
++        throw const BackupException('备份版本不支持');
++      }
++      final entries = manifest['entries'] as List<dynamic>;
++      if (entries.isEmpty ||
++          entries.length > maxEntries ||
++          manifest['recordCount'] is! int ||
++          (manifest['recordCount'] as int) < 0 ||
++          (manifest['recordCount'] as int) > maxRecords) {
++        throw const BackupException('备份条目或记录数量超限');
++      }
++      final names = <String>{};
++      var total = 0;
++      for (var i = 0; i < entries.length; i++) {
++        final entry = entries[i] as Map<String, dynamic>;
++        final name = entry['name'] as String;
++        final size = entry['size'] as int;
++        final hash = entry['sha256'] as String;
++        if ((i == 0
++                ? name != 'records.ndjson'
++                : !RegExp(
++                    r'^media/[0-9]{6}\.(jpg|jpeg|png|webp|gif|mp4)$',
++                  ).hasMatch(name)) ||
++            !names.add(name.toLowerCase()) ||
++            size < 0 ||
++            !RegExp(r'^[0-9a-f]{64}$').hasMatch(hash)) {
++          throw const BackupException('备份含非法或重复文件条目');
++        }
++        total += size;
++        if (total > maxBytes) throw const BackupException('备份容量超限');
++      }
++      if (total != manifest['payloadBytes'] ||
++          await input.length() != await input.position() + total) {
++        throw const BackupException('备份大小不符或已截断');
++      }
++      for (final value in entries) {
++        cancellation?.check();
++        final entry = value as Map<String, dynamic>;
++        final sink = _DigestSink();
++        final hashing = sha256.startChunkedConversion(sink);
++        RandomAccessFile? output;
++        try {
++          if (extractTo != null) {
++            final target = await extractTo(entry['name'] as String);
++            await target.create(exclusive: true);
++            output = await target.open(mode: FileMode.writeOnly);
++          }
++          var remaining = entry['size'] as int;
++          while (remaining > 0) {
++            cancellation?.check();
++            final chunk = await input.read(
++              remaining > 65536 ? 65536 : remaining,
++            );
++            if (chunk.isEmpty) throw const BackupException('备份已截断');
++            remaining -= chunk.length;
++            hashing.add(chunk);
++            await output?.writeFrom(chunk);
++          }
++          hashing.close();
++          if (sink.value.toString() != entry['sha256']) {
++            throw const BackupException('备份文件哈希不符');
++          }
++          await output?.flush();
++        } finally {
++          await output?.close();
++        }
++      }
++      return manifest;
++    } on BackupException {
++      rethrow;
++    } catch (_) {
++      throw const BackupException('备份无法读取、已损坏或结构无效');
++    } finally {
++      await input.close();
++    }
++  }
++}
++
++class _DigestSink implements Sink<Digest> {
++  Digest? value;
++  @override
++  void add(Digest data) => value = data;
++  @override
++  void close() {}
++}
++
++/// 元数据事务与媒体复制分离，共用导入门禁与 E05 路径读取占用
++class LocalBackupService {
++  LocalBackupService({
++    required this.database,
++    required this.pickerGate,
++    required this.workspaceDirectory,
++  });
++  final Database database;
++  final MediaPickerGate pickerGate;
++  final Future<Directory> Function() workspaceDirectory;
++  final Set<String> _prepared = {};
++
++  /// 交接结束只释放本实例生成的两个准备文件，不扫描媒体或未知历史现场
++  Future<void> discard(BackupArtifact artifact) async {
++    if (!_prepared.remove(artifact.file.path)) return;
++    await _releasePrepared(artifact.file.parent);
++  }
++
++  Future<void> _releasePrepared(Directory operation) async {
++    try {
++      for (final name in ['backup.yxb', 'records.ndjson']) {
++        final file = File(paths.join(operation.path, name));
++        if (await FileSystemEntity.type(file.path, followLinks: false) ==
++            FileSystemEntityType.file) {
++          await file.delete();
++        }
++      }
++      await File(paths.join(operation.path, 'operation.json')).writeAsString(
++        jsonEncode({'kind': 'backup-v1', 'state': 'released'}),
++        flush: true,
++      );
++    } catch (_) {
++      /* 保留已标识现场，下次重新生成，不误删未知文件 */
++    }
++  }
++
++  Future<List<Map<String, Object?>>> candidates() => database.query(
++    'trip',
++    columns: ['id', 'title', 'status'],
++    where: 'deleted_at IS NULL',
++    orderBy: 'started_at DESC, id',
++  );
++
++  Future<BackupArtifact> create(
++    BackupSelection selection, {
++    BackupCancellation? cancellation,
++    void Function(String message)? progress,
++  }) async {
++    if (selection.tripIds.isEmpty) throw const BackupException('请至少选择一个已结束旅程');
++    if (selection.tripIds.length > 500) {
++      throw const BackupException('每批最多选择 500 个旅程');
++    }
++    if (!pickerGate.acquire()) {
++      throw const BackupException('媒体导入、清理或备份正在处理，请稍后重试');
++    }
++    final releases = <void Function()>[];
++    RandomAccessFile? records;
++    Directory? operation;
++    var ready = false;
++    try {
++      for (final suffix in ['image-import', 'video-import']) {
++        for (final ext in ['', '.tmp']) {
++          final path = '${database.path}.$suffix$ext';
++          if (await FileSystemEntity.type(path, followLinks: false) !=
++              FileSystemEntityType.notFound) {
++            throw const BackupException('尚有未结算的媒体导入，请先恢复导入后重试');
++          }
++        }
++      }
++      final root = await workspaceDirectory();
++      await root.create(recursive: true);
++      operation = Directory(paths.join(root.path, newUuidV4()));
++      await operation.create();
++      await File(paths.join(operation.path, 'operation.json')).writeAsString(
++        jsonEncode({'kind': 'backup-v1', 'state': 'preparing'}),
++        flush: true,
++      );
++      final metadata = File(paths.join(operation.path, 'records.ndjson'));
++      records = await metadata.open(mode: FileMode.writeOnly);
++      final files = <String, File>{'records.ndjson': metadata};
++      var recordCount = 0;
++      var excludedCovers = 0;
++      final ids = selection.tripIds.toList()..sort();
++      final marks = List.filled(ids.length, '?').join(',');
++      // 事务只写小块元数据，媒体原件在这里登记占用后于事务外读取
++      await database.transaction((tx) async {
++        final trips = await tx.query(
++          'trip',
++          where: 'id IN ($marks)',
++          whereArgs: ids,
++        );
++        if (trips.length != ids.length ||
++            trips.any(
++              (r) => r['deleted_at'] != null || r['status'] != 'ENDED',
++            )) {
++          throw const BackupException('仅支持未删除的已结束旅程，请刷新选择');
++        }
++        final invalidSegments = await tx.rawQuery(
++          '''SELECT p.id FROM track_point p
++          LEFT JOIN tracking_segment s ON p.segment_id=s.id
++          WHERE p.trip_id IN ($marks) AND p.segment_id IS NOT NULL
++          AND (s.id IS NULL OR s.trip_id<>p.trip_id) LIMIT 1''',
++          ids,
++        );
++        if (invalidSegments.isNotEmpty) {
++          throw const BackupException('轨迹分段关联无效，请先修复记录再备份');
++        }
++        final includedImages = <String>{};
++        for (final table in [
++          'trip',
++          'place_event',
++          'tracking_segment',
++          'track_point',
++          'media',
++          'trip_cover',
++        ]) {
++          var cursor = '';
++          while (true) {
++            cancellation?.check();
++            final key = table == 'trip_cover' ? 'trip_id' : 'id';
++            final tripKey = table == 'trip' ? 'id' : 'trip_id';
++            final rows = await tx.rawQuery(
++              '''SELECT * FROM $table
++              WHERE $tripKey IN ($marks) AND $key > ?
++              ${['place_event', 'media'].contains(table) ? 'AND deleted_at IS NULL' : ''}
++              ORDER BY $key LIMIT 256''',
++              [...ids, cursor],
++            );
++            if (rows.isEmpty) break;
++            for (final original in rows) {
++              cursor = original[key] as String;
++              final row = Map<String, Object?>.from(original);
++              if (table == 'trip') {
++                row['owner_id'] = null;
++                row['sync_state'] = 'LOCAL';
++              }
++              if (table == 'media') {
++                if ((row['media_type'] == 'IMAGE' && !selection.photos) ||
++                    (row['media_type'] == 'VIDEO' && !selection.videos)) {
++                  continue;
++                }
++                final parent = await tx.query(
++                  'place_event',
++                  columns: ['id', 'deleted_at'],
++                  where: 'id = ? AND trip_id = ?',
++                  whereArgs: [row['event_id'], row['trip_id']],
++                );
++                if (parent.isEmpty) {
++                  throw const BackupException('媒体的地点关联无效，未导出');
++                }
++                if (parent.single['deleted_at'] != null) continue;
++                final source = File(row['local_path'] as String);
++                releases.add(MediaFileAccess.use(source.path));
++                final canonical = await source.resolveSymbolicLinks();
++                releases.add(MediaFileAccess.use(canonical));
++                final ext = paths.extension(source.path).toLowerCase();
++                if (![
++                      '.jpg',
++                      '.jpeg',
++                      '.png',
++                      '.webp',
++                      '.gif',
++                      '.mp4',
++                    ].contains(ext) ||
++                    (row['media_type'] == 'VIDEO'
++                        ? ext != '.mp4'
++                        : ext == '.mp4')) {
++                  throw const BackupException('媒体文件类型不支持');
++                }
++                final name =
++                    'media/${files.length.toString().padLeft(6, '0')}$ext';
++                files[name] = source;
++                if (files.length > BackupContainer.maxEntries) {
++                  throw const BackupException('备份文件数量超限');
++                }
++                row['local_path'] = name;
++                row['object_key'] = null;
++                if (row['media_type'] == 'IMAGE') {
++                  includedImages.add(row['id'] as String);
++                }
++              }
++              if (table == 'trip_cover' &&
++                  !includedImages.contains(row['media_id'])) {
++                excludedCovers++;
++                continue;
++              }
++              final line = utf8.encode(
++                '${jsonEncode({'table': table, 'row': row})}\n',
++              );
++              if (line.length > BackupContainer.maxLine) {
++                throw const BackupException('单条记录过大');
++              }
++              await records!.writeFrom(line);
++              recordCount++;
++              if (recordCount > BackupContainer.maxRecords ||
++                  await records.position() > BackupContainer.maxBytes) {
++                throw const BackupException('备份记录容量超限');
++              }
++            }
++          }
++        }
++      });
++      await records.flush();
++      await records.close();
++      records = null;
++      final entries = <Map<String, Object?>>[];
++      var total = 0;
++      for (final entry in files.entries) {
++        cancellation?.check();
++        final size = await entry.value.length();
++        total += size;
++        if (total > BackupContainer.maxBytes) {
++          throw const BackupException('备份容量超限');
++        }
++        progress?.call('正在校验 ${entries.length + 1}/${files.length} 个文件');
++        entries.add({
++          'name': entry.key,
++          'size': size,
++          'sha256': await BackupContainer.hash(
++            entry.value,
++            cancellation: cancellation,
++          ),
++        });
++      }
++      final manifest = <String, dynamic>{
++        'formatVersion': 1,
++        'schemaVersion': 7,
++        'encrypted': false,
++        'createdAt': DateTime.now().toUtc().toIso8601String(),
++        'tripIds': ids,
++        'photos': selection.photos,
++        'videos': selection.videos,
++        'recordCount': recordCount,
++        'payloadBytes': total,
++        'excludedCovers': excludedCovers,
++        'entries': entries,
++      };
++      final header = utf8.encode(jsonEncode(manifest));
++      if (header.length > BackupContainer.maxHeader) {
++        throw const BackupException('备份清单超限');
++      }
++      final file = File(paths.join(operation.path, 'backup.yxb'));
++      final output = await file.open(mode: FileMode.writeOnly);
++      try {
++        await output.writeFrom(
++          utf8.encode('${BackupContainer.magic}\n${sha256.convert(header)}\n'),
++        );
++        await output.writeFrom([...header, 10]);
++        for (final entry in files.entries) {
++          progress?.call('正在打包 ${entry.key}');
++          final expected =
++              entries.firstWhere((e) => e['name'] == entry.key)['size'] as int;
++          var written = 0;
++          await for (final chunk in entry.value.openRead()) {
++            cancellation?.check();
++            written += chunk.length;
++            if (written > expected) {
++              throw const BackupException('源文件在备份时改变，未导出');
++            }
++            await output.writeFrom(chunk);
++          }
++        }
++        await output.flush();
++      } finally {
++        await output.close();
++      }
++      await BackupContainer.read(file, cancellation: cancellation);
++      // 对照快照核对原件大小，生成部分内容不得当完整成功
++      await _verifyMediaSizes(files, entries);
++      await File(paths.join(operation.path, 'operation.json')).writeAsString(
++        jsonEncode({'kind': 'backup-v1', 'state': 'ready'}),
++        flush: true,
++      );
++      final artifact = BackupArtifact(
++        file,
++        manifest,
++        await BackupContainer.hash(file, cancellation: cancellation),
++      );
++      _prepared.add(file.path);
++      ready = true;
++      return artifact;
++    } on BackupException {
++      rethrow;
++    } catch (_) {
++      throw const BackupException('备份失败：素材缺失、不可读取或存储空间不足；未导出');
++    } finally {
++      try {
++        await records?.close();
++        if (!ready && operation != null) await _releasePrepared(operation);
++      } finally {
++        for (final release in releases.reversed) {
++          release();
++        }
++        pickerGate.release();
++      }
++    }
++  }
++
++  // 对快照中的 byte_size 做独立核对，避免将已有截断媒体打包为完整备份
++  Future<void> _verifyMediaSizes(
++    Map<String, File> files,
++    List<Map<String, Object?>> entries,
++  ) async {
++    await for (final line
++        in files['records.ndjson']!
++            .openRead()
++            .transform(utf8.decoder)
++            .transform(const LineSplitter())) {
++      final record = jsonDecode(line) as Map<String, dynamic>;
++      if (record['table'] != 'media') continue;
++      final row = record['row'] as Map<String, dynamic>;
++      if (entries.firstWhere((e) => e['name'] == row['local_path'])['size'] !=
++          row['byte_size']) {
++        throw const BackupException('媒体大小与记录不符，未导出');
++      }
++    }
++  }
++}
++
++/// 只在全新目录中恢复，操作日志先于文件和数据库，失败现场不会被误当完成结果
++class IsolatedBackupRestore {
++  IsolatedBackupRestore({this.factory});
++  final DatabaseFactory? factory;
++  static final Set<String> _active = {};
++
++  Future<AppDatabase> restore(
++    File archive,
++    Directory target, {
++    BackupCancellation? cancellation,
++    Future<void> Function(String stage)? checkpoint,
++  }) async {
++    final key = paths.normalize(paths.absolute(target.path)).toLowerCase();
++    if (!_active.add(key)) throw const BackupException('恢复目标正在使用');
++    AppDatabase? database;
++    var ownsTarget = false;
++    try {
++      await _checkTarget(target);
++      // 在新目录创建前完成容器校验，无效输入不能触碰已有数据
++      final manifest = await BackupContainer.read(
++        archive,
++        cancellation: cancellation,
++      );
++      await target.create();
++      ownsTarget = true;
++      final journal = File(paths.join(target.path, 'restore-operation.json'));
++      await journal.writeAsString(
++        jsonEncode({'kind': 'isolated-restore-v1', 'state': 'preparing'}),
++        flush: true,
++      );
++      final mapped = <String, String>{};
++      await BackupContainer.read(
++        archive,
++        cancellation: cancellation,
++        extractTo: (name) async {
++          if (name == 'records.ndjson') {
++            return File(paths.join(target.path, name));
++          }
++          final ext = paths.extension(name);
++          final directory = Directory(
++            paths.join(
++              target.path,
++              'media',
++              ext == '.mp4' ? 'videos' : 'images',
++            ),
++          );
++          await directory.create(recursive: true);
++          final file = File(paths.join(directory.path, '${newUuidV4()}$ext'));
++          mapped[name] = file.path;
++          return file;
++        },
++      );
++      await checkpoint?.call('files');
++      database = await AppDatabase.open(
++        factory: factory,
++        path: paths.join(target.path, 'yixing.db'),
++      );
++      final db = database.connection;
++      final columns = <String, Set<String>>{};
++      final tables = [
++        'trip',
++        'place_event',
++        'tracking_segment',
++        'track_point',
++        'media',
++        'trip_cover',
++      ];
++      for (final table in tables) {
++        columns[table] = (await db.rawQuery(
++          'PRAGMA table_info($table)',
++        )).map((r) => r['name'] as String).toSet();
++      }
++      var count = 0;
++      final usedFiles = <String>{};
++      var tableOrder = 0;
++      await db.transaction((tx) async {
++        await for (final line in _recordLines(
++          File(paths.join(target.path, 'records.ndjson')),
++        )) {
++          cancellation?.check();
++          final value = jsonDecode(line) as Map<String, dynamic>;
++          final table = value['table'] as String;
++          final row = Map<String, Object?>.from(value['row'] as Map);
++          final order = tables.indexOf(table);
++          if (order < tableOrder ||
++              !columns.containsKey(table) ||
++              row.keys.toSet().difference(columns[table]!).isNotEmpty ||
++              columns[table]!.difference(row.keys.toSet()).isNotEmpty ||
++              row.values.any((v) => v != null && v is! String && v is! num) ||
++              row['deleted_at'] != null) {
++            throw const BackupException('备份含非法业务记录或删除内容');
++          }
++          tableOrder = order;
++          if (table == 'trip' &&
++              (row['status'] != 'ENDED' ||
++                  row['owner_id'] != null ||
++                  row['sync_state'] != 'LOCAL')) {
++            throw const BackupException('备份包含不支持的旅程状态');
++          }
++          if (table == 'media') {
++            final name = row['local_path'] as String;
++            final local = mapped[name];
++            if (local == null ||
++                !usedFiles.add(name) ||
++                row['object_key'] != null ||
++                (row['media_type'] == 'IMAGE'
++                    ? manifest['photos'] != true ||
++                          paths.extension(name) == '.mp4'
++                    : row['media_type'] != 'VIDEO' ||
++                          manifest['videos'] != true ||
++                          paths.extension(name) != '.mp4') ||
++                await File(local).length() != row['byte_size']) {
++              throw const BackupException('媒体映射、选择范围或大小无效');
++            }
++            row['local_path'] = local;
++          }
++          await tx.insert(
++            table,
++            row,
++            conflictAlgorithm: ConflictAlgorithm.abort,
++          );
++          count++;
++          if (count > BackupContainer.maxRecords) {
++            throw const BackupException('备份记录数量超限');
++          }
++        }
++        if (count != manifest['recordCount'] ||
++            usedFiles.length != mapped.length ||
++            (await tx.rawQuery('PRAGMA foreign_key_check')).isNotEmpty ||
++            (await tx.rawQuery(
++              '''SELECT p.id FROM track_point p JOIN tracking_segment s ON s.id=p.segment_id
++              WHERE p.trip_id<>s.trip_id LIMIT 1''',
++            )).isNotEmpty ||
++            (await tx.rawQuery(
++              '''SELECT c.trip_id FROM trip_cover c JOIN media m ON c.media_id=m.id
++              WHERE m.media_type<>'IMAGE' LIMIT 1''',
++            )).isNotEmpty) {
++          throw const BackupException('备份记录数量或实体关联无效');
++        }
++        final actualIds = (await tx.query(
++          'trip',
++          columns: ['id'],
++        )).map((r) => r['id']).toSet();
++        final declaredList = manifest['tripIds'] as List;
++        final declaredIds = declaredList.toSet();
++        if (actualIds.length != declaredIds.length ||
++            declaredList.length != declaredIds.length ||
++            !actualIds.containsAll(declaredIds)) {
++          throw const BackupException('旅程范围与清单不符');
++        }
++        await checkpoint?.call('beforeCommit');
++        cancellation?.check();
++      });
++      await checkpoint?.call('committed');
++      await journal.writeAsString(
++        jsonEncode({'kind': 'isolated-restore-v1', 'state': 'complete'}),
++        flush: true,
++      );
++      return database;
++    } catch (error) {
++      await database?.close();
++      if (ownsTarget) {
++        try {
++          await File(
++            paths.join(target.path, 'restore-operation.json'),
++          ).writeAsString(
++            jsonEncode({
++              'kind': 'isolated-restore-v1',
++              'state': 'failed',
++              'retry': 'use-new-directory',
++            }),
++            flush: true,
++          );
++        } catch (_) {
++          /* 日志写失败时保留 preparing 现场，不删除恢复依据 */
++        }
++      }
++      if (error is BackupException) rethrow;
++      throw const BackupException('隔离恢复失败：记录损坏、ID 冲突或写入失败；请保留现场并用新目录重试');
++    } finally {
++      _active.remove(key);
++    }
++  }
++
++  Future<void> _checkTarget(Directory target) async {
++    if (!paths.isAbsolute(target.path) ||
++        paths.normalize(target.path) != target.path ||
++        await FileSystemEntity.type(target.path, followLinks: false) !=
++            FileSystemEntityType.notFound ||
++        !await target.parent.exists()) {
++      throw const BackupException('恢复只允许不存在的新目录，不能覆盖或重复恢复');
++    }
++    var current = target.parent.path;
++    while (true) {
++      if (await FileSystemEntity.type(current, followLinks: false) !=
++              FileSystemEntityType.directory ||
++          !paths.equals(
++            await Directory(current).resolveSymbolicLinks(),
++            current,
++          )) {
++        throw const BackupException('恢复目标不能含链接或联接');
++      }
++      final parent = paths.dirname(current);
++      if (parent == current) break;
++      current = parent;
++    }
++  }
++
++  /// 字节限额先于 UTF-8 解码，超长单行不能让 LineSplitter 无限分配
++  Stream<String> _recordLines(File file) async* {
++    var pending = <int>[];
++    await for (final chunk in file.openRead()) {
++      for (final byte in chunk) {
++        if (byte == 10) {
++          yield utf8.decode(pending);
++          pending = <int>[];
++        } else {
++          if (pending.length >= BackupContainer.maxLine) {
++            throw const BackupException('单条记录超限');
++          }
++          pending.add(byte);
++        }
++      }
++    }
++    if (pending.isNotEmpty) throw const BackupException('元数据行已截断');
++  }
++}
+--- 开工/app/lib/features/backup/presentation/backup_page.dart
++++ 交付/app/lib/features/backup/presentation/backup_page.dart
+@@ -0,0 +1,179 @@
++import 'package:flutter/material.dart';
++
++import '../data/backup_saver.dart';
++import '../data/local_backup_service.dart';
++
++class BackupPage extends StatefulWidget {
++  const BackupPage({required this.service, required this.saver, super.key});
++  final LocalBackupService service;
++  final BackupSaver saver;
++  @override
++  State<BackupPage> createState() => _BackupPageState();
++}
++
++class _BackupPageState extends State<BackupPage> {
++  List<Map<String, Object?>>? _trips;
++  final _selected = <String>{};
++  bool _photos = false, _videos = false, _busy = false, _saving = false;
++  String _destination = '', _notice = '';
++  BackupCancellation? _cancel;
++
++  @override
++  void initState() {
++    super.initState();
++    _load();
++  }
++
++  Future<void> _load() async {
++    try {
++      final trips = await widget.service.candidates();
++      final destination = await widget.saver.destination();
++      if (!mounted) return;
++      setState(() {
++        _trips = trips;
++        _destination = destination;
++      });
++    } catch (_) {
++      if (mounted) setState(() => _notice = '暂时无法读取备份范围或保存位置，请返回后重试');
++    }
++  }
++
++  Future<void> _export() async {
++    if (_busy) return;
++    final cancel = BackupCancellation();
++    BackupArtifact? prepared;
++    setState(() {
++      _busy = true;
++      _cancel = cancel;
++      _notice = '正在准备一致快照';
++    });
++    try {
++      final artifact = await widget.service.create(
++        BackupSelection(Set.of(_selected), photos: _photos, videos: _videos),
++        cancellation: cancel,
++        progress: (message) {
++          if (mounted) setState(() => _notice = message);
++        },
++      );
++      prepared = artifact;
++      cancel.check();
++      if (!mounted) return;
++      final size = await artifact.file.length();
++      if (!mounted) return;
++      setState(() {
++        _saving = true;
++        _notice = '备份已校验，实际容量 ${_size(size)}，正在保存';
++      });
++      final location = await widget.saver.save(artifact);
++      if (!mounted) return;
++      final omitted = artifact.manifest['excludedCovers'] as int;
++      setState(
++        () => _notice = location == null
++            ? '已取消保存，未导出备份'
++            : '已导出并校验\n${_size(size)}\n保存位置：$location\n'
++                  '${_photos ? '包含照片' : '不含照片'}，${_videos ? '包含视频' : '不含视频'}'
++                  '${omitted > 0 ? '\n$omitted 项封面关联因未选素材或已失效而未包含' : ''}',
++      );
++    } on BackupException catch (error) {
++      if (mounted) setState(() => _notice = error.message);
++    } catch (_) {
++      if (mounted) setState(() => _notice = '系统保存未完成，未导出；目标位置可能留有不完整文件，请检查后重试');
++    } finally {
++      if (prepared != null) await widget.service.discard(prepared);
++      if (mounted) {
++        setState(() {
++          _busy = false;
++          _saving = false;
++          _cancel = null;
++        });
++      }
++    }
++  }
++
++  String _size(int bytes) =>
++      '${(bytes / 1048576).toStringAsFixed(2)} MiB（$bytes 字节）';
++
++  @override
++  void dispose() {
++    _cancel?.cancelled = true;
++    super.dispose();
++  }
++
++  @override
++  Widget build(BuildContext context) => PopScope(
++    canPop: !_busy,
++    child: Scaffold(
++      appBar: AppBar(title: const Text('本地备份')),
++      body: SafeArea(
++        child: ListView(
++          padding: const EdgeInsets.all(20),
++          children: [
++            const Text('选择已结束旅程。正在记录或暂停的旅程请先结束，再返回本页'),
++            const SizedBox(height: 12),
++            if (_trips == null && _notice.isEmpty)
++              const LinearProgressIndicator(),
++            if (_trips?.isEmpty ?? false) const Text('没有可备份的旅程'),
++            for (final trip in _trips ?? <Map<String, Object?>>[])
++              CheckboxListTile(
++                contentPadding: EdgeInsets.zero,
++                title: Text(trip['title'] as String),
++                subtitle: Text(trip['status'] == 'ENDED' ? '已结束' : '未结束，暂不可备份'),
++                value: _selected.contains(trip['id']),
++                onChanged: _busy || trip['status'] != 'ENDED'
++                    ? null
++                    : (value) => setState(() {
++                        if (value == true) {
++                          _selected.add(trip['id'] as String);
++                        } else {
++                          _selected.remove(trip['id']);
++                        }
++                      }),
++              ),
++            SwitchListTile(
++              contentPadding: EdgeInsets.zero,
++              title: const Text('包含照片原件'),
++              value: _photos,
++              onChanged: _busy
++                  ? null
++                  : (value) => setState(() => _photos = value),
++            ),
++            SwitchListTile(
++              contentPadding: EdgeInsets.zero,
++              title: const Text('包含视频原件'),
++              value: _videos,
++              onChanged: _busy
++                  ? null
++                  : (value) => setState(() => _videos = value),
++            ),
++            const Text(
++              '总会包含选中旅程的文字、地点、轨迹与分段、时间、城市标签和所选媒体的排序。未选媒体及其封面关联不包含；已删除内容、缓存和采集运行状态不包含',
++            ),
++            const SizedBox(height: 12),
++            const Text(
++              '备份未加密，可能包含私人文字、精确位置、照片和视频，请妥善保存。容量以生成后实际字节数为准，本机需容纳准备文件及保存副本，最大 20 GiB',
++            ),
++            const SizedBox(height: 12),
++            Text('输出位置：$_destination'),
++            const SizedBox(height: 12),
++            if (_busy) const LinearProgressIndicator(),
++            SelectableText(_notice, key: const Key('backup-notice')),
++            const SizedBox(height: 12),
++            FilledButton(
++              onPressed: _busy || _selected.isEmpty ? null : _export,
++              child: Text(_busy ? '正在处理' : '生成并保存备份'),
++            ),
++            if (_busy && !_saving)
++              TextButton(
++                onPressed: () => setState(() {
++                  _cancel?.cancelled = true;
++                  _notice = '正在取消，等待当前文件读取结束';
++                }),
++                child: const Text('取消备份'),
++              ),
++            if (_saving) const Text('正在写入并校验保存文件；如弹出系统保存窗口，可在窗口中取消。请勿关闭应用'),
++          ],
++        ),
++      ),
++    ),
++  );
++}
+--- 开工/app/lib/features/profile/presentation/local_record_page.dart
++++ 交付/app/lib/features/profile/presentation/local_record_page.dart
+@@ -7,7 +7,14 @@
+ import '../domain/local_record_summary.dart';
+ 
+ class LocalRecordPage extends StatefulWidget {
+-  const LocalRecordPage({required this.repository, this.cleanup, super.key});
++  const LocalRecordPage({
++    required this.repository,
++    this.cleanup,
++    this.backupAvailable = false,
++    super.key,
++  });
++
++  final bool backupAvailable;
+ 
+   final LocalMediaCleanup? cleanup;
+ 
+@@ -151,6 +158,12 @@
+           icon: const Icon(Icons.route_outlined),
+           label: const Text('查看旅程'),
+         ),
++        if (widget.backupAvailable)
++          OutlinedButton.icon(
++            onPressed: () => context.push('/backup'),
++            icon: const Icon(Icons.save_alt),
++            label: const Text('本地备份'),
++          ),
+       ],
+     );
+   }
+--- 开工/app/lib/main.dart
++++ 交付/app/lib/main.dart
+@@ -1,5 +1,9 @@
+ import 'dart:async';
++import 'dart:io';
+ import 'package:flutter/material.dart';
++import 'package:path/path.dart' as paths;
++import 'package:path_provider/path_provider.dart';
++import 'features/backup/data/local_backup_service.dart';
+ import 'features/media/data/local_media_cleanup.dart';
+ 
+ import 'app.dart';
+@@ -64,6 +68,18 @@
+     );
+     runApp(
+       YixingApp(
++        backupService: Platform.isIOS
++            ? null
++            : LocalBackupService(
++                database: database.connection,
++                pickerGate: pickerGate,
++                workspaceDirectory: () async => Directory(
++                  paths.join(
++                    (await getApplicationSupportDirectory()).path,
++                    'backup-operations',
++                  ),
++                ),
++              ),
+         hasSeenOnboarding: hasSeenOnboarding,
+         onOnboardingComplete: onboarding.markSeen,
+         repository: TripRepository(database.connection, cleanup: cleanup),
+--- 开工/app/test/e06_backup_test.dart
++++ 交付/app/test/e06_backup_test.dart
+@@ -0,0 +1,710 @@
++// E06 所有数据、自制照片/视频和故障仅在临时隔离目录中使用
++import 'dart:convert';
++import 'dart:io';
++
++import 'package:crypto/crypto.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:path/path.dart' as p;
++import 'package:sqflite/sqflite.dart' show Sqflite;
++import 'package:sqflite_common_ffi/sqflite_ffi.dart';
++import 'package:yixing_app/core/storage/app_database.dart';
++import 'package:yixing_app/features/backup/data/backup_saver.dart';
++import 'package:yixing_app/features/backup/data/local_backup_service.dart';
++import 'package:yixing_app/features/journeys/data/place_event_repository.dart';
++import 'package:yixing_app/features/journeys/data/trip_repository.dart';
++import 'package:yixing_app/features/media/data/local_media_cleanup.dart';
++import 'package:yixing_app/features/media/data/media_file_access.dart';
++import 'package:yixing_app/features/media/data/media_picker_gate.dart';
++import 'package:yixing_app/features/media/data/media_repository.dart';
++import 'package:yixing_app/features/tracking/data/tracking_repository.dart';
++
++import 'support/e02_fixture.dart';
++
++const photoId = '00000000-0000-4000-8000-000000000061';
++const videoId = '00000000-0000-4000-8000-000000000062';
++
++class E06Fixture {
++  late E02Fixture source;
++  final gate = MediaPickerGate();
++  late File photo, video;
++  AppDatabase get db => source.database;
++  Directory get root => source.root;
++  LocalBackupService get service => LocalBackupService(
++    database: db.connection,
++    pickerGate: gate,
++    workspaceDirectory: () async => Directory(p.join(root.path, 'operations')),
++  );
++  IsolatedBackupRestore get restorer =>
++      IsolatedBackupRestore(factory: databaseFactoryFfiNoIsolate);
++  Directory target(String name) => Directory(p.join(root.path, name));
++  Future<void> open() async {
++    source = await E02Fixture.open();
++    await source.add(photoId);
++    photo = File(p.join(root.path, 'media', 'images', '$photoId.png'));
++    await photo.parent.create(recursive: true);
++    await source.source.copy(photo.path);
++    await db.connection.update(
++      'media',
++      {'local_path': photo.path, 'sort_order': 7, 'captured_at': 12345},
++      where: 'id = ?',
++      whereArgs: [photoId],
++    );
++    video = File(p.join(root.path, 'media', 'videos', '$videoId.mp4'));
++    await video.parent.create(recursive: true);
++    await File(
++      '../docs/qa/E03/fixtures/self-made-landscape.mp4',
++    ).copy(video.path);
++    await db.connection.insert('media', {
++      'id': videoId,
++      'trip_id': 'trip-a',
++      'event_id': 'event-0',
++      'media_type': 'VIDEO',
++      'local_path': video.path,
++      'byte_size': await video.length(),
++      'content_type': 'video/mp4',
++      'updated_at': 1000,
++      'sort_order': 3,
++      'duration_ms': 2000,
++      'video_width': 320,
++      'video_height': 180,
++      'video_rotation': 0,
++      'video_codec': 'h264',
++    });
++    await db.connection.insert('trip_cover', {
++      'trip_id': 'trip-a',
++      'media_id': photoId,
++    });
++    await db.connection.update(
++      'trip',
++      {'city_name': '隔离测试城'},
++      where: 'id = ?',
++      whereArgs: ['trip-a'],
++    );
++    await db.connection.insert('tracking_segment', {
++      'id': 'segment-test',
++      'trip_id': 'trip-a',
++      'started_at': 100,
++      'ended_at': 300,
++      'end_reason': 'ENDED',
++    });
++    await db.connection.insert('track_point', {
++      'id': 'point-test',
++      'trip_id': 'trip-a',
++      'recorded_at': 200,
++      'latitude': 0.01,
++      'longitude': 0.02,
++      'accuracy_meters': 3,
++      'segment_id': 'segment-test',
++    });
++    await db.connection.insert('tracking_session', {
++      'trip_id': 'trip-a',
++      'enabled': 1,
++      'state': 'RECORDING',
++      'current_segment_id': 'segment-test',
++      'updated_at': 200,
++    });
++  }
++
++  Future<BackupArtifact> create({bool photos = true, bool videos = true}) =>
++      service.create(
++        BackupSelection({'trip-a'}, photos: photos, videos: videos),
++      );
++  Future<void> close() => source.dispose();
++}
++
++/// 只用于构造恶意测试包，重算清单哈希避免仅测试外层校验
++Future<File> rewrite(
++  File source,
++  File target, {
++  void Function(Map<String, dynamic>)? headerChange,
++  String Function(String)? recordChange,
++}) async {
++  final bytes = await source.readAsBytes();
++  var cursor = 0;
++  List<int> line() {
++    final end = bytes.indexOf(10, cursor);
++    final result = bytes.sublist(cursor, end);
++    cursor = end + 1;
++    return result;
++  }
++
++  line();
++  line();
++  final manifest = jsonDecode(utf8.decode(line())) as Map<String, dynamic>;
++  List<int> payload = bytes.sublist(cursor);
++  if (recordChange != null) {
++    final entries = manifest['entries'] as List;
++    final first = entries.first as Map;
++    final size = first['size'] as int;
++    final metadata = utf8.encode(
++      recordChange(utf8.decode(payload.sublist(0, size))),
++    );
++    payload = [...metadata, ...payload.sublist(size)];
++    manifest['payloadBytes'] =
++        (manifest['payloadBytes'] as int) + metadata.length - size;
++    first['size'] = metadata.length;
++    first['sha256'] = sha256.convert(metadata).toString();
++  }
++  headerChange?.call(manifest);
++  final header = utf8.encode(jsonEncode(manifest));
++  return target.writeAsBytes([
++    ...utf8.encode('${BackupContainer.magic}\n${sha256.convert(header)}\n'),
++    ...header,
++    10,
++    ...payload,
++  ]);
++}
++
++void main() {
++  TestWidgetsFlutterBinding.ensureInitialized();
++  setUpAll(sqfliteFfiInit);
++  late E06Fixture f;
++  setUp(() async {
++    f = E06Fixture();
++    await f.open();
++  });
++  tearDown(() => f.close());
++
++  test('照片视频完整闭环：实际取得产物、新库回读与实体字段/哈希逐项一致', () async {
++    final artifact = await f.create();
++    final path = await saveBackupToDirectory(artifact, f.root);
++    expect(path, isNot(artifact.file.path));
++    expect(await BackupContainer.hash(File(path)), artifact.sha256Hex);
++    final restored = await f.restorer.restore(File(path), f.target('restored'));
++    try {
++      for (final table in [
++        'trip',
++        'place_event',
++        'tracking_segment',
++        'track_point',
++        'media',
++        'trip_cover',
++      ]) {
++        final key = table == 'trip' ? 'id' : 'trip_id';
++        final original = await f.db.connection.query(
++          table,
++          where: '$key = ?',
++          whereArgs: ['trip-a'],
++        );
++        final actual = await restored.connection.query(table);
++        expect(actual.length, original.length, reason: table);
++        for (var i = 0; i < actual.length; i++) {
++          final expected = Map<String, Object?>.from(original[i]);
++          final row = Map<String, Object?>.from(actual[i]);
++          if (table == 'media') {
++            expect(
++              p.isWithin(
++                f.target('restored').path,
++                row['local_path'] as String,
++              ),
++              true,
++            );
++            expect(
++              await BackupContainer.hash(File(row['local_path'] as String)),
++              await BackupContainer.hash(
++                File(expected['local_path'] as String),
++              ),
++            );
++            expected.remove('local_path');
++            row.remove('local_path');
++          }
++          expect(row, expected, reason: table);
++        }
++      }
++      final trips = await TripRepository(restored.connection).listEnded();
++      expect(trips.single.cityName, '隔离测试城');
++      expect(trips.single.timeZone, 'Asia/Shanghai');
++      final events = PlaceEventRepository(restored.connection);
++      final dates = await events.listDates('trip-a');
++      expect(dates.length, 2);
++      expect(
++        (await events.listByDate('trip-a', dates.first)).items,
++        isNotEmpty,
++      );
++      final media = MediaRepository(restored.connection);
++      expect((await media.listImages('trip-a', 'event-0')).single.sortOrder, 7);
++      expect((await media.listVideos('trip-a', 'event-0')).single.sortOrder, 3);
++      final summary = await TrackingRepository(
++        restored.connection,
++        restored.path,
++      ).summary('trip-a');
++      expect(summary.count, 1);
++      expect(summary.segments, 1);
++      expect(summary.enabled, false);
++      expect(summary.running, false);
++      expect(await restored.connection.query('tracking_session'), isEmpty);
++      expect(
++        jsonDecode(
++          await File(
++            p.join(f.target('restored').path, 'restore-operation.json'),
++          ).readAsString(),
++        )['state'],
++        'complete',
++      );
++      final out = Platform.environment['E06_ARTIFACT_DIR'];
++      if (out != null) {
++        await Directory(out).create(recursive: true);
++        await File(path).copy(p.join(out, 'synthetic-roundtrip.yxb'));
++        await File(p.join(out, 'roundtrip.json')).writeAsString(
++          jsonEncode({
++            'synthetic': true,
++            'sha256': artifact.sha256Hex,
++            'bytes': await File(path).length(),
++            'tables': 6,
++            'repositories': 4,
++            'runtimeRestored': false,
++          }),
++        );
++      }
++    } finally {
++      await restored.close();
++    }
++  });
++
++  for (final selection in [(false, false), (true, false), (false, true)]) {
++    test('媒体选择 ${selection.$1}/${selection.$2} 与恢复范围一致', () async {
++      final artifact = await f.create(
++        photos: selection.$1,
++        videos: selection.$2,
++      );
++      final db = await f.restorer.restore(artifact.file, f.target('selected'));
++      try {
++        final rows = await db.connection.query('media');
++        expect(
++          rows.where((r) => r['media_type'] == 'IMAGE').length,
++          selection.$1 ? 1 : 0,
++        );
++        expect(
++          rows.where((r) => r['media_type'] == 'VIDEO').length,
++          selection.$2 ? 1 : 0,
++        );
++        expect(
++          (await db.connection.query('trip_cover')).length,
++          selection.$1 ? 1 : 0,
++        );
++      } finally {
++        await db.close();
++      }
++    });
++  }
++  test('空选择、空数据和未结束旅程明确拒绝', () async {
++    await expectLater(
++      f.service.create(const BackupSelection({})),
++      throwsA(isA<BackupException>()),
++    );
++    await f.db.connection.update(
++      'trip',
++      {'status': 'ACTIVE'},
++      where: 'id = ?',
++      whereArgs: ['trip-a'],
++    );
++    await expectLater(f.create(), throwsA(isA<BackupException>()));
++    await f.db.connection.update('trip', {'deleted_at': 1000});
++    expect(await f.service.candidates(), isEmpty);
++    await expectLater(f.create(), throwsA(isA<BackupException>()));
++  });
++  test('未选缺失媒体不访问，选中缺失/目录原件和记录大小不符均失败', () async {
++    await f.photo.delete();
++    await f.create(photos: false, videos: false);
++    await expectLater(f.create(), throwsA(isA<BackupException>()));
++    await Directory(f.photo.path).create();
++    await expectLater(f.create(), throwsA(isA<BackupException>()));
++    await Directory(f.photo.path).delete();
++    await f.photo.writeAsBytes([1]);
++    await expectLater(f.create(), throwsA(isA<BackupException>()));
++    expect(f.gate.busy, false);
++  });
++  test('取消、写入失败和保存失败不返回产物，可重试', () async {
++    final cancel = BackupCancellation();
++    await expectLater(
++      f.service.create(
++        BackupSelection({'trip-a'}),
++        cancellation: cancel,
++        progress: (_) => cancel.cancelled = true,
++      ),
++      throwsA(isA<BackupException>()),
++    );
++    final blocker = await File(
++      p.join(f.root.path, 'blocked'),
++    ).writeAsString('测试阻塞目录');
++    final broken = LocalBackupService(
++      database: f.db.connection,
++      pickerGate: f.gate,
++      workspaceDirectory: () async => Directory(blocker.path),
++    );
++    await expectLater(
++      broken.create(BackupSelection({'trip-a'})),
++      throwsA(isA<BackupException>()),
++    );
++    final artifact = await f.create();
++    await expectLater(
++      saveBackupToDirectory(artifact, f.target('missing')),
++      throwsA(isA<BackupException>()),
++    );
++    expect(f.gate.busy, false);
++    await f.create();
++  });
++  test('导入日志含 tmp、占用门禁均阻止快照，不将未提交副本打包', () async {
++    for (final suffix in [
++      'image-import',
++      'image-import.tmp',
++      'video-import',
++      'video-import.tmp',
++    ]) {
++      final log = await File(
++        '${f.db.path}.$suffix',
++      ).writeAsString('故障注入：未结算日志');
++      await expectLater(f.create(), throwsA(isA<BackupException>()));
++      await log.delete();
++    }
++    f.gate.acquire();
++    await expectLater(f.create(), throwsA(isA<BackupException>()));
++    f.gate.release();
++  });
++  test('与预览占用、删除和 E05 清理并发，文件保留且快照不混入新修改', () async {
++    final use = MediaFileAccess.use(f.photo.path);
++    Future<void>? deleting;
++    var checked = false;
++    final cleanup = LocalMediaCleanup(
++      database: f.db.connection,
++      databasePath: f.db.path,
++      pickerGate: f.gate,
++      supportDirectory: () async => f.root,
++      cacheDirectory: () async => f.target('cache'),
++    );
++    final artifact = await f.service.create(
++      BackupSelection({'trip-a'}, photos: true),
++      progress: (_) {
++        if (checked) return;
++        checked = true;
++        expect(MediaFileAccess.reserve([f.photo.path]), isNull);
++        deleting = () async {
++          await f.db.connection.update(
++            'place_event',
++            {'deleted_at': 1000},
++            where: 'id = ?',
++            whereArgs: ['event-0'],
++          );
++          expect((await cleanup.run()).pending, greaterThan(0));
++          expect(await f.photo.exists(), true);
++        }();
++      },
++    );
++    await deleting;
++    use();
++    final restored = await f.restorer.restore(
++      artifact.file,
++      f.target('concurrent'),
++    );
++    expect((await restored.connection.query('media')).length, 1);
++    expect(
++      (await restored.connection.query(
++        'place_event',
++        where: 'id = ?',
++        whereArgs: ['event-0'],
++      )).single['deleted_at'],
++      isNull,
++    );
++    await restored.close();
++    expect((await cleanup.run()).pending, 0);
++    expect(await f.photo.exists(), false);
++  });
++  test('删除内容和失效封面不复活，旧运行会话不进入包', () async {
++    await f.db.connection.update(
++      'place_event',
++      {'deleted_at': 1000},
++      where: 'id = ?',
++      whereArgs: ['event-0'],
++    );
++    final artifact = await f.create();
++    expect(artifact.manifest['excludedCovers'], 1);
++    final db = await f.restorer.restore(artifact.file, f.target('deleted'));
++    expect(await db.connection.query('media'), isEmpty);
++    expect(await db.connection.query('trip_cover'), isEmpty);
++    expect(await db.connection.query('tracking_session'), isEmpty);
++    expect((await db.connection.query('place_event')).single['id'], 'event-1');
++    await db.close();
++  });
++
++  test('无效视频封面排除并告知，跨旅程分段拒绝导出', () async {
++    await f.db.connection.update('trip_cover', {'media_id': videoId});
++    final artifact = await f.create();
++    expect(artifact.manifest['excludedCovers'], 1);
++    final restored = await f.restorer.restore(
++      artifact.file,
++      f.target('video-cover'),
++    );
++    expect(await restored.connection.query('trip_cover'), isEmpty);
++    await restored.close();
++    await f.db.connection.update('tracking_segment', {'trip_id': 'trip-b'});
++    await expectLater(f.create(), throwsA(isA<BackupException>()));
++  });
++  test('准备文件在交接后释放，用户保存产物和未知文件保留', () async {
++    final service = f.service;
++    final artifact = await service.create(
++      BackupSelection({'trip-a'}, photos: true),
++    );
++    final saved = await saveBackupToDirectory(artifact, f.root);
++    final unknown = await File(
++      p.join(artifact.file.parent.path, 'unknown.txt'),
++    ).writeAsString('隔离未知文件');
++    await service.discard(artifact);
++    expect(await artifact.file.exists(), false);
++    expect(await unknown.exists(), true);
++    expect(await File(saved).exists(), true);
++    await service.discard(artifact);
++    expect(await f.photo.exists(), true);
++  });
++
++  final invalidHeaders = <String, void Function(Map<String, dynamic>)>{
++    '未知版本': (m) => m['formatVersion'] = 99,
++    '路径越界': (m) => (m['entries'] as List)[1]['name'] = '../outside.png',
++    '绝对路径': (m) => (m['entries'] as List)[1]['name'] = 'C:/outside.png',
++    '重复条目': (m) =>
++        (m['entries'] as List)[2]['name'] = (m['entries'] as List)[1]['name'],
++    '哈希不符': (m) => (m['entries'] as List)[1]['sha256'] = '0' * 64,
++    '容量超限': (m) =>
++        (m['entries'] as List)[1]['size'] = BackupContainer.maxBytes + 1,
++    '条目超限': (m) =>
++        m['entries'] = List.filled(10001, (m['entries'] as List).first),
++    '记录超限': (m) => m['recordCount'] = 1000001,
++    '负数大小': (m) => (m['entries'] as List)[0]['size'] = -1,
++  };
++  for (final entry in invalidHeaders.entries) {
++    test('不可信输入：${entry.key} 不污染目标或原数据', () async {
++      final artifact = await f.create();
++      final bad = await rewrite(
++        artifact.file,
++        File(p.join(f.root.path, 'bad.yxb')),
++        headerChange: entry.value,
++      );
++      await expectLater(
++        f.restorer.restore(bad, f.target('invalid')),
++        throwsA(isA<BackupException>()),
++      );
++      expect(await f.target('invalid').exists(), false);
++      expect(await f.photo.exists(), true);
++      expect((await f.db.connection.query('trip')).length, 2);
++    });
++  }
++  test('损坏清单、截断、尾部垃圾和未知容器均拒绝', () async {
++    final artifact = await f.create();
++    final bytes = await artifact.file.readAsBytes();
++    for (final badBytes in [
++      bytes.sublist(0, bytes.length - 1),
++      [...bytes, 0],
++      [...bytes]..[20] ^= 1,
++      utf8.encode('YIXING_BACKUP_99\n'),
++    ]) {
++      final file = await File(
++        p.join(f.root.path, 'corrupt.yxb'),
++      ).writeAsBytes(badBytes);
++      await expectLater(
++        BackupContainer.read(file),
++        throwsA(isA<BackupException>()),
++      );
++    }
++  });
++  for (final kind in [
++    'duplicate-id',
++    'cross-trip',
++    'runtime-table',
++    'absolute-media',
++    'deleted-row',
++  ]) {
++    test('业务输入 $kind 通过外层哈希仍不可提交', () async {
++      final artifact = await f.create();
++      final bad = await rewrite(
++        artifact.file,
++        File(p.join(f.root.path, 'bad.yxb')),
++        recordChange: (text) {
++          final rows = const LineSplitter()
++              .convert(text)
++              .map((l) => jsonDecode(l) as Map<String, dynamic>)
++              .toList();
++          final photo =
++              rows.firstWhere((r) => r['table'] == 'media')['row'] as Map;
++          switch (kind) {
++            case 'duplicate-id':
++              rows.insert(1, rows.first);
++              break;
++            case 'cross-trip':
++              photo['trip_id'] = 'trip-b';
++              break;
++            case 'runtime-table':
++              rows.add({
++                'table': 'tracking_session',
++                'row': <String, Object?>{},
++              });
++              break;
++            case 'absolute-media':
++              photo['local_path'] = f.photo.path;
++              break;
++            case 'deleted-row':
++              photo['deleted_at'] = 999;
++              break;
++          }
++          return '${rows.map(jsonEncode).join('\n')}\n';
++        },
++      );
++      await expectLater(
++        f.restorer.restore(bad, f.target('bad-business')),
++        throwsA(isA<BackupException>()),
++      );
++      expect(await f.photo.exists(), true);
++      final dbFile = File(p.join(f.target('bad-business').path, 'yixing.db'));
++      if (await dbFile.exists()) {
++        final db = await AppDatabase.open(
++          factory: databaseFactoryFfiNoIsolate,
++          path: dbFile.path,
++        );
++        expect(await db.connection.query('trip'), isEmpty);
++        await db.close();
++      }
++    });
++  }
++  test('恢复中断各阶段有日志，重启新目录重试；重复恢复不覆盖既有文件', () async {
++    final artifact = await f.create();
++    for (final stage in ['files', 'beforeCommit', 'committed']) {
++      final target = f.target('fail-$stage');
++      await expectLater(
++        f.restorer.restore(
++          artifact.file,
++          target,
++          checkpoint: (s) async {
++            if (s == stage) throw const FileSystemException('隔离注入：写入失败/进程中断');
++          },
++        ),
++        throwsA(isA<BackupException>()),
++      );
++      expect(
++        jsonDecode(
++          await File(
++            p.join(target.path, 'restore-operation.json'),
++          ).readAsString(),
++        )['state'],
++        'failed',
++      );
++      await expectLater(
++        f.restorer.restore(artifact.file, target),
++        throwsA(isA<BackupException>()),
++      );
++    }
++    final target = f.target('retry-new');
++    final db = await IsolatedBackupRestore(
++      factory: databaseFactoryFfiNoIsolate,
++    ).restore(artifact.file, target);
++    await db.close();
++    final sentinel = await File(
++      p.join(target.path, 'shared.txt'),
++    ).writeAsString('测试共享文件保持');
++    await expectLater(
++      f.restorer.restore(artifact.file, target),
++      throwsA(isA<BackupException>()),
++    );
++    expect(await sentinel.readAsString(), '测试共享文件保持');
++    expect(await f.photo.exists(), true);
++  });
++  test('链接/联接恢复目标拒绝且不写外部目录', () async {
++    final artifact = await f.create();
++    final link = Link(p.join(f.root.path, 'link'));
++    try {
++      await link.create(f.root.path);
++    } on FileSystemException {
++      // Windows 无链接权限时使用 junction，目标仍为本次隔离目录
++      final result = await Process.run('cmd', [
++        '/c',
++        'mklink',
++        '/J',
++        link.path,
++        f.root.path,
++      ]);
++      expect(result.exitCode, 0);
++    }
++    try {
++      await expectLater(
++        f.restorer.restore(
++          artifact.file,
++          Directory(p.join(link.path, 'escaped')),
++        ),
++        throwsA(isA<BackupException>()),
++      );
++      expect(await f.target('escaped').exists(), false);
++    } finally {
++      await link.delete();
++    }
++  });
++  test(
++    '规模：12000 轨迹点与 16 MiB 自制视频，分批/流式恢复',
++    () async {
++      final batch = f.db.connection.batch();
++      for (var i = 0; i < 12000; i++) {
++        batch.insert('track_point', {
++          'id': 'scale-${i.toString().padLeft(6, '0')}',
++          'trip_id': 'trip-a',
++          'recorded_at': 1000 + i,
++          'latitude': 0.01,
++          'longitude': 0.02,
++          'accuracy_meters': 3,
++          'segment_id': 'segment-test',
++        });
++      }
++      await batch.commit(noResult: true);
++      final output = await f.video.open(mode: FileMode.writeOnly);
++      for (var i = 0; i < 256; i++) {
++        await output.writeFrom(List.filled(65536, i));
++      }
++      await output.close();
++      await f.db.connection.update(
++        'media',
++        {'byte_size': await f.video.length()},
++        where: 'id = ?',
++        whereArgs: [videoId],
++      );
++      final watch = Stopwatch()..start();
++      final before = ProcessInfo.currentRss;
++      final artifact = await f.create();
++      final db = await f.restorer.restore(artifact.file, f.target('scale'));
++      expect(
++        Sqflite.firstIntValue(
++          await db.connection.rawQuery('SELECT COUNT(*) FROM track_point'),
++        ),
++        12001,
++      );
++      expect(
++        await BackupContainer.hash(
++          File(
++            (await db.connection.query(
++                  'media',
++                  where: 'id = ?',
++                  whereArgs: [videoId],
++                )).single['local_path']
++                as String,
++          ),
++        ),
++        await BackupContainer.hash(f.video),
++      );
++      await db.close();
++      final metrics = {
++        'synthetic': true,
++        'trackPoints': 12001,
++        'videoBytes': 16777216,
++        'elapsedMs': watch.elapsedMilliseconds,
++        'rssBefore': before,
++        'rssAfter': ProcessInfo.currentRss,
++        'processPeakRss': ProcessInfo.maxRss,
++        'artifactBytes': await artifact.file.length(),
++      };
++      // 仅记录规模观测，不宣称独占内存峰值或移动端性能
++      // ignore: avoid_print
++      print('E06_SCALE ${jsonEncode(metrics)}');
++      final out = Platform.environment['E06_ARTIFACT_DIR'];
++      if (out != null) {
++        await File(
++          p.join(out, 'scale.json'),
++        ).writeAsString(jsonEncode(metrics));
++      }
++    },
++    timeout: const Timeout(Duration(minutes: 3)),
++  );
++}

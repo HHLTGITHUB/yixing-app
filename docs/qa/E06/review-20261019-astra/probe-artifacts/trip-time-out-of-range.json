@@ -1,0 +1,6 @@
+{
+  "restoreReturned": true,
+  "rejection": null,
+  "journalState": "complete",
+  "repositoryReadError": "RangeError (millisecondsSinceEpoch): Invalid value: Not in inclusive range -8640000000000000..8640000000000000: 8640000000000001"
+}

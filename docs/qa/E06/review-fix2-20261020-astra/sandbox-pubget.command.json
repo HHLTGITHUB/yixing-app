@@ -1,0 +1,10 @@
+{
+  "args": [
+    "D:/yixing-tools/flutter/bin/flutter.bat",
+    "--no-version-check",
+    "pub",
+    "get",
+    "--offline"
+  ],
+  "cwd": "D:\\yixing-app\\.runtime\\e06-review-fix2-20261020-astra\\sandbox\\app"
+}

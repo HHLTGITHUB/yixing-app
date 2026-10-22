@@ -1,0 +1,12 @@
+[
+  {
+    "Path": "D:\\yixing-app\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+    "SourceMatches": true,
+    "FixedMatches": true
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\build\\app\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk",
+    "SourceMatches": true,
+    "FixedMatches": true
+  }
+]

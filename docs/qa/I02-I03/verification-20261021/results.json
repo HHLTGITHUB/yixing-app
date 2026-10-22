@@ -1,0 +1,14 @@
+{
+  "TracksDiffExit": 1,
+  "HandoffDiffExit": 1,
+  "PlanDiffExit": 1,
+  "Note": "no-index 退出 1 表示有预期文档差异，不是检查失败",
+  "ReportComplete": true,
+  "DefaultCheckExit": "0",
+  "MapExit": "0",
+  "IndependentExit": "0",
+  "TrackingExit": "0",
+  "ApkExit": "0",
+  "AndroidCombinedExit": "1",
+  "DiffCheckExit": "0"
+}

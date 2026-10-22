@@ -1,0 +1,112 @@
+{
+  "Screenshots": 26,
+  "Checks": 26,
+  "Failed": 0,
+  "FlutterErrors": 0,
+  "ImageComparison": [
+    {
+      "File": "01-authorization-cards-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "01-authorization-cards-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "01-authorization-top-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "01-authorization-top-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "02-home-recent-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "02-home-recent-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "02-home-top-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "02-home-top-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "03-recording-events-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "03-recording-events-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "03-recording-top-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "03-recording-top-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "04-event-media-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "04-event-media-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "04-event-top-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "04-event-top-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "05-history-cards-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "05-history-cards-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "05-history-top-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "05-history-top-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "06-timeline-events-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "06-timeline-events-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "06-timeline-top-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "06-timeline-top-390x844-s1.0.png",
+      "SameHash": true
+    },
+    {
+      "File": "07-tracks-360x800-s1.3.png",
+      "SameHash": true
+    },
+    {
+      "File": "07-tracks-390x844-s1.0.png",
+      "SameHash": true
+    }
+  ]
+}

@@ -1,0 +1,855 @@
+--- before/app/lib/features/backup/data/local_backup_service.dart
++++ current/app/lib/features/backup/data/local_backup_service.dart
+@@ -9,6 +9,8 @@
+ import '../../../core/utils/uuid_v4.dart';
+ import '../../media/data/media_file_access.dart';
+ import '../../media/data/media_picker_gate.dart';
++import 'backup_record_validation.dart';
++import 'restore_directory_claim.dart';
+ 
+ class BackupException implements Exception {
+   const BackupException(this.message);
+@@ -273,6 +275,8 @@
+       final marks = List.filled(ids.length, '?').join(',');
+       // 事务只写小块元数据，媒体原件在这里登记占用后于事务外读取
+       await database.transaction((tx) async {
++        // 导出的字段也须符合恢复端相同的 v7 和领域读取边界
++        final validation = await BackupRecordValidation.load(tx);
+         final trips = await tx.query(
+           'trip',
+           where: 'id IN ($marks)',
+@@ -373,6 +377,7 @@
+                 excludedCovers++;
+                 continue;
+               }
++              validation.validate(table, row);
+               final line = utf8.encode(
+                 '${jsonEncode({'table': table, 'row': row})}\n',
+               );
+@@ -521,63 +526,55 @@
+     final key = paths.normalize(paths.absolute(target.path)).toLowerCase();
+     if (!_active.add(key)) throw const BackupException('恢复目标正在使用');
+     AppDatabase? database;
+-    var ownsTarget = false;
++    RestoreDirectoryClaim? claim;
+     try {
+       await _checkTarget(target);
++      claim = await RestoreDirectoryClaim.prepare(target);
+       // 在新目录创建前完成容器校验，无效输入不能触碰已有数据
+       final manifest = await BackupContainer.read(
+         archive,
+         cancellation: cancellation,
+       );
+-      await target.create();
+-      ownsTarget = true;
+-      final journal = File(paths.join(target.path, 'restore-operation.json'));
+-      await journal.writeAsString(
+-        jsonEncode({'kind': 'isolated-restore-v1', 'state': 'preparing'}),
+-        flush: true,
+-      );
++      claim.acquire();
++      claim.writeJournal('preparing');
+       final mapped = <String, String>{};
+       await BackupContainer.read(
+         archive,
+         cancellation: cancellation,
+         extractTo: (name) async {
++          claim!.verify();
+           if (name == 'records.ndjson') {
+             return File(paths.join(target.path, name));
+           }
+           final ext = paths.extension(name);
+-          final directory = Directory(
+-            paths.join(
+-              target.path,
+-              'media',
+-              ext == '.mp4' ? 'videos' : 'images',
+-            ),
+-          );
+-          await directory.create(recursive: true);
++          final directory = claim.mediaDirectory(ext == '.mp4');
+           final file = File(paths.join(directory.path, '${newUuidV4()}$ext'));
+           mapped[name] = file.path;
+           return file;
+         },
+       );
+       await checkpoint?.call('files');
++      claim.verify();
++      final databaseFile = File(paths.join(target.path, 'yixing.db'));
++      // 根目录归属不代表后来出现的数据库归属，不能打开未知库或它的 SQLite 辅助文件
++      for (final suffix in ['', '-wal', '-shm', '-journal']) {
++        if (FileSystemEntity.typeSync(
++              '${databaseFile.path}$suffix',
++              followLinks: false,
++            ) !=
++            FileSystemEntityType.notFound) {
++          throw const BackupException('恢复数据库目标已出现，不能覆盖未知文件；请用新目录重试');
++        }
++      }
++      databaseFile.createSync(exclusive: true);
+       database = await AppDatabase.open(
+         factory: factory,
+-        path: paths.join(target.path, 'yixing.db'),
++        path: databaseFile.path,
+       );
+       final db = database.connection;
+-      final columns = <String, Set<String>>{};
+-      final tables = [
+-        'trip',
+-        'place_event',
+-        'tracking_segment',
+-        'track_point',
+-        'media',
+-        'trip_cover',
+-      ];
+-      for (final table in tables) {
+-        columns[table] = (await db.rawQuery(
+-          'PRAGMA table_info($table)',
+-        )).map((r) => r['name'] as String).toSet();
+-      }
++      // 复用导出的列类型校验，在 SQLite 转换类型之前验证原始输入
++      final validation = await BackupRecordValidation.load(db);
++      const tables = BackupRecordValidation.tables;
+       var count = 0;
+       final usedFiles = <String>{};
+       var tableOrder = 0;
+@@ -590,14 +587,10 @@
+           final table = value['table'] as String;
+           final row = Map<String, Object?>.from(value['row'] as Map);
+           final order = tables.indexOf(table);
+-          if (order < tableOrder ||
+-              !columns.containsKey(table) ||
+-              row.keys.toSet().difference(columns[table]!).isNotEmpty ||
+-              columns[table]!.difference(row.keys.toSet()).isNotEmpty ||
+-              row.values.any((v) => v != null && v is! String && v is! num) ||
+-              row['deleted_at'] != null) {
++          if (order < tableOrder || row['deleted_at'] != null) {
+             throw const BackupException('备份含非法业务记录或删除内容');
+           }
++          validation.validate(table, row);
+           tableOrder = order;
+           if (table == 'trip' &&
+               (row['status'] != 'ENDED' ||
+@@ -657,28 +650,17 @@
+           throw const BackupException('旅程范围与清单不符');
+         }
+         await checkpoint?.call('beforeCommit');
++        claim!.verify();
+         cancellation?.check();
+       });
+       await checkpoint?.call('committed');
+-      await journal.writeAsString(
+-        jsonEncode({'kind': 'isolated-restore-v1', 'state': 'complete'}),
+-        flush: true,
+-      );
++      claim.writeJournal('complete');
+       return database;
+     } catch (error) {
+       await database?.close();
+-      if (ownsTarget) {
++      if (claim?.owned ?? false) {
+         try {
+-          await File(
+-            paths.join(target.path, 'restore-operation.json'),
+-          ).writeAsString(
+-            jsonEncode({
+-              'kind': 'isolated-restore-v1',
+-              'state': 'failed',
+-              'retry': 'use-new-directory',
+-            }),
+-            flush: true,
+-          );
++          claim!.writeJournal('failed');
+         } catch (_) {
+           /* 日志写失败时保留 preparing 现场，不删除恢复依据 */
+         }
+@@ -686,6 +668,7 @@
+       if (error is BackupException) rethrow;
+       throw const BackupException('隔离恢复失败：记录损坏、ID 冲突或写入失败；请保留现场并用新目录重试');
+     } finally {
++      claim?.release();
+       _active.remove(key);
+     }
+   }
+@@ -698,20 +681,7 @@
+         !await target.parent.exists()) {
+       throw const BackupException('恢复只允许不存在的新目录，不能覆盖或重复恢复');
+     }
+-    var current = target.parent.path;
+-    while (true) {
+-      if (await FileSystemEntity.type(current, followLinks: false) !=
+-              FileSystemEntityType.directory ||
+-          !paths.equals(
+-            await Directory(current).resolveSymbolicLinks(),
+-            current,
+-          )) {
+-        throw const BackupException('恢复目标不能含链接或联接');
+-      }
+-      final parent = paths.dirname(current);
+-      if (parent == current) break;
+-      current = parent;
+-    }
++    RestoreDirectoryClaim.checkTree(target.parent);
+   }
+ 
+   /// 字节限额先于 UTF-8 解码，超长单行不能让 LineSplitter 无限分配
+--- before/app/lib/features/backup/data/backup_record_validation.dart
++++ current/app/lib/features/backup/data/backup_record_validation.dart
+@@ -0,0 +1,87 @@
++import 'package:sqflite/sqflite.dart';
++
++import '../../journeys/domain/place_event.dart';
++import '../../journeys/domain/trip.dart';
++import '../../media/domain/image_media.dart';
++import '../../media/domain/video_media.dart';
++
++/// 导出和恢复共用 v7 列类型与领域读取校验，不依赖 SQLite 的宽松类型转换
++class BackupRecordValidation {
++  BackupRecordValidation._(this._columns);
++  static const tables = [
++    'trip',
++    'place_event',
++    'tracking_segment',
++    'track_point',
++    'media',
++    'trip_cover',
++  ];
++  final Map<String, List<Map<String, Object?>>> _columns;
++
++  static Future<BackupRecordValidation> load(DatabaseExecutor db) async {
++    final columns = <String, List<Map<String, Object?>>>{};
++    for (final table in tables) {
++      columns[table] = await db.rawQuery('PRAGMA table_info($table)');
++    }
++    return BackupRecordValidation._(columns);
++  }
++
++  void validate(String table, Map<String, Object?> row) {
++    final columns = _columns[table];
++    if (columns == null ||
++        row.length != columns.length ||
++        columns.any((c) => !row.containsKey(c['name']))) {
++      throw const FormatException('备份表或列无效');
++    }
++    for (final column in columns) {
++      final name = column['name'] as String;
++      final value = row[name];
++      if (value == null) {
++        if (column['notnull'] == 1 || column['pk'] != 0) {
++          throw FormatException('备份必填字段无效：$table.$name');
++        }
++        continue;
++      }
++      final validType = switch (column['type']) {
++        'TEXT' => value is String,
++        'INTEGER' => value is int,
++        'REAL' => value is num && value.isFinite,
++        _ => false,
++      };
++      if (!validType) throw FormatException('备份字段类型无效：$table.$name');
++      if ((name == 'id' || name.endsWith('_id')) &&
++          (value is! String ||
++              value.trim().isEmpty ||
++              value.contains('\u0000'))) {
++        throw FormatException('备份稳定 ID 无效：$table.$name');
++      }
++      // 包括可空拍摄/结束/删除时间，保持 Dart DateTime 可表示的完整毫秒范围
++      if (name.endsWith('_at') &&
++          (value is! int ||
++              value < -8640000000000000 ||
++              value > 8640000000000000)) {
++        throw FormatException('备份时间范围无效：$table.$name');
++      }
++    }
++    // 保留未知时区、旧可空字段和非 UUID 历史 ID，只核实现有读取契约
++    switch (table) {
++      case 'trip':
++        Trip.fromRow(row);
++      case 'place_event':
++        PlaceEvent.fromRow(row);
++      case 'media':
++        if (row['media_type'] == 'IMAGE') {
++          ImageMedia.fromRow(row);
++        } else {
++          final media = VideoMedia.fromRow(row);
++          if (media.metadata case final metadata?) {
++            if (metadata.width <= 0 ||
++                metadata.height <= 0 ||
++                metadata.durationMs < 0) {
++              throw const FormatException('备份视频元数据无效');
++            }
++          }
++        }
++    }
++  }
++}
+--- before/app/lib/features/backup/data/restore_directory_claim.dart
++++ current/app/lib/features/backup/data/restore_directory_claim.dart
+@@ -0,0 +1,202 @@
++import 'dart:ffi';
++import 'dart:convert';
++import 'dart:io';
++
++import 'package:ffi/ffi.dart';
++import 'package:path/path.dart' as paths;
++
++import '../../../core/utils/uuid_v4.dart';
++
++/// 原子 mkdir 认领新目录，随机锚点和所有权标记用于识别异步阶段间的目录替换
++class RestoreDirectoryClaim {
++  RestoreDirectoryClaim._(this.target, this.anchor, this._token);
++  final Directory target;
++  final Directory anchor;
++  final String _token;
++  final Set<String> _owned = {};
++  bool _journalCreated = false;
++  static const _marker = '.restore-owner';
++
++  static Future<RestoreDirectoryClaim> prepare(Directory target) async {
++    checkTree(target.parent);
++    final anchor = target.parent.createTempSync('.yixing-restore-claim-');
++    final claim = RestoreDirectoryClaim._(target, anchor, newUuidV4());
++    claim._mark(anchor);
++    claim._verifyParent();
++    return claim;
++  }
++
++  void _mark(Directory directory) {
++    final file = File(paths.join(directory.path, _marker));
++    file.createSync(exclusive: true);
++    file.writeAsStringSync(_token, flush: true);
++  }
++
++  bool _hasMarker(Directory directory) {
++    final file = File(paths.join(directory.path, _marker));
++    return FileSystemEntity.typeSync(file.path, followLinks: false) ==
++            FileSystemEntityType.file &&
++        file.lengthSync() == _token.length &&
++        file.readAsStringSync() == _token;
++  }
++
++  void _verifyParent() {
++    checkTree(target.parent);
++    checkTree(anchor);
++    if (!_hasMarker(anchor)) throw const FileSystemException('恢复父目录身份已改变');
++  }
++
++  /// 不能用 Directory.create 的幂等结果认领已有目录，同步阶段不让出 isolate
++  void acquire() {
++    _verifyParent();
++    _createExclusive(target);
++    _mark(target);
++    _owned.add(target.path);
++    verify();
++  }
++
++  void verify() {
++    _verifyParent();
++    if (_owned.isEmpty) throw const FileSystemException('恢复目录尚未独占认领');
++    for (final path in _owned) {
++      final directory = Directory(path);
++      checkTree(directory);
++      if (!_hasMarker(directory)) throw const FileSystemException('恢复目录归属已改变');
++    }
++    if (_journalCreated) {
++      final file = File(paths.join(target.path, 'restore-operation.json'));
++      if (FileSystemEntity.typeSync(file.path, followLinks: false) !=
++              FileSystemEntityType.file ||
++          file.lengthSync() > 1024 ||
++          (jsonDecode(file.readAsStringSync()) as Map)['operationId'] !=
++              _token) {
++        throw const FileSystemException('恢复日志归属已改变');
++      }
++    }
++  }
++
++  bool get owned {
++    try {
++      verify();
++      return true;
++    } catch (_) {
++      return false;
++    }
++  }
++
++  /// 首次日志必须独占创建，后续只更新仍带本次标记的日志，不能覆盖未知标记
++  void writeJournal(String state) {
++    verify();
++    final file = File(paths.join(target.path, 'restore-operation.json'));
++    if (!_journalCreated) {
++      if (state != 'preparing') throw const FileSystemException('恢复日志尚未认领');
++      file.createSync(exclusive: true);
++      _journalCreated = true;
++    }
++    file.writeAsStringSync(
++      jsonEncode({
++        'kind': 'isolated-restore-v1',
++        'operationId': _token,
++        'state': state,
++        if (state == 'failed') 'retry': 'use-new-directory',
++      }),
++      flush: true,
++    );
++  }
++
++  /// 媒体子目录也只使用本次独占创建的对象，不能复用并发出现的未知子树
++  Directory mediaDirectory(bool video) {
++    verify();
++    var directory = target;
++    for (final part in ['media', video ? 'videos' : 'images']) {
++      directory = Directory(paths.join(directory.path, part));
++      if (!_owned.contains(directory.path)) {
++        _createExclusive(directory);
++        _mark(directory);
++        _owned.add(directory.path);
++      }
++      verify();
++    }
++    return directory;
++  }
++
++  /// 只删随机锚点的自有标记和空目录，未知内容、失去身份的父目录和恢复现场保留
++  void release() {
++    try {
++      _verifyParent();
++      final children = anchor.listSync(followLinks: false);
++      if (children.length != 1 ||
++          children.single.path != paths.join(anchor.path, _marker)) {
++        return;
++      }
++      File(children.single.path).deleteSync();
++      anchor.deleteSync();
++    } catch (_) {
++      /* 目录被移动或占用时保留可识别的锚点，不扫描清理 */
++    }
++  }
++
++  static void checkTree(Directory directory) {
++    var current = directory.path;
++    while (true) {
++      if (current.contains('\u0000') ||
++          FileSystemEntity.typeSync(current, followLinks: false) !=
++              FileSystemEntityType.directory ||
++          !paths.equals(
++            Directory(current).resolveSymbolicLinksSync(),
++            current,
++          )) {
++        throw const FileSystemException('恢复目录不能含链接、联接或异常祖先');
++      }
++      final parent = paths.dirname(current);
++      if (parent == current) return;
++      current = parent;
++    }
++  }
++
++  static void _createExclusive(Directory directory) {
++    if (Platform.isWindows) {
++      final kernel = DynamicLibrary.open('kernel32.dll');
++      final create = kernel
++          .lookupFunction<
++            Int32 Function(Pointer<Utf16>, Pointer<Void>),
++            int Function(Pointer<Utf16>, Pointer<Void>)
++          >('CreateDirectoryW');
++      final lastError = kernel
++          .lookupFunction<Uint32 Function(), int Function()>('GetLastError');
++      // 使用扩展长度路径，不将合法长应用目录截断成另一个目标
++      final path = directory.path.startsWith(r'\\')
++          ? '\\\\?\\UNC\\${directory.path.substring(2)}'
++          : '\\\\?\\${directory.path}';
++      final pointer = path.toNativeUtf16();
++      try {
++        if (create(pointer, nullptr) == 0) {
++          throw FileSystemException(
++            '恢复目标已存在或无法独占创建',
++            directory.path,
++            OSError('CreateDirectoryW', lastError()),
++          );
++        }
++      } finally {
++        malloc.free(pointer);
++      }
++    } else {
++      final library = Platform.isAndroid
++          ? DynamicLibrary.open('libc.so')
++          : DynamicLibrary.process();
++      final mkdir = library
++          .lookupFunction<
++            Int32 Function(Pointer<Utf8>, Uint32),
++            int Function(Pointer<Utf8>, int)
++          >('mkdir');
++      final pointer = directory.path.toNativeUtf8();
++      try {
++        if (mkdir(pointer, 448) != 0) {
++          throw FileSystemException('恢复目标已存在或无法独占创建', directory.path);
++        }
++      } finally {
++        malloc.free(pointer);
++      }
++    }
++  }
++}
+--- before/app/test/e06_restore_validation_test.dart
++++ current/app/test/e06_restore_validation_test.dart
+@@ -0,0 +1,341 @@
++// E06 P2 修复回归，所有目录、竞态与输入均为自制隔离测试数据
++import 'dart:io';
++import 'dart:convert';
++
++import 'package:flutter/foundation.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:path/path.dart' as p;
++import 'package:sqflite_common_ffi/sqflite_ffi.dart';
++import 'package:yixing_app/core/storage/app_database.dart';
++import 'package:yixing_app/features/backup/data/local_backup_service.dart';
++import 'package:yixing_app/features/journeys/data/trip_repository.dart';
++import 'package:yixing_app/features/media/data/media_repository.dart';
++
++import 'e06_backup_test.dart' show E06Fixture, rewrite;
++
++class RestoreBarrierFile implements File {
++  RestoreBarrierFile(this.inner, this.beforeOpen);
++  final File inner;
++  final Future<void> Function(int count) beforeOpen;
++  var count = 0;
++  @override
++  Future<RandomAccessFile> open({FileMode mode = FileMode.read}) async {
++    await beforeOpen(++count);
++    return inner.open(mode: mode);
++  }
++
++  @override
++  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
++}
++
++void main() {
++  TestWidgetsFlutterBinding.ensureInitialized();
++  setUpAll(sqfliteFfiInit);
++  late E06Fixture f;
++  setUp(() async {
++    f = E06Fixture();
++    await f.open();
++  });
++  tearDown(() => f.close());
++
++  final invalid = <(String, String, Object?)>[
++    ('trip', 'started_at', 'not-a-time'),
++    ('trip', 'updated_at', 0.5),
++    ('trip', 'started_at', 8640000000000001),
++    ('trip', 'ended_at', -8640000000000001),
++    ('trip', 'id', null),
++    ('trip', 'id', ''),
++    ('trip', 'time_zone', null),
++    ('trip', 'title', 42),
++    ('place_event', 'arrived_at', 0.5),
++    ('place_event', 'departed_at', 'unknown'),
++    ('place_event', 'memo', 123),
++    ('place_event', 'latitude', '0.01'),
++    ('tracking_segment', 'started_at', 0.5),
++    ('tracking_segment', 'id', ''),
++    ('track_point', 'recorded_at', '123'),
++    ('track_point', 'accuracy_meters', '3'),
++    ('media', 'id', null),
++    ('media', 'id', ' '),
++    ('media', 'sort_order', 0.5),
++    ('media', 'captured_at', '123'),
++    ('media', 'byte_size', '5'),
++  ];
++  for (var i = 0; i < invalid.length; i++) {
++    final item = invalid[i];
++    test('按列拒绝非法字段 $i ${item.$1}.${item.$2}', () async {
++      final good = await f.create();
++      final bad = await rewrite(
++        good.file,
++        File(p.join(f.root.path, 'bad.yxb')),
++        recordChange: (text) {
++          final rows = const LineSplitter()
++              .convert(text)
++              .map((l) => jsonDecode(l) as Map<String, dynamic>)
++              .toList();
++          (rows.firstWhere((r) => r['table'] == item.$1)['row']
++                  as Map)[item.$2] =
++              item.$3;
++          return '${rows.map(jsonEncode).join('\n')}\n';
++        },
++      );
++      final target = f.target('typed');
++      await expectLater(
++        f.restorer.restore(bad, target),
++        throwsA(isA<BackupException>()),
++      );
++      expect(
++        jsonDecode(
++          await File(
++            p.join(target.path, 'restore-operation.json'),
++          ).readAsString(),
++        )['state'],
++        'failed',
++      );
++      expect(await f.photo.exists(), true);
++    });
++  }
++
++  test('旧未知时区、可空时间、纯文本历史 ID 和未知视频元数据保持兼容', () async {
++    await f.db.connection.update(
++      'trip',
++      {
++        'time_zone': 'Legacy/Unknown',
++        'ended_at': null,
++        'city_name': null,
++        'started_at': -8640000000000000,
++      },
++      where: 'id = ?',
++      whereArgs: ['trip-a'],
++    );
++    await f.db.connection.update('media', {
++      'duration_ms': null,
++      'video_width': null,
++      'video_height': null,
++      'video_rotation': null,
++      'video_codec': null,
++    });
++    final artifact = await f.create();
++    final db = await f.restorer.restore(artifact.file, f.target('legacy'));
++    try {
++      final trip = (await TripRepository(db.connection).listEnded()).single;
++      expect(trip.id, 'trip-a');
++      expect(trip.timeZone, 'Legacy/Unknown');
++      expect(trip.endedAt, isNull);
++      expect(trip.startedAt.millisecondsSinceEpoch, -8640000000000000);
++      expect(
++        (await MediaRepository(
++          db.connection,
++        ).listVideos('trip-a', 'event-0')).single.metadata,
++        isNull,
++      );
++    } finally {
++      await db.close();
++    }
++  });
++
++  test('源库已有不可回读字段不生成完整备份', () async {
++    await f.db.connection.update(
++      'trip',
++      {'started_at': 'broken'},
++      where: 'id = ?',
++      whereArgs: ['trip-a'],
++    );
++    await expectLater(f.create(), throwsA(isA<BackupException>()));
++    expect(f.gate.busy, false);
++  });
++
++  test('目标在容器校验中出现时不认领、不改标记或未知文件', () async {
++    final artifact = await f.create();
++    final target = f.target('appeared');
++    final source = RestoreBarrierFile(artifact.file, (count) async {
++      if (count != 1) return;
++      await target.create();
++      await File(
++        p.join(target.path, 'restore-operation.json'),
++      ).writeAsString('other-owner');
++      await File(p.join(target.path, 'unknown')).writeAsString('keep');
++    });
++    await expectLater(
++      f.restorer.restore(source, target),
++      throwsA(isA<BackupException>()),
++    );
++    expect(
++      await File(p.join(target.path, 'restore-operation.json')).readAsString(),
++      'other-owner',
++    );
++    expect(await File(p.join(target.path, 'unknown')).readAsString(), 'keep');
++    expect(await File(p.join(target.path, 'yixing.db')).exists(), false);
++  });
++
++  test('父目录被同名新目录替换时不向新父目录写恢复内容', () async {
++    final artifact = await f.create();
++    final parent = await f.target('parent').create();
++    final target = Directory(p.join(parent.path, 'target'));
++    final source = RestoreBarrierFile(artifact.file, (count) async {
++      if (count != 1) return;
++      await parent.rename(p.join(f.root.path, 'moved-parent'));
++      await parent.create();
++      await File(p.join(parent.path, 'sentinel')).writeAsString('keep');
++    });
++    await expectLater(
++      f.restorer.restore(source, target),
++      throwsA(isA<BackupException>()),
++    );
++    expect(await target.exists(), false);
++    expect(await File(p.join(parent.path, 'sentinel')).readAsString(), 'keep');
++    expect((await parent.list().toList()).length, 1);
++  });
++
++  test('父目录在校验中被链接或联接替换时不越界写入', () async {
++    final artifact = await f.create();
++    final parent = await f.target('link-parent').create();
++    final outside = await f.target('outside').create();
++    await File(p.join(outside.path, 'sentinel')).writeAsString('keep');
++    final link = Link(parent.path);
++    var linked = false;
++    final source = RestoreBarrierFile(artifact.file, (count) async {
++      if (count != 1) return;
++      await parent.rename(p.join(f.root.path, 'link-parent-moved'));
++      try {
++        await link.create(outside.path);
++      } on FileSystemException {
++        final result = await Process.run('cmd', [
++          '/c',
++          'mklink',
++          '/J',
++          link.path,
++          outside.path,
++        ]);
++        expect(result.exitCode, 0);
++      }
++      linked = true;
++    });
++    try {
++      await expectLater(
++        f.restorer.restore(source, Directory(p.join(parent.path, 'target'))),
++        throwsA(isA<BackupException>()),
++      );
++      expect(
++        await File(p.join(outside.path, 'sentinel')).readAsString(),
++        'keep',
++      );
++      expect((await outside.list().toList()).length, 1);
++    } finally {
++      if (linked) await link.delete();
++    }
++  });
++
++  test('已认领目标在落盘后被替换时不写失败日志到未知目标', () async {
++    final artifact = await f.create();
++    final target = f.target('replaced'), moved = f.target('owned-moved');
++    await expectLater(
++      f.restorer.restore(
++        artifact.file,
++        target,
++        checkpoint: (stage) async {
++          if (stage != 'files') return;
++          await target.rename(moved.path);
++          await target.create();
++          await File(
++            p.join(target.path, 'restore-operation.json'),
++          ).writeAsString('other-owner');
++        },
++      ),
++      throwsA(isA<BackupException>()),
++    );
++    expect(
++      await File(p.join(target.path, 'restore-operation.json')).readAsString(),
++      'other-owner',
++    );
++    expect(await File(p.join(target.path, 'yixing.db')).exists(), false);
++    expect(
++      jsonDecode(
++        await File(p.join(moved.path, 'restore-operation.json')).readAsString(),
++      )['state'],
++      'preparing',
++    );
++  });
++
++  test('已认领日志被替换后不提交、不覆盖未知日志', () async {
++    final artifact = await f.create();
++    final target = f.target('journal-replaced');
++    await expectLater(
++      f.restorer.restore(
++        artifact.file,
++        target,
++        checkpoint: (stage) async {
++          if (stage == 'files') {
++            await File(
++              p.join(target.path, 'restore-operation.json'),
++            ).writeAsString('other-owner');
++          }
++        },
++      ),
++      throwsA(isA<BackupException>()),
++    );
++    expect(
++      await File(p.join(target.path, 'restore-operation.json')).readAsString(),
++      'other-owner',
++    );
++    expect(await File(p.join(target.path, 'yixing.db')).exists(), false);
++  });
++
++  test('并发出现的媒体子树不能被复用或覆盖', () async {
++    final artifact = await f.create();
++    final target = f.target('media-appeared');
++    final source = RestoreBarrierFile(artifact.file, (count) async {
++      if (count != 2) return;
++      final unknown = Directory(p.join(target.path, 'media', 'images'));
++      await unknown.create(recursive: true);
++      await File(p.join(unknown.path, 'sentinel')).writeAsString('keep');
++    });
++    await expectLater(
++      f.restorer.restore(source, target),
++      throwsA(isA<BackupException>()),
++    );
++    expect(
++      await File(
++        p.join(target.path, 'media', 'images', 'sentinel'),
++      ).readAsString(),
++      'keep',
++    );
++    expect(await File(p.join(target.path, 'yixing.db')).exists(), false);
++  });
++
++  test('并发出现的有效数据库不能被打开或写入', () async {
++    final artifact = await f.create();
++    final target = f.target('database-appeared');
++    final file = File(p.join(target.path, 'yixing.db'));
++    String? originalHash;
++    AppDatabase? restored;
++    var rejected = false;
++    try {
++      restored = await f.restorer.restore(
++        artifact.file,
++        target,
++        checkpoint: (stage) async {
++          if (stage != 'files') return;
++          final unknown = await AppDatabase.open(
++            factory: databaseFactoryFfiNoIsolate,
++            path: file.path,
++          );
++          await unknown.close();
++          originalHash = await BackupContainer.hash(file);
++        },
++      );
++    } on BackupException {
++      rejected = true;
++    } finally {
++      await restored?.close();
++    }
++    final afterHash = await BackupContainer.hash(file);
++    debugPrint(
++      'E06_DATABASE_CLAIM ${jsonEncode({'rejected': rejected, 'unknownDatabaseUnchanged': afterHash == originalHash})}',
++    );
++    expect(rejected, true);
++    expect(originalHash, isNotNull);
++    expect(afterHash, originalHash);
++    expect(await f.photo.exists(), true);
++  });
++}
+--- before/app/pubspec.yaml
++++ current/app/pubspec.yaml
+@@ -16,6 +16,7 @@
+   sqflite: 2.4.4
+   path: 1.9.1
+   crypto: 3.0.7
++  ffi: 2.2.0
+   characters: 1.4.1
+   image_picker: 1.2.0
+   path_provider: 2.1.5
+--- before/app/pubspec.lock
++++ current/app/pubspec.lock
+@@ -98,7 +98,7 @@
+     source: hosted
+     version: "1.3.3"
+   ffi:
+-    dependency: transitive
++    dependency: "direct main"
+     description:
+       name: ffi
+       sha256: "6d7fd89431262d8f3125e81b50d3847a091d846eafcd4fdb88dd06f36d705a45"

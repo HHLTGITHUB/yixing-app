@@ -1,0 +1,7 @@
+{
+  "originalPath": "D:\\yixing-app\\docs\\qa\\E06\\review-20261019-astra\\independent_test.dart",
+  "originalSha256": "f029771b29164cbc51f5eac8844babf9972340a13f784285467dfc30c6af92c5",
+  "unchangedFromFixBaseline": true,
+  "cwd": "D:\\yixing-app\\.runtime\\e06-fix-20261019\\probe-sandbox\\app",
+  "note": "原绝对测试路径与断言未改，package:yixing_app 从沙盒当前源码解析，源码逐项哈希见 sandbox-source.json，固定相对输出落到沙盒，原审查证据保留"
+}

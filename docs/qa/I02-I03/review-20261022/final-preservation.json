@@ -1,0 +1,22 @@
+{
+  "EntryFiles": 3845,
+  "UnchangedFiles": 3842,
+  "Changes": [
+    {
+      "Path": "开发计划.md",
+      "Reason": "hash_changed"
+    },
+    {
+      "Path": "conductor/tracks.md",
+      "Reason": "hash_changed"
+    },
+    {
+      "Path": "docs/agent-handoff.md",
+      "Reason": "hash_changed"
+    }
+  ],
+  "UnexpectedChanges": [],
+  "NewOutsideReview": [],
+  "HeadUnchanged": true,
+  "StagedPaths": []
+}

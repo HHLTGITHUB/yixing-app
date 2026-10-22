@@ -21,6 +21,10 @@
 
 ## 决策边界
 
+E06 P2 修复（2026-10-19，待独立复审）：已有 ffi 2.2.0 提升为直接固定依赖，以系统原子 mkdir 认领新恢复目录；无新增解析包、版本升级或 v7 迁移。字段类型与读取契约在提交前校验，未知历史时区/可空字段兼容保留，见 [修复契约](../docs/qa/E06/fix-20261019/contract.md)
+
+E06（2026-10-19，待主 Agent 独立复审）：已有 crypto 3.0.7 提升为直接依赖，锁文件其余版本与包哈希不变；复用 typed_data 1.4.0、collection 1.19.1。非压缩 v1 备份与隔离恢复使用 Dart IO 和 SQLite v7，不迁移现有库；Android 保存为官方 ACTION_CREATE_DOCUMENT 桥接，无新 Maven 依赖。iOS 备份保存入口暂不启用，其他历史平台边界保留，见 [E06 方案](../docs/qa/E06/20261019-implementation/contract.md)。
+
 - PostgreSQL 方案已被用户选择的若依 / MySQL 方案替代
 - 采用若依是为了复用管理员权限、日志和后续会员运营后台
 - APP 账号使用 app_user / app_identity，不复用 sys_user

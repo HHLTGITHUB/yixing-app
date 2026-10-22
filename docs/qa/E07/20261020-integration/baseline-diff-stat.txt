@@ -1,0 +1,12 @@
+ .../app/src/main/kotlin/com/yixing/app/MainActivity.kt  |  8 ++++++++
+ app/lib/app.dart                                        | 17 +++++++++++++++++
+ .../profile/presentation/local_record_page.dart         | 15 ++++++++++++++-
+ app/lib/main.dart                                       | 16 ++++++++++++++++
+ app/pubspec.lock                                        |  4 ++--
+ app/pubspec.yaml                                        |  2 ++
+ conductor/tech-stack.md                                 |  4 ++++
+ conductor/tracks.md                                     | 14 +++++++++++++-
+ docs/agent-handoff.md                                   | 12 ++++++++++++
+ docs/open-source.md                                     |  6 ++++++
+ server/ruoyi-admin/src/main/resources/application.yml   |  2 +-
+ 11 files changed, 95 insertions(+), 5 deletions(-)

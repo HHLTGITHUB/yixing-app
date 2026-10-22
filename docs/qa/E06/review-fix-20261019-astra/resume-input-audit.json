@@ -1,0 +1,35 @@
+{
+  "reviewInputCount": 3093,
+  "changedSinceReviewEntry": [],
+  "sandboxErrors": [],
+  "sandboxCount": 125,
+  "stagedUnchanged": true,
+  "completedGroups": {
+    "adapted": "0",
+    "adb": "0",
+    "boundary": "0",
+    "cover": "0",
+    "default": "0",
+    "diff-check": "0",
+    "e05-independent": "0",
+    "e05": "0",
+    "e06": "0",
+    "first": "0",
+    "formal-aapt": "0",
+    "isolated-aapt": "0",
+    "latest": "0",
+    "original": "1",
+    "race": "0",
+    "refresh": "0",
+    "sandbox-pubget": "0",
+    "windows": "0"
+  },
+  "notYetRun": [
+    "old-independent",
+    "independent",
+    "pre-crash",
+    "pre-resume",
+    "crash",
+    "resume"
+  ]
+}

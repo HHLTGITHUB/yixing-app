@@ -1,0 +1,9 @@
+{
+  "SandboxMapAborted": true,
+  "SandboxMapExit": 1,
+  "SandboxMapLogEmpty": true,
+  "HostWrapperExit": 1,
+  "HostWrapperError": "Flutter 无法枚举 D:\\，未进入测试",
+  "DirectAppDirectoryExit": 0,
+  "ProductionChangesForEnvironment": false
+}

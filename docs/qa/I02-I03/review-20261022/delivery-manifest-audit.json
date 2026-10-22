@@ -1,0 +1,17 @@
+[
+  {
+    "Manifest": "relevant-source-sha256.csv",
+    "Count": 187,
+    "Differences": []
+  },
+  {
+    "Manifest": "evidence-sha256.csv",
+    "Count": 75,
+    "Differences": []
+  },
+  {
+    "Manifest": "entry/fixed-apks-sha256.csv",
+    "Count": 60,
+    "Differences": []
+  }
+]

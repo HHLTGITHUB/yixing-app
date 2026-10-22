@@ -1,0 +1,11 @@
+{
+  "args": [
+    "pwsh",
+    "-NoProfile",
+    "-File",
+    "D:\\yixing-app\\scripts\\app.ps1",
+    "-Action",
+    "check"
+  ],
+  "cwd": "D:\\yixing-app\\app"
+}

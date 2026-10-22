@@ -1,0 +1,13 @@
+{
+  "args": [
+    "D:/yixing-tools/flutter/bin/flutter.bat",
+    "--no-version-check",
+    "run",
+    "-d",
+    "flutter-tester",
+    "-t",
+    "D:\\yixing-app\\docs\\qa\\E06\\fix2-20261020\\crash_probe.dart",
+    "--dart-define=E06_CRASH_PHASE=crash"
+  ],
+  "cwd": "D:\\yixing-app\\app"
+}

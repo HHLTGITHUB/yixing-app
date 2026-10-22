@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "crashedPid": 57252,
+  "resumedPid": 60184,
+  "differentProcess": true,
+  "checkpoint": "committed",
+  "oldJournal": {
+    "kind": "isolated-restore-v1",
+    "state": "preparing"
+  },
+  "existingTargetRejected": true,
+  "committedTripsPreserved": 1,
+  "freshRetryTrips": 1,
+  "freshPhotos": 1,
+  "freshVideos": 1
+}

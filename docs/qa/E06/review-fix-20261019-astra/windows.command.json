@@ -1,0 +1,13 @@
+{
+  "args": [
+    "D:/yixing-tools/flutter/bin/flutter.bat",
+    "--no-version-check",
+    "run",
+    "-d",
+    "flutter-tester",
+    "-t",
+    "D:\\yixing-app\\docs\\qa\\E06\\20261019-implementation\\page_preview.dart",
+    "--dart-define=E06_CAPTURE_DIR=D:/yixing-app/docs/qa/E06/review-fix-20261019-astra/windows"
+  ],
+  "cwd": "D:\\yixing-app\\app"
+}

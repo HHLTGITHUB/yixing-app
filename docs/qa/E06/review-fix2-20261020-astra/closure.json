@@ -1,0 +1,25 @@
+{
+  "userDirective": "继续，审查如果通过的话，E06这个任务就结束吧，开发的那个会话也结束",
+  "developmentThread": {
+    "id": "01a154a0-d036-70d2-bdf9-3140366e66fa",
+    "title": "E06",
+    "hostId": "local",
+    "statusBeforeClosure": "idle",
+    "archived": true,
+    "verification": "set_thread_archived 返回相同 threadId 且 archived=true"
+  },
+  "automation": {
+    "id": "automation",
+    "name": "忆行审查与开发接续",
+    "status": "UNAVAILABLE",
+    "lastObservedStatus": "PAUSED",
+    "changedByThisReview": false,
+    "verification": "前次读取原 automation.toml 确认已暂停；2026-10-20 收尾复核时文件不存在，沙盒内外只读枚举均无 automation.toml。automation_update view 仅返回已渲染卡片，未返回状态，因此不将历史暂停状态冒充当前核验结果。未重新启用自动化，本地接续状态明确结束"
+  },
+  "reviewScope": "E06 Windows 本地功能独立通过，平台及非阻断限制见报告",
+  "nextPromptGenerated": false,
+  "nextDevelopmentThreadCreated": false,
+  "nextTaskStatus": "stopped_by_user",
+  "committed": false,
+  "pushed": false
+}

@@ -1,0 +1,36 @@
+{
+  "phase": "before",
+  "sourceCount": 431,
+  "currentDeliveryChanges": [],
+  "errors": [],
+  "implementationEvidenceCount": 229,
+  "priorCount": 4021,
+  "implementationBaselineCount": 3240,
+  "implementationChanged": [
+    "app/lib/features/backup/data/local_backup_service.dart",
+    "app/lib/features/backup/data/restore_directory_claim.dart",
+    "conductor/tracks.md",
+    "docs/agent-handoff.md",
+    "docs/qa/E06-checks.md",
+    "server/ruoyi-admin/src/main/resources/application.yml",
+    "开发计划.md"
+  ],
+  "implementationBaselineCopyErrors": [],
+  "reviewChanged": [],
+  "reviewAddedOutsideEvidence": [],
+  "stagedUnchanged": true,
+  "apks": [
+    {
+      "source": "app/build/app/outputs/flutter-apk/app-debug.apk",
+      "fixedPath": "D:\\yixing-app\\.runtime\\e06-fix2-20261020\\delivery\\yixing-e06-fix-debug.apk",
+      "sha256": "3b72ec348a310d51e7f5e453f76e90393937498cd677376972bf1ed4400ce373",
+      "bytes": 270172375
+    },
+    {
+      "source": ".runtime/e06-fix2-20261020/androidqa/app/build/app/outputs/flutter-apk/app-debug.apk",
+      "fixedPath": "D:\\yixing-app\\.runtime\\e06-fix2-20261020\\delivery\\yixing-e06-fix-qa-debug.apk",
+      "sha256": "b0ba51bd6677384c0a76a91fc962b1d84a3507eb78ff346e66399bd8ad0cc19b",
+      "bytes": 238693703
+    }
+  ]
+}

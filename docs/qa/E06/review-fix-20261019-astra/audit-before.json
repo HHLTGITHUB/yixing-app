@@ -1,0 +1,38 @@
+{
+  "phase": "before",
+  "sourceCount": 406,
+  "currentDeliveryChanges": [],
+  "errors": [],
+  "implementationEvidenceCount": 205,
+  "priorCount": 3257,
+  "implementationBaselineCount": 2922,
+  "implementationChanged": [
+    "app/lib/features/backup/data/local_backup_service.dart",
+    "app/pubspec.lock",
+    "app/pubspec.yaml",
+    "conductor/tech-stack.md",
+    "conductor/tracks.md",
+    "docs/agent-handoff.md",
+    "docs/open-source.md",
+    "docs/qa/E06-checks.md",
+    "开发计划.md"
+  ],
+  "implementationBaselineCopyErrors": [],
+  "reviewChanged": [],
+  "reviewAddedOutsideEvidence": [],
+  "stagedUnchanged": true,
+  "apks": [
+    {
+      "source": "app/build/app/outputs/flutter-apk/app-debug.apk",
+      "fixedPath": "D:\\yixing-app\\.runtime\\e06-fix-20261019\\delivery\\yixing-e06-fix-debug.apk",
+      "sha256": "c2cfcfc96eda14917c2619d5dbd07ab2e2bd453244b439b102e341968927f179",
+      "bytes": 270172375
+    },
+    {
+      "source": ".runtime/e06-fix-20261019/androidqa/app/build/app/outputs/flutter-apk/app-debug.apk",
+      "fixedPath": "D:\\yixing-app\\.runtime\\e06-fix-20261019\\delivery\\yixing-e06-fix-qa-debug.apk",
+      "sha256": "636eb658db0ddef7d326e3801966f12c9279a7dedb68263cd85323fe7f9f1e32",
+      "bytes": 238693315
+    }
+  ]
+}

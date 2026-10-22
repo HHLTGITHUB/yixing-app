@@ -1,0 +1,10 @@
+{
+  "originalPath": "D:\\yixing-app\\docs\\qa\\E06\\review-20261019-astra\\independent_test.dart",
+  "sha256": "f029771b29164cbc51f5eac8844babf9972340a13f784285467dfc30c6af92c5",
+  "unchangedFromBaseline": true,
+  "cwd": "D:\\yixing-app\\.runtime\\e06-fix-20261019\\probe-sandbox-final\\app",
+  "packageConfig": "D:\\yixing-app\\.runtime\\e06-fix-20261019\\probe-sandbox-final\\app\\.dart_tool\\package_config.json",
+  "sourceManifest": "sandbox-source.json",
+  "command": "independent-confirm.command.json",
+  "note": "绝对原测试路径、原断言；当前生产及测试源码逐项相同的沙盒运行，固定相对输出写到沙盒，原独立证据不覆盖"
+}

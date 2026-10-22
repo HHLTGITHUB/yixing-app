@@ -1,0 +1,10 @@
+{
+  "group": "old-independent",
+  "commandFile": "old-independent.command.json",
+  "logFile": "old-independent.log",
+  "logBytesObserved": 0,
+  "action": "对本次工具会话发送 Ctrl-C 后退出 1；终止尚未产生 Flutter 输出的流水线",
+  "businessTestsStartedConfirmed": false,
+  "businessConclusion": "无业务测试结果，不记通过；原空日志及命令保留，重试使用新组名",
+  "context": "续办时权限从 unrestricted 变为 workspace-write，受限执行未产生 Flutter 日志；未据此确定 Flutter 根因"
+}

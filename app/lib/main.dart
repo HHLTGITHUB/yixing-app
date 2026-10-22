@@ -1,5 +1,9 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:path/path.dart' as paths;
+import 'package:path_provider/path_provider.dart';
+import 'features/backup/data/local_backup_service.dart';
 import 'features/media/data/local_media_cleanup.dart';
 
 import 'app.dart';
@@ -64,6 +68,18 @@ Future<void> main() async {
     );
     runApp(
       YixingApp(
+        backupService: Platform.isIOS
+            ? null
+            : LocalBackupService(
+                database: database.connection,
+                pickerGate: pickerGate,
+                workspaceDirectory: () async => Directory(
+                  paths.join(
+                    (await getApplicationSupportDirectory()).path,
+                    'backup-operations',
+                  ),
+                ),
+              ),
         hasSeenOnboarding: hasSeenOnboarding,
         onOnboardingComplete: onboarding.markSeen,
         repository: TripRepository(database.connection, cleanup: cleanup),

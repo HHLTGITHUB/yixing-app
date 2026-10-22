@@ -1,0 +1,8 @@
+{
+  "args": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "cwd": "D:\\yixing-app"
+}

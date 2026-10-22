@@ -1,0 +1,27 @@
+{
+  "inputCount": 3435,
+  "changed": [],
+  "sandboxCount": 126,
+  "sandboxErrors": [],
+  "completedGroups": {
+    "adapted.exit.txt": "0",
+    "adb.exit.txt": "0",
+    "boundary.exit.txt": "0",
+    "cover.exit.txt": "0",
+    "default.exit.txt": "0",
+    "diff-check.exit.txt": "0",
+    "e05-independent.exit.txt": "0",
+    "e05.exit.txt": "0",
+    "e06.exit.txt": "0",
+    "first.exit.txt": "0",
+    "formal-aapt.exit.txt": "0",
+    "isolated-aapt.exit.txt": "0",
+    "latest.exit.txt": "0",
+    "original.exit.txt": "1",
+    "race.exit.txt": "0",
+    "refresh.exit.txt": "0",
+    "sandbox-pubget.exit.txt": "0",
+    "windows.exit.txt": "0"
+  },
+  "userDirective": "若通过则结束E06及其开发会话，不再规划或启动下一任务"
+}

@@ -40,6 +40,7 @@ class MainActivity : FlutterActivity() {
     private var channel: MethodChannel? = null
     private var trackingChannel: MethodChannel? = null
     private var videoMediaBridge: VideoMediaBridge? = null
+    private var backupDocumentBridge: BackupDocumentBridge? = null
     private val mainHandler = Handler(Looper.getMainLooper())
     private var surface: MapSurface? = null
     private var locationClient: AMapLocationClient? = null
@@ -54,6 +55,7 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         videoMediaBridge = VideoMediaBridge(flutterEngine.dartExecutor.binaryMessenger)
+        backupDocumentBridge = BackupDocumentBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channelName).also {
             it.setMethodCallHandler(::handleCall)
         }
@@ -392,7 +394,13 @@ class MainActivity : FlutterActivity() {
         surface?.resume()
     }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (backupDocumentBridge?.onActivityResult(requestCode, resultCode, data) == true) return
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
     override fun onDestroy() {
+        backupDocumentBridge?.dispose()
         videoMediaBridge?.close()
         videoMediaBridge = null
         stopLocation()

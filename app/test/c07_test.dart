@@ -515,7 +515,9 @@ void main() {
     expect(find.textContaining('没有 APP 登录、云同步或云备份'), findsOneWidget);
     expect(find.textContaining('更换设备不会自动带走这些记录'), findsOneWidget);
     expect(find.textContaining('清除应用数据'), findsOneWidget);
-    expect(find.textContaining('导出与恢复尚未开放'), findsOneWidget);
+    expect(find.textContaining('本地备份导出尚未开放'), findsOneWidget);
+    expect(find.textContaining('普通用户恢复入口尚未开放'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('地图与持续记录'), 200);
     expect(find.textContaining('单独查看地图不会保存轨迹'), findsOneWidget);
     expect(find.textContaining('没有上传照片或视频'), findsOneWidget);
     expect(tester.takeException(), isNull);

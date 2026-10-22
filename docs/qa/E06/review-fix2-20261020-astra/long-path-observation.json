@@ -1,0 +1,38 @@
+[
+  {
+    "conflict": false,
+    "targetLength": 287,
+    "restoreError": null,
+    "journalState": "complete",
+    "normalListingError": "PathNotFoundException: Directory listing failed, path = 'C:\\Users\\xuxuelin\\AppData\\Local\\Temp\\yixing-e02-test-eafd0c89\\success\\边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边\\界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界\\验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验\\*' (OS Error: 系统找不到指定的路径。, errno = 3)",
+    "extendedListingChildren": [
+      ".yixing-restore-claim-aa9a75f2-31e4-463b-b979-5699aeb6acd3",
+      "恢复目标"
+    ],
+    "retainedAnchorCount": 1,
+    "anchorContents": [
+      [
+        ".restore-owner"
+      ]
+    ],
+    "unknownPreserved": null
+  },
+  {
+    "conflict": true,
+    "targetLength": 287,
+    "restoreError": "恢复数据库目标已出现，不能覆盖未知文件；请用新目录重试",
+    "journalState": "failed",
+    "normalListingError": "PathNotFoundException: Directory listing failed, path = 'C:\\Users\\xuxuelin\\AppData\\Local\\Temp\\yixing-e02-test-eafd0c89\\failure\\边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边边\\界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界\\验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验验\\*' (OS Error: 系统找不到指定的路径。, errno = 3)",
+    "extendedListingChildren": [
+      ".yixing-restore-claim-ac21724b-df6c-4803-b13d-1c2e71329d67",
+      "恢复目标"
+    ],
+    "retainedAnchorCount": 1,
+    "anchorContents": [
+      [
+        ".restore-owner"
+      ]
+    ],
+    "unknownPreserved": true
+  }
+]

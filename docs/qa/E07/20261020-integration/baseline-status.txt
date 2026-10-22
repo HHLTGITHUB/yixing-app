@@ -1,0 +1,32 @@
+ M app/android/app/src/main/kotlin/com/yixing/app/MainActivity.kt
+ M app/lib/app.dart
+ M app/lib/features/profile/presentation/local_record_page.dart
+ M app/lib/main.dart
+ M app/pubspec.lock
+ M app/pubspec.yaml
+ M conductor/tech-stack.md
+ M conductor/tracks.md
+ M docs/agent-handoff.md
+ M docs/open-source.md
+ M server/ruoyi-admin/src/main/resources/application.yml
+?? app/android/app/src/main/kotlin/com/yixing/app/BackupDocumentBridge.kt
+?? app/lib/features/backup/
+?? app/test/e06_backup_test.dart
+?? app/test/e06_export_cursor_test.dart
+?? app/test/e06_restore_validation_test.dart
+?? docs/qa/E04/fix-review-20261016/baseline.diff
+?? "docs/qa/E04/fix-review-20261016/status-before/\345\274\200\345\217\221\350\256\241\345\210\222.md"
+?? docs/qa/E04/fix-review-20261016/status-update.diff
+?? docs/qa/E04/refresh-review-20261016/baseline.diff
+?? "docs/qa/E04/refresh-review-20261016/status-before/\345\274\200\345\217\221\350\256\241\345\210\222.md"
+?? docs/qa/E04/refresh-review-20261016/status-update.diff
+?? "docs/qa/E04/review-20261015/status-before/\345\274\200\345\217\221\350\256\241\345\210\222.md"
+?? docs/qa/E04/review-20261015/status-update.diff
+?? docs/qa/E05/20261017-043244/implementation.diff
+?? "docs/qa/E05/review-20261019/status-before/\345\274\200\345\217\221\350\256\241\345\210\222.md"
+?? docs/qa/E05/review-20261019/status-update.diff
+?? docs/qa/E06-checks.md
+?? docs/qa/E06-fix-checks.md
+?? docs/qa/E06-fix2-checks.md
+?? docs/qa/E06/
+?? docs/qa/E07/

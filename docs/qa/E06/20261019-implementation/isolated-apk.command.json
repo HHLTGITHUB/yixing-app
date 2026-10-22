@@ -1,0 +1,9 @@
+{
+  "args": [
+    "pwsh",
+    "-NoProfile",
+    "-File",
+    "D:\\yixing-app\\docs\\qa\\E06\\20261019-implementation\\build-android-qa.ps1"
+  ],
+  "cwd": "D:\\yixing-app\\app"
+}

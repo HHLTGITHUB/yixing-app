@@ -1,0 +1,17 @@
+[
+  {
+    "package": "crypto",
+    "version": "3.0.7",
+    "response": {}
+  },
+  {
+    "package": "typed_data",
+    "version": "1.4.0",
+    "response": {}
+  },
+  {
+    "package": "collection",
+    "version": "1.19.1",
+    "response": {}
+  }
+]

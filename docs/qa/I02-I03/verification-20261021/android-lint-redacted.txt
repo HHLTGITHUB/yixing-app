@@ -1,0 +1,128 @@
+D:\yixing-app\app\android\local.properties:1: Error: Windows file separators (\) and drive letter separators (':') must be escaped (\\) in property files; use D\:\\yixing-tools\\flutter [PropertyEscape]
+flutter.sdk=D:\\yixing-tools\\flutter
+             ~
+D:\yixing-app\app\android\local.properties:2: Error: Windows file separators (\) and drive letter separators (':') must be escaped (\\) in property files; use D\:\\yixing-tools\\android-sdk [PropertyEscape]
+sdk.dir=D:\\yixing-tools\\android-sdk
+         ~
+
+   Explanation for issues of type "PropertyEscape":
+   All backslashes and colons in .property files must be escaped with a
+   backslash (). This means that when writing a Windows path, you must escape
+   the file separators, so the path MyFiles should be written as
+   key=\\My\\Files.
+
+D:\yixing-app\app\android\app\build.gradle.kts:51: Warning: A newer version of com.amap.api:3dmap-location-search than 11.3.100_loc11.3.000_sea9.8.1 is available: 11.3.100_loc11.3.101_sea9.8.1 [NewerVersionAvailable]
+    implementation("com.amap.api:3dmap-location-search:11.3.100_loc11.3.000_sea9.8.1")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NewerVersionAvailable":
+   This detector checks with a central repository to see if there are newer
+   versions available for the dependencies used by this project. This is
+   similar to the GradleDependency check, which checks for newer versions
+   available in the Android SDK tools and libraries, but this works with any
+   MavenCentral dependency, and connects to the library every time, which
+   makes it more flexible but also much slower.
+
+D:\yixing-app\app\android\app\src\main\res\drawable-v21: Warning: This folder configuration (v21) is unnecessary; minSdkVersion is 24. Merge all the resources in this folder into drawable. [ObsoleteSdkInt]
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
+
+D:\yixing-app\app\android\app\src\main\res\mipmap-hdpi\ic_launcher.png: Warning: Launcher icons should not fill every pixel of their square region; see the design guide for details [IconLauncherShape]
+D:\yixing-app\app\android\app\src\main\res\mipmap-mdpi\ic_launcher.png: Warning: Launcher icons should not fill every pixel of their square region; see the design guide for details [IconLauncherShape]
+D:\yixing-app\app\android\app\src\main\res\mipmap-xhdpi\ic_launcher.png: Warning: Launcher icons should not fill every pixel of their square region; see the design guide for details [IconLauncherShape]
+D:\yixing-app\app\android\app\src\main\res\mipmap-xxhdpi\ic_launcher.png: Warning: Launcher icons should not fill every pixel of their square region; see the design guide for details [IconLauncherShape]
+D:\yixing-app\app\android\app\src\main\res\mipmap-xxxhdpi\ic_launcher.png: Warning: Launcher icons should not fill every pixel of their square region; see the design guide for details [IconLauncherShape]
+
+   Explanation for issues of type "IconLauncherShape":
+   According to the Android Design Guide
+   (https://d.android.com/r/studio-ui/designer/material/iconography) your
+   launcher icons should "use a distinct silhouette", a "three-dimensional,
+   front view, with a slight perspective as if viewed from above, so that
+   users perceive some depth."
+
+   The unique silhouette implies that your launcher icon should not be a
+   filled square.
+
+D:\yixing-app\app\android\app\src\main\kotlin\com\yixing\app\MainActivity.kt:198: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            preferences.edit().putString("consent", "declined").apply()
+            ~~~~~~~~~~~~~~~~~~
+D:\yixing-app\app\android\app\src\main\kotlin\com\yixing\app\MainActivity.kt:201: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        if (agreed) preferences.edit().putString("consent", "agreed").apply()
+                    ~~~~~~~~~~~~~~~~~~
+D:\yixing-app\app\android\app\src\main\kotlin\com\yixing\app\MainActivity.kt:221: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                        preferences.edit().putBoolean("permission_requested", true).apply()
+                        ~~~~~~~~~~~~~~~~~~
+D:\yixing-app\app\android\app\src\main\kotlin\com\yixing\app\MainActivity.kt:233: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                    startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\yixing-app\app\android\app\src\main\kotlin\com\yixing\app\MainActivity.kt:241: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://lbs.amap.com/pages/privacy/")))
+                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\yixing-app\app\android\app\src\main\kotlin\com\yixing\app\VideoMediaBridge.kt:106: Warning: Use the KTX extension function Bitmap.scale instead? [UseKtx]
+        val scaled = Bitmap.createScaledBitmap(original, targetWidth, targetHeight, true)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseKtx":
+   The Android KTX libraries decorates the Android platform SDK as well as
+   various libraries with more convenient extension functions available from
+   Kotlin, allowing you to use default parameters, named parameters, and
+   more.
+
+   Available options:
+
+   **remove-defaults** (default is true):
+   Whether to skip arguments that match the defaults provided by the extension.
+
+   Extensions often provide default values for some of the parameters. For example:
+   ```kotlin
+   fun Path.readLines(charset: Charset = Charsets.UTF_8): List<String> { return Files.readAllLines(this, charset) }
+   ```
+   This lint check will by default automatically omit parameters that match the default, so if your code was calling
+
+   ```kotlin
+   Files.readAllLines(file, Charset.UTF_8)
+   ```
+   lint would replace this with
+   ```kotlin
+   file.readLines()
+   ```
+   rather than
+
+   ```kotlin
+   file.readLines(Charset.UTF_8
+   ```
+   You can turn this behavior off using this option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="remove-defaults" value="true" />
+       </issue>
+   </lint>
+   ```
+
+   **require-present** (default is true):
+   Whether to only offer extensions already available.
+
+   This option lets you only have lint suggest extension replacements if those extensions are already available on the class path (in other words, you're already depending on the library containing the extension method.)
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="require-present" value="true" />
+       </issue>
+   </lint>
+   ```
+
+2 errors, 13 warnings

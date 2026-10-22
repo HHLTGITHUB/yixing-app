@@ -1,0 +1,21 @@
+warning: in the working copy of '.runtime/i02-i03-verification-20261021/status-before/docs/agent-handoff.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/agent-handoff.md', LF will be replaced by CRLF the next time Git touches it
+diff --git a/.runtime/i02-i03-verification-20261021/status-before/docs/agent-handoff.md b/docs/agent-handoff.md
+index 57849e9..037dbbc 100644
+--- a/.runtime/i02-i03-verification-20261021/status-before/docs/agent-handoff.md
++++ b/docs/agent-handoff.md
+@@ -1,3 +1,5 @@
++> I02 前台 / I03 基础地图遗留核验交付（2026-10-21，UTC-8）：**待主 Agent 独立复审；不关闭 I02/I03/I05、D01 或整体阶段**。原两项 P2 在当前 Dart/模拟桥接范围仍修复有效；地图原样 12/12、独立边界 10/10、相关采集回归 23/23、默认首次 521/521，静态 0、格式 0。未确认新生产缺陷，生产代码与正式测试未改；首次探针环境失败和修正记录保留。ADB 当前成功读取为空，无设备安装/真实定位，Android debug 构建成功，测试 APK 编译完成；Lint 2 错误/13 警告未通过，真机/iOS 未验，见 [本批报告](./qa/I02-I03/verification-20261021/report.md)。D01 仍缺原生生命周期、真实权限与 I05 锁屏外出证据；后台恢复旧 P2、E07 两项本地关闭及 E01/E02/E04/E03 观察保留，未提交、未推送，不接续下一任务
++
+ > E07 修复主 Agent 独立复审（2026-10-21，UTC-8）：**P2-1/P3-1 Windows 本地修复范围复审通过并关闭；E07 仍进行中，七图/E阶段/双端不关闭**。备份与清理说明按实际能力注入，封面正式绑定断言补齐；新增独立能力组合 3/3、原封面探针 1/1，18 张重采/18 项文字检查/0 异常，PNG 哈希全部一致。首次默认 520/1（E03 选择器调用次数 0≠1），隔离 1/1，最终默认 521/521、静态 0、格式 0；E01/E02/E04 原观察及本轮 E03 观察保留。未重建 APK、未验设备或 iOS；E01～E06 原限定范围、真实出游与 D/I 边界不扩大，未提交、未推送。见 [E07 修复独立复审](./qa/E07/fix-review-20261021/report.md)
+ 
+ > E07 P2-1/P3-1 修复交付（2026-10-21，UTC-8）：**E07 待验收，待独立复审；七图/E阶段/双端不关闭**。授权与隐私按实际备份/清理能力说明本地导出、未加密备份、恢复入口及文件保留/重试边界；正式封面测试补历史与旅记的页面实际绑定。定向 24/24（E07 9/9），首次默认 521/521、静态 0、格式 0；双视口正式路由 18 张/18 项文字检查/0 Flutter 异常，逐张核对未见横向溢出。未重新构建或安装 APK，Android 真机与 iOS 未验；E01/E02/E04 观察、E01～E06 原范围及真实出游边界保留，未提交、未推送。见 [E07 修复自检](./qa/E07/fix-20261021/report.md)
+@@ -70,7 +72,7 @@
+ | 本地数据库 | app/lib/core/storage/app_database.dart | C01～C02，迁移需要审查 |
+ | Flutter 路由和主题 | app/lib/app.dart | A02-U1 修改三入口/主题与旅程列表入口，需回归现有路径和 C03～C07；不得混改采集 |
+ | iOS 原生能力 | app/ios | B03～B07、D01，尚未接入采集 |
+-| Android 原生能力 | app/android | I02 后台恢复 P2 待修复后复审；前台/基础地图旧两项修复待复审；U1 禁止修改 |
++| Android 原生能力 | app/android | I02 后台恢复 P2 本地关闭保留；本批前台/基础地图核验待主 Agent 独立复审；真实权限/服务生命周期与 I05 仍缺；U1 禁止修改 |
+ | APP 业务接口 | server/ruoyi-travel | F、G，不能直接使用管理员身份 |
+ | APP 表结构 | server/sql/yixing | C、F，增加版本脚本 |
+ | 管理后台业务页面 | admin/src/views | 未来用户、会员、订单管理 |

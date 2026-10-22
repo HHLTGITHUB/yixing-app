@@ -7,11 +7,15 @@ class PrivacyPage extends StatelessWidget {
   const PrivacyPage({
     this.imageImportAvailable = false,
     this.videoImportAvailable = false,
+    this.backupAvailable = false,
+    this.mediaCleanupAvailable = false,
     super.key,
   });
 
   final bool imageImportAvailable;
   final bool videoImportAvailable;
+  final bool backupAvailable;
+  final bool mediaCleanupAvailable;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -45,11 +49,19 @@ class PrivacyPage extends StatelessWidget {
           _section(
             context,
             '记录与存储',
-            '卸载应用、清除应用数据等操作可能导致记录丢失。导出与恢复尚未开放。本机记录页可查看统计，并前往旅程列表管理已结束旅程；逻辑删除不等于清空全部数据或释放磁盘空间。${videoImportAvailable
-                ? '导入的照片和视频保存在应用目录，删除地点或旅程暂不会自动释放媒体占用的空间。'
-                : imageImportAvailable
-                ? '导入的照片保存在应用目录，删除地点或旅程暂不会自动释放照片占用的空间。'
-                : ''}',
+            '卸载应用、清除应用数据等操作可能导致记录丢失。本机记录页可查看统计，并前往旅程列表管理已结束旅程。',
+          ),
+          _section(
+            context,
+            '本地备份',
+            '${backupAvailable ? '本机记录页已开放本地备份，可选择已结束旅程，并选择是否包含照片和视频原件。备份文件未加密，请妥善保管并确认已完成保存。' : '当前平台的本地备份导出尚未开放。'}普通用户恢复入口尚未开放。本地导出不等于云备份，更换设备不会自动恢复记录。',
+          ),
+          _section(
+            context,
+            '删除与文件清理',
+            mediaCleanupAvailable
+                ? '删除地点或旅程后，仅对本应用保存、归属明确且不再被引用的照片、视频和缩略图按引用分批清理。共享文件、使用中文件，以及失败或未能确认安全的文件会保留；可在本机记录页点击“重试文件清理”再次检查，不保证一次释放全部空间。系统相册原件不受影响，逻辑删除的元数据仍会保留。'
+                : '删除记录不等于清空全部数据或释放磁盘空间，请以对应删除确认框的清理说明为准。',
           ),
           _section(
             context,

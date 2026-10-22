@@ -7,7 +7,14 @@ import '../../media/data/local_media_cleanup.dart';
 import '../domain/local_record_summary.dart';
 
 class LocalRecordPage extends StatefulWidget {
-  const LocalRecordPage({required this.repository, this.cleanup, super.key});
+  const LocalRecordPage({
+    required this.repository,
+    this.cleanup,
+    this.backupAvailable = false,
+    super.key,
+  });
+
+  final bool backupAvailable;
 
   final LocalMediaCleanup? cleanup;
 
@@ -151,6 +158,12 @@ class _LocalRecordPageState extends State<LocalRecordPage> {
           icon: const Icon(Icons.route_outlined),
           label: const Text('查看旅程'),
         ),
+        if (widget.backupAvailable)
+          OutlinedButton.icon(
+            onPressed: () => context.push('/backup'),
+            icon: const Icon(Icons.save_alt),
+            label: const Text('本地备份'),
+          ),
       ],
     );
   }

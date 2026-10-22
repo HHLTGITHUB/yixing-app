@@ -4,6 +4,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/theme/app_theme.dart';
+import 'features/backup/data/backup_saver.dart';
+import 'features/backup/data/local_backup_service.dart';
+import 'features/backup/presentation/backup_page.dart';
 import 'features/journeys/presentation/trip_selection.dart';
 import 'features/journeys/presentation/trip_tab_page.dart';
 import 'features/journeys/presentation/journey_list_page.dart';
@@ -45,9 +48,13 @@ class YixingApp extends StatefulWidget {
     this.videoCoverCache,
     this.hasSeenOnboarding = false,
     this.onOnboardingComplete,
+    this.backupService,
+    this.backupSaver,
     super.key,
   });
   final TripRepository repository;
+  final LocalBackupService? backupService;
+  final BackupSaver? backupSaver;
   final PlaceEventRepository eventRepository;
   final LocalRecordRepository localRecordRepository;
   final TrackingRepository? trackingRepository;
@@ -201,9 +208,19 @@ class _YixingAppState extends State<YixingApp> {
             builder: (_, _) => LocalRecordPage(
               repository: widget.localRecordRepository,
               cleanup: widget.repository.cleanup,
+              backupAvailable: widget.backupService != null,
             ),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/backup',
+        builder: (_, _) => widget.backupService == null
+            ? const Scaffold(body: Center(child: Text('备份暂不可用')))
+            : BackupPage(
+                service: widget.backupService!,
+                saver: widget.backupSaver ?? PlatformBackupSaver(),
+              ),
       ),
       GoRoute(
         path: '/journeys/new',
@@ -295,6 +312,8 @@ class _YixingAppState extends State<YixingApp> {
         path: '/authorization',
         builder: (_, state) => AuthorizationPage(
           session: _authorization,
+          // 与本机记录入口使用同一能力来源，未注入时不承诺可导出
+          backupAvailable: widget.backupService != null,
           imageImportAvailable: widget.imageImportService != null,
           videoImportAvailable:
               widget.videoImportService?.platform.supported ?? false,
@@ -305,6 +324,11 @@ class _YixingAppState extends State<YixingApp> {
       GoRoute(
         path: '/privacy',
         builder: (_, _) => PrivacyPage(
+          backupAvailable: widget.backupService != null,
+          // 两类删除入口都接入清理时，才显示统一的自动清理规则
+          mediaCleanupAvailable:
+              widget.repository.cleanup != null &&
+              widget.eventRepository.cleanup != null,
           imageImportAvailable: widget.imageImportService != null,
           videoImportAvailable:
               widget.videoImportService?.platform.supported ?? false,

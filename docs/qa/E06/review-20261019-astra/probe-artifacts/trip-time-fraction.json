@@ -1,0 +1,6 @@
+{
+  "restoreReturned": true,
+  "rejection": null,
+  "journalState": "complete",
+  "repositoryReadError": "type 'double' is not a subtype of type 'int' in type cast"
+}

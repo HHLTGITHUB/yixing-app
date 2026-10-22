@@ -1,0 +1,16 @@
+[
+  {
+    "Path": "D:\\yixing-app\\app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+    "FixedPath": "D:\\yixing-app\\.runtime\\i02-i03-verification-20261021\\delivery\\yixing-i02-i03-debug.apk",
+    "Length": 238694819,
+    "SHA256": "11E0371D0FD6B40F1C1835B581BCBD608A39D829B1A0172C653FA59B2A193B60",
+    "SourceSHA256": "11E0371D0FD6B40F1C1835B581BCBD608A39D829B1A0172C653FA59B2A193B60"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\build\\app\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk",
+    "FixedPath": "D:\\yixing-app\\.runtime\\i02-i03-verification-20261021\\delivery\\yixing-i02-i03-androidTest.apk",
+    "Length": 12554,
+    "SHA256": "3A535C3C43465300471793FC35D6575ED8355C8C59DB0D6CD5CE1A176C195FD6",
+    "SourceSHA256": "3A535C3C43465300471793FC35D6575ED8355C8C59DB0D6CD5CE1A176C195FD6"
+  }
+]

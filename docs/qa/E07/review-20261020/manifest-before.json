@@ -1,0 +1,1050 @@
+[
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\app.dart",
+    "Hash": "917DF561F7AA4A4C6274CF132D184219AD946DA01DB1CE6DD3FC7A047B840E58"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\main.dart",
+    "Hash": "7132D6115048B66D5FF478E2FE5E40CA21A4391A19905C397A7DD1627E91B480"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\core\\config\\app_config.dart",
+    "Hash": "372AC1F70B40E2069169DE74A546FE37A729FFFEB8917ED162A3EA27B8DE7D0B"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\core\\storage\\app_database.dart",
+    "Hash": "14C95E94EAC950B9B667DBCF34E2249CCFB31E3C512245A3B4BC9A593B4D96CA"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\core\\theme\\app_theme.dart",
+    "Hash": "B0935DC8DF5D5C899604C17F2E8C3806F4A7011BD66F285E6311011EA0DB0BE6"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\core\\utils\\uuid_v4.dart",
+    "Hash": "B72A29A6407AB015AACD3EF1082A3F96B5541208E95C3007DEA06CF8C553D1A0"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\backup\\data\\backup_record_validation.dart",
+    "Hash": "E5F99D6243454226F64787FC274DAB3DAF3518C959712C45746E4EF7ED7F21F1"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\backup\\data\\backup_saver.dart",
+    "Hash": "F509382822AB1202E32D84077269C6375F533F2A401AE2576620C792464B1D07"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\backup\\data\\local_backup_service.dart",
+    "Hash": "0FA90E3CDA1697D726674BD0EABA08A13C1A8B430A7ED1F168661A03A2059EB2"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\backup\\data\\restore_directory_claim.dart",
+    "Hash": "3D8F318BE354B4E74C1664BC420FB406D91802A02D2C445AED15BCA924E90494"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\backup\\presentation\\backup_page.dart",
+    "Hash": "8AB0F0EAB656F53990C816CCFEEE9A821FBF6FCC604DF2AA69E57FE71E100EE7"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\data\\place_event_repository.dart",
+    "Hash": "9B731D6F7C401AA277B220788578C97DABD8BBF74AB41D6006AF8FE85DAB437E"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\data\\trip_history_repository.dart",
+    "Hash": "1D5EF6D20158477602064E07F41415EC5FB5BAB341E448AAB684ED081DCBF2B4"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\data\\trip_repository.dart",
+    "Hash": "26DC5DE85A89BCB9C75D666FBE476FB1D7E83FDA6C389D8593DEB7A5414F86DB"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\domain\\journey_time.dart",
+    "Hash": "8E2AA45A16FCC47C34B1AB97940F262F9E7252586B54DCBAB026C86404272A01"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\domain\\place_event.dart",
+    "Hash": "5C4449621F2A3D9C997A7E8A35C2B7FAFCDF475A8AF3E79F28CC7F264EFB3176"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\domain\\trip_history.dart",
+    "Hash": "8F00112CEBA4AB33BE4FC53059777A3BB6EC0BDA0EA19D8400846E2FC5932CCA"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\domain\\trip.dart",
+    "Hash": "3F173CC1221CB983CC4E0F4FC4DF97A91AC0FD98016562CAC67652D7D4FC15FE"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\cover_selection_page.dart",
+    "Hash": "C3CDE12B6D9D9D1F1DE3899A1DF0ABDCEB00A1FDD4464732D96804408CFC9B6F"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\journey_card.dart",
+    "Hash": "3F156E3CB22C73C292AE7C5E1E2D6FCD220CA726A53D0A652905C5F63932D801"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\journey_cover.dart",
+    "Hash": "E7BD8AE7BA60546CD2CFC8BC7D8D65C8E814B51BE44620527E716F10FF58D275"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\journey_detail_page.dart",
+    "Hash": "3708BEDD3D782C71FC1B3F432A067EE30974C1ED2819AF9DEB2B06CB9E681FDA"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\journey_list_page.dart",
+    "Hash": "554130621A5C875C454A463ED8B42E5D95E312504FE23247257E31C3B1353FB0"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\journey_tracking_card.dart",
+    "Hash": "398FB6C7E6C28ACBCD0D2A04583622703B678E75E5AD306617CA7AC46863C1E4"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\journeys_page.dart",
+    "Hash": "503F1F13D987DF312D1468F599FA6209D555C570EF4EF230C9C31AB3C5DEAA45"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\new_journey_page.dart",
+    "Hash": "47C222D30B9F54D2BF2B300134F3D992249C57E26EF921ED06C1C8A47461975F"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\place_event_detail_page.dart",
+    "Hash": "C36451308EB75A26D12392CBED2080423C16133993998C19763C9C3740838D27"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\place_event_form_page.dart",
+    "Hash": "819EC9246CCB8075D8679DC4C159B0EC705440DC1EA9D07C36E48E563731E1FA"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\place_timeline_page.dart",
+    "Hash": "9808C415CA326E9DD48F2D5CDABBA62AB98F39067DDA54B997AC41CEA659525D"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\trip_city_editor.dart",
+    "Hash": "AD39DE7B975E34434D1E435D58227435192A4253003FBA877F30F07D5BAA4BFA"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\trip_selection.dart",
+    "Hash": "9F4FE444B80C12724D46A2FD93E0F8F97EED235F3CA864368C2C34EB4044211D"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\journeys\\presentation\\trip_tab_page.dart",
+    "Hash": "42BA09E91A376E291F13FF97CDFF0D295BF05C882D8025F5616BC57FD0AB9464"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\map\\data\\map_gateway.dart",
+    "Hash": "011A8C34BBE8227309049A756C9B47E78C28F0DE7CA5197ABA9B53C0E636021D"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\map\\presentation\\map_page.dart",
+    "Hash": "C9E4999FCAAED2D944D7516EA3F7FD0586E0E1B314E0B8D6E2ECBC68D800F726"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\image_import_service.dart",
+    "Hash": "DEBCF6DE7A0ADB87936FAD14EC27A1FD3B341E62B736B5ABC152AC1192FC40E7"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\image_picker_adapter.dart",
+    "Hash": "B618392A0E05EB1734CD14EB6383E6D5A379FA702218E48BF7B9E6D9D64396A6"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\local_image_store.dart",
+    "Hash": "299C24FDDCA978F264FE3D01DD007AD252CB3D2BF776533899B2A9F40B1AF31C"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\local_media_cleanup.dart",
+    "Hash": "A481CC179BDD900E0FF6030625854A571E1BD0B64C8694B07C6C087C0159ED6E"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\media_file_access.dart",
+    "Hash": "EAFCD79FF4F69F9BCA6D705C3373C7F227A18CFC9EAC4E89A636E97ADCF0E019"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\media_licenses.dart",
+    "Hash": "7B2D2F90D01EBC44A26C5C846AC264056CAC9D34F118B66F164856AC966182B8"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\media_picker_gate.dart",
+    "Hash": "7D2A7CA0DCB2C3D69277166F9B7999A0F51E45C385318C83D1C2778FF98FEC54"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\media_repository.dart",
+    "Hash": "085A34FC0CF215839D6BC4999B8B639D61A304CB984F1F95BCA72C1A6C365A44"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\thumbnail_cache.dart",
+    "Hash": "75F4931FF13FB73A32B2FBA17E2F00A45EA422883D1E087F68CCF382E0A26E59"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\video_cover_cache.dart",
+    "Hash": "CEB7A23DAED62879A68144AD051BE236B9D49AFC8EF8FB83E03EF697E001BB56"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\video_import_service.dart",
+    "Hash": "2B441FA9812DD11B6750505503470EE453DFBC50F285804A964C5FD9F9611ED4"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\video_platform.dart",
+    "Hash": "8B2349EAD20F480971EE79876BE6690585F8596D2ABFD5F142515114E9893C0B"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\data\\video_playback_lease.dart",
+    "Hash": "3786D929AEE964CAC87B14565CAEEC0EC50C44BCCED0F402173820DF634DE766"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\domain\\image_import_exception.dart",
+    "Hash": "C907A70DC570A4F931C3E49ECED3CA7CABF2432E6197BFA97740D8781FCF4985"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\domain\\image_media.dart",
+    "Hash": "7C4348EA7A7C0D0BDEE4AD1ECB2669B236AC32A9E2619564C9DF7C0BF660A9B4"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\domain\\video_import_exception.dart",
+    "Hash": "241775E1088F600209D21463DABB5E3B6C623948C5DA5724D9F9D01F05779EEF"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\domain\\video_media.dart",
+    "Hash": "76994B7A504F1E7E6132EB5F6EAC3F0FF37267F0984B409AD8A9FB601ACCCA9C"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\presentation\\event_photo_section.dart",
+    "Hash": "DE86F8FD4AC232D0CDCC970B428FCBA665CE59C34770ED9F0568D078691CAB69"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\presentation\\event_video_section.dart",
+    "Hash": "8A6DE409F89A8A32E447672DC9F8E3AD8A1B12AA52D4AC368917EC2BE120BA76"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\presentation\\photo_order_page.dart",
+    "Hash": "92278E191751A4E6E16F38507FB74294C2E15080079BEA4110F382F10B92EA76"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\presentation\\photo_preview_page.dart",
+    "Hash": "994DA92EA423061D7A64443B7366198346300BDC80BFD75562C787DD0B554DA9"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\presentation\\photo_thumbnail.dart",
+    "Hash": "B82040CE935C3B48CE1CCC836D5766F04CC3E08C24B014CBFBF3F4B70ECB407C"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\presentation\\video_cover.dart",
+    "Hash": "AB0DF28F134F8A8BB45E8E2030F8C548F6A9A29493385643D88F80F97462A967"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\media\\presentation\\video_playback_page.dart",
+    "Hash": "98CFB31FE6F1277E6D40D6240E2D40C678AB429759E62E3020BAB2BFCCEBE144"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\profile\\data\\local_record_repository.dart",
+    "Hash": "E1349B33FB0A10E262DB3437807637E7ABD0C2E1705477FD4B1D2D5617DBC1D9"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\profile\\data\\onboarding_store.dart",
+    "Hash": "821584996C8764A6F0C7F638D72BAAF282C300B88B1F3E095AFEA2822BF612D1"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\profile\\domain\\local_record_summary.dart",
+    "Hash": "AE32A180ACF466D0DFF740C13E7523185D613DF0DA41A23F4127674FF2FF5033"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\profile\\presentation\\authorization_page.dart",
+    "Hash": "B2FBFB4CE3679AF68318188AED343AD7CEB67BC9561EC2BC1EBD153496603BFC"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\profile\\presentation\\authorization_state.dart",
+    "Hash": "3567D13F197AA39FCEEA62E9E54250B2D1B32F9D0EF8CD6CDBDDC2D75621D228"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\profile\\presentation\\local_record_page.dart",
+    "Hash": "B5DF68BCC76DEE2D9AE33247A098E0E79BAE85246973AFD5CD3AE74567EA5EE0"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\profile\\presentation\\privacy_page.dart",
+    "Hash": "71FC4CFFC4B09E602B7ACDDF55107D11EE0941069CB61139BF6DD1FBC0869A9A"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\profile\\presentation\\profile_page.dart",
+    "Hash": "C6C112761489E60B12D35E2445DF2C900515D7B5DE0AC17D464335CC7F5FE01A"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\lib\\features\\tracking\\data\\tracking_repository.dart",
+    "Hash": "89E3FA2EBD25168BABE382A006D74A767BF38A6A8AA024E14C3181A473E5485D"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\a02_u1_test.dart",
+    "Hash": "05F5FFE332B996FD162907EA0A56BC4955FD28C97873043844350BFA0982DDEC"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\a02_u2_test.dart",
+    "Hash": "6251D3605CE73AFFEB5BBB742A600835E4948A6597103DB36A9B77D28D501016"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\a02_u3_test.dart",
+    "Hash": "BF6CE5C7A94B9B0E64C7417331A57222C132FA9D38790E7BA3DC075410A87A01"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\app_test.dart",
+    "Hash": "7176372B34B2AA58BBEC320197CAF33F0E48851C5F1814C1F63E06B2CD62A90A"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\c07_test.dart",
+    "Hash": "B0B6F0417EB053816A7F30FCDC57396C153364A70CE781EDF9C22D98097273F9"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\database_test.dart",
+    "Hash": "8AEFF4A8E9BDEB8A811ACA22B551E2B6B199062EC2CAA3F1A3ED909CDBB13208"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e01_media_test.dart",
+    "Hash": "334E9C86EDAAD5B9554F56D3C81D22CF2C176DB2FC72E973CD353272347CDF90"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e01_page_test.dart",
+    "Hash": "DFD8840F0C9A8A5C11939C721108ED18383F94733606E60D6A397EDF6BB359AC"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e02_fix_test.dart",
+    "Hash": "FF12D10BE299A93E2D1B4C04787461FF41957995ACB515232DF779E244746EC0"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e02_media_test.dart",
+    "Hash": "5104ABFC3F9BFF0C40E1BAC11E20340F3CA55769520E99056EE41C119F12EC16"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e02_page_test.dart",
+    "Hash": "4360FB162F4EED0A07CC1CCE629B88E84EF578A18417A151F69FE7AD58C6B866"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e02_rotation_test.dart",
+    "Hash": "361C4181185D303CCB8E33C809833AC40927CDF3D2F4DAC2B696F24EA28B7D64"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e03_dispose_timeout_test.dart",
+    "Hash": "B77940661FF06E827D3581096FBC28542A1A7F9E2F32E2F8D780FE926CBE5362"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e03_init_release_failure_test.dart",
+    "Hash": "BE70713EF9146C892B271384617C5786C3DF6730802202FD155EE3A7BA4E4CA1"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e03_latest_journal_fix_test.dart",
+    "Hash": "3BF819404E49668F124FDA5112D866D39B10AAF98D38B0BDCF93C5BBF9E72F08"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e03_media_test.dart",
+    "Hash": "B7FA84BFF12A2B563BA289823F0BDEDBCCF509ED00AC5367A67DBD721C439058"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e03_page_test.dart",
+    "Hash": "BC26FF22FEC11F389BCCF08C00B2D81AF0213C8D51051AAE28A692D293AB88F9"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e03_platform_create_failure_test.dart",
+    "Hash": "282416493B9D3526A1F4365702B4E6BED6F430E4DCD440222EE803A7D78E4C15"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e03_playback_test.dart",
+    "Hash": "06CA2AD35BD9F0242CF141E165DF738EC0BBBC1485DBCD0D1F3D30EB12067547"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e03_recovery_fix_test.dart",
+    "Hash": "EFB1DB71B3F448F2CF3FC3B81E28529C2E14F7F71536AC011BB27FE2191D74C9"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e03_release_failure_test.dart",
+    "Hash": "EB462BCFB2090B7AC64A1AD23AC1130D82B976D6820E04F1B2B4C0D246B2C3A0"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e04_cover_refresh_test.dart",
+    "Hash": "2A0BE1E4EAC43ECF3365A3555025CF1C53C1092B8C8830D47D40CBB95DC347A5"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e04_history_page_test.dart",
+    "Hash": "5BEBBCA80794917C8E51FCFB50DE30270007660D4FA5E922C67B62F852C554DB"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e04_history_repository_test.dart",
+    "Hash": "2E7F2147F51A84E53B3C4136594BA052424CBA817426FC76B8673EC5B8F770A5"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e04_refresh_race_test.dart",
+    "Hash": "8863B575642D5BA9824F3300FC99F34D8F48D6A38DB1D1FBD9560DEC47CE43AC"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e05_cleanup_test.dart",
+    "Hash": "9B21BE97092F670A6F63E75532232D3F850B8B187843BE8F5E46D426E6E358E0"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e05_page_test.dart",
+    "Hash": "D3B2E2BBCF78D64A4D04F9B22AAD3E2EE3772526CF971220770E11F527D29B00"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e05_playback_cleanup_test.dart",
+    "Hash": "D16F5D4C4EE2A646D3BBE9601BBA9DC0F447BA0617C9B1B6B793FC671B1D4C1C"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e06_backup_test.dart",
+    "Hash": "9E7621FF9D0A2580257A9E799887CD2F0FB9B693031EF0A06FBC5EEB9A25B651"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e06_export_cursor_test.dart",
+    "Hash": "A3A6B469CB9990D520BD1A7D0963D78299FF5AED166D00FFFFDE6B6F180355CE"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e06_restore_validation_test.dart",
+    "Hash": "97A48DCC85801C94DD5B0B1D261D1087B93C3F503E41BD456079F51FDA9D2DE0"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\e07_integration_test.dart",
+    "Hash": "6142C71844C0491065F2EA0AB0B88C4A87DAD287F665A2806C21BF7923088957"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\map_page_test.dart",
+    "Hash": "BEBD8670C11F0AB44A191D77ED3A1856F043521146DBFF074A4AB1AEE2A1EE93"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\place_event_app_test.dart",
+    "Hash": "CE89C83265E062B0EA8060EF27E227D68822C9F3288F12F984BCA977CC9993F6"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\place_event_repository_test.dart",
+    "Hash": "94B79075CE630513CEFF5F27143863BEDAC8BA7511C1A9425A8E90D63E2F1406"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\tracking_recovery_test.dart",
+    "Hash": "215C65F9822EAD42A675446598F84A48F9FD13533058E2F9AE518465E21F91ED"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\tracking_repository_test.dart",
+    "Hash": "D84D2D4B2C0243E37B17F45FE8CA0290EA8604AE569AB9A1F5BD5C90C3E7CC7D"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\a02_u1_preview.dart",
+    "Hash": "A4EA9A85DD74F8E23A28D8D9D62FD70663D69BA4D33A54CED83F26B19CEABEAF"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\a02_u2_preview.dart",
+    "Hash": "88701959E953FE452617821CB3A707EBB7735D9DCC27157827117694C4414921"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\a02_u3_first_use_preview.dart",
+    "Hash": "F697BEA1385DC45E2CD74DA26E7FDC36254883DE4FCB02F3305DF531D69419C8"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\a02_u3_preview.dart",
+    "Hash": "1A8BD7AA9F7B1CB99F4E9774BFCB4EA3861C43A843D7FDEBE2B785A615431BCA"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\e01_android_preview.dart",
+    "Hash": "36E4EBE190D9A3C0CBB1E6C4D833AB073914D9EFA545B8A997799209FC22BCDA"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\e01_preview.dart",
+    "Hash": "12D52693281F45CA80D2BC2EAD7A003494A032878A72B68812738DD9561F492C"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\e02_android_preview.dart",
+    "Hash": "AA8EC14A3DDAB9CB3E0EC9259BEE508F2AE30A01B45F2AC9951A63A3E2360E8D"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\e02_fixture.dart",
+    "Hash": "EE66D9A21ADB0D0548BBA27A662023FDC40DDE685775FC7974FD48F56B550E12"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\e02_preview.dart",
+    "Hash": "18DB98360D2B0722F96902334A5F97F6277385491F68A3C26F006430405411F2"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\e03_android_preview.dart",
+    "Hash": "0A3D82F08FC2EBA8854BC09E4D9B447C89E5737050732639DCD9F9EAEA24B3F6"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\e03_fixture.dart",
+    "Hash": "10C4BF0F926A67FDD94F747C24B71028561F35F136302AA7333AF470B07C1953"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\e03_preview.dart",
+    "Hash": "9E397A62A723AAA1A4B069A4A75969684469749468ADDF0DBC46760171B3037E"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\e04_android_preview.dart",
+    "Hash": "B4892A23862DCA0CA8F3A1DEF54B4970E2FD354E18C036F1150D88CB13E26E6C"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\e04_cover_refresh_preview.dart",
+    "Hash": "6B5DA390D709D707FAC8F61608B78A1441699CD9A26404D22907A5F1D234F528"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\e04_preview.dart",
+    "Hash": "714A01C205C45975B49C96E8D1ECE0676D18149E82959884949239F93DB6B6CD"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\e04_refresh_race_preview.dart",
+    "Hash": "43F7FB9D8A9ACC4C9EF4982DBA97B14726DCF8A82F0C4F491A7EAD1446954907"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\test\\support\\e05_cleanup_preview.dart",
+    "Hash": "08C31BC141653B1DE9F6DAB09EB8A911658A1C58983126F32A85974DA5E84781"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\.gitignore",
+    "Hash": "C9AF75DBC2C8AA867476A09426C80B178C4AEED8B9393AE48503EEDFA3273D71"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\build.gradle.kts",
+    "Hash": "6650D0F33140D80911A02BE15EA83F632A49A0C4C2A802379D8150364BB40DA3"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\gradle.properties",
+    "Hash": "641FBF49A52A5B050222558A5E6EBA268910E3CAB11974FB03C0E32DD2DE5CF2"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\gradlew",
+    "Hash": "EC56C02543666D92D9AC5AE7FCC48F88CE4DE0DEB8B7F9B39928CA46F68C1B2B"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\gradlew.bat",
+    "Hash": "C13C6E91B9A517783976DE213D46398C661EA9E17651376D7301E839EAEDCC62"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\local.properties",
+    "Hash": "C03D6DFAB32E9EBFE495A11D24ED84F659FF938DF0166CF8A413D563D1F449AC"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\settings.gradle.kts",
+    "Hash": "D6B16579D5F6A6066CC22323C4E34ADB82020F7B75378BFFED7F0358BC949CE3"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\yixing_android.iml",
+    "Hash": "C8E0091EDECA4E766E9DCF948E59C86A0427381FB5E31768AE396EEDDE5F1DFC"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\build.gradle.kts",
+    "Hash": "AA155E020BD4A0D36353FF2F3F53B50823BB5335E6028F6A9CA41D2A19667224"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\androidTest\\AndroidManifest.xml",
+    "Hash": "E6F9FB9427566B41D10054984BDAF47A451480248202C7752C8E8BC4D74BC792"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\androidTest\\kotlin\\com\\yixing\\app\\TrackingInstrumentation.kt",
+    "Hash": "31967EA8B558C737DC52D92B256A028A9509ECE59961F096A11763E77866D57B"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\debug\\AndroidManifest.xml",
+    "Hash": "B01A4541A8144C15BC617BAB7EB267C99FA1476368FBBDA5A12CDBF4E316A34C"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\AndroidManifest.xml",
+    "Hash": "A6BDD5C4D2D0515571BA8D7546AF7CC353264A5A6EEA47553730AB8F1758BBC0"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\java\\io\\flutter\\plugins\\GeneratedPluginRegistrant.java",
+    "Hash": "55BA9430DF1BE1E7C7142108F7698C3D24AEE72F9FAF14759E30C17B92D88BCD"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\kotlin\\com\\yixing\\app\\BackupDocumentBridge.kt",
+    "Hash": "37EB713AFFD18FE7B82BE156140AAC90D30183A30EFAC1A6890497772B261F34"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\kotlin\\com\\yixing\\app\\MainActivity.kt",
+    "Hash": "831AEEC633F45B3291B9A677B9A1C305E0C34150AEB70E5A09BF276B8B06791C"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\kotlin\\com\\yixing\\app\\TrackingService.kt",
+    "Hash": "3DEF2BF2E8724779B6FA40A721AD60DB8BE5E3638561CE91FDF033E8036A19FC"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\kotlin\\com\\yixing\\app\\TrackingStore.kt",
+    "Hash": "B4063577975F919D1191004B67349FF3B71B5EFF1FC6793C5251BAACFC3D4849"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\kotlin\\com\\yixing\\app\\VideoMediaBridge.kt",
+    "Hash": "C34C251AF9FD8DB942210DF5C403D39CA6A237A172B917AF70483593ADC90751"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\drawable\\launch_background.xml",
+    "Hash": "2DF60E2CFBEE873CE2858088CF003E6B93498F2F568476DA437610467EA1A9D7"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\drawable-v21\\launch_background.xml",
+    "Hash": "DCA312EC77DE83E43EF70A825C299B51451247286C29167D62F19165750B8793"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher.png",
+    "Hash": "5B0F07BFA7412DB97FCE4CB0A3A072A043BF0F5082862E32E09FC2141A0CE83B"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+    "Hash": "EE8AA449F2E81F7D387D68C4E89E5F14614382F065C06AA2E3C9C929AD36125B"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher.png",
+    "Hash": "5DD5E0D8BE90ED7F4E94040FB138AE72841B67777EAD2DAC04CEC61736889D43"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher.png",
+    "Hash": "592E2CFD62CDC44875481FBF3C8FC4797F0542245C12256B4B59B74F7E64A19F"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+    "Hash": "245127F11A91D32B4CA9B4D8A094AAF8E6B6CAE8327A2D74D1B62D35C1468A65"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\values\\styles.xml",
+    "Hash": "CCA15A99B59380A548BF6A890F7CA5380EE509B1F9BBB2F5F9EC3589FA25C2F7"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\main\\res\\values-night\\styles.xml",
+    "Hash": "EA763597DC1A84C8034251CAEE98D7753E0FBF57340FFC94677427DE4B537516"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\app\\src\\profile\\AndroidManifest.xml",
+    "Hash": "B01A4541A8144C15BC617BAB7EB267C99FA1476368FBBDA5A12CDBF4E316A34C"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\gradle\\wrapper\\gradle-wrapper.jar",
+    "Hash": "16CAEAF66D57A0D1D2087FEF6A97EFA62DE8DA69AFA5B908F40DB35AFC4342DA"
+  },
+  {
+    "Path": "D:\\yixing-app\\app\\android\\gradle\\wrapper\\gradle-wrapper.properties",
+    "Hash": "C53E9FD90C73EEF9384B4C767A5EC3EFB4A7A52371850EDB87065D2B2DA519F9"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\adb-devices.command.json",
+    "Hash": "535093043A7ADA86DE745FB3FC8F015BF1577F1D97B4CF2D0E7B56A175E1BFBD"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\adb-devices.txt",
+    "Hash": "59195D58C0EFFB910DA931F566B6BFA286FB8F7C70F4A4AB8843692108D8D8F9"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\apk-build.command.json",
+    "Hash": "A574BD2611C7D67682A23D8E0B78644536771E130FB66343CE185BCEE49BCA99"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\apk-build.exit.txt",
+    "Hash": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\apk-build.log",
+    "Hash": "306F5F1F96849D5DBCBF6A15EFD4F2E487AEE1F3BC05596CA77E23798B29EAAA"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\apk-identity.txt",
+    "Hash": "461CD9150102B51045D2BC9832BB933F009CE3D67374FCBF40E43630125A899E"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\baseline-branch.txt",
+    "Hash": "2EED13B6671EE397136DC2C5AEF4E2E7C91EEADE1089A5C9E3F8FC4D46E91353"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\baseline-check.log",
+    "Hash": "83099528588E79CB5FE0D530A9565158D29C72D32DD63944DE018F55E63B0413"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\baseline-diff-stat.txt",
+    "Hash": "9E3887E66D427AE10C9C56E3B547A9050B796D1EB9F7C71B296225D42FBEDC60"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\baseline-hashes.json",
+    "Hash": "694787563CF2EF7D5544327CA111C9D81C5D2AD5946D3AA0A471D65A97F4A03A"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\baseline-head.txt",
+    "Hash": "4201B5AA765EF3190F898136D846D940A4ABCE1132C8FB688D37446E42E49DA8"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\baseline-status.txt",
+    "Hash": "4DCB95873A7D9110400ECD084563A1EC89FC7878CDEA157156A12992C260EE6D"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\e01-isolated.exit.txt",
+    "Hash": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\e01-isolated.log",
+    "Hash": "54DB1852A4FA2B641E9B39978DD9684EDFFC4A7F34C3AD8174A8190B3A41A7AE"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\final-check.exit.txt",
+    "Hash": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\final-check.log",
+    "Hash": "FEE42480899B16C79DCF5525B1A224652F94AD0C509379919959E3BFD4BAA194"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\final-check1.exit.txt",
+    "Hash": "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\final-check1.log",
+    "Hash": "AB29C457FFE934E4FDC9452E550E86D8B605A4516A6DA7CEB6F0BF259614D938"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\final-check2.exit.txt",
+    "Hash": "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\final-check2.log",
+    "Hash": "C83D5F64F0E45A4AC1B2107E18EE85892D0E818E6FCD60557C165C4421D491D0"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\first-run.log",
+    "Hash": "3A660FDF4FE28A5F3C723427F9A67EA775CD106CA123FDF2D0DBD6C7E13E9E5E"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\page_preview.dart",
+    "Hash": "844973F56975C8F9D69E3BD7D4CB2686E071C92DD8FF29C05494308E3966ACAE"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\report.md",
+    "Hash": "6EF61EAC213DDFB1489DE583BA058C542184CBE2A953FBE78F79C809021448A2"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run.py",
+    "Hash": "E2D95708574C86AFAE7F808074FDDE5C6E74B95C6D0285BB3188E3534BEDE778"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run10.log",
+    "Hash": "1F78DDA1371764C355B9B142B9E99DC6EA9A08734A059FAA508BE492FACFB44E"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run2.log",
+    "Hash": "FCC276286472BFE9B37A73FB8B7F3E121460E154EEE42853041E16503509E1CC"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run3.log",
+    "Hash": "ED3FD2155C9CA0491E3F8A1ECFE2AF696F1E46D5DBC2EF970D5086E1E4FBF07D"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run4.log",
+    "Hash": "47D5209E52332E48B384220C0992798F822875B22D90B60D8B4BB121438E4438"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run5.log",
+    "Hash": "EAFD4C829E9DFD5668E19EDD8A8FDB10679177BA642CCF78A34E6AFE9AA89B3A"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run6.log",
+    "Hash": "D21DAD83525E779A41917063FABD30ED5F98DBD4927BFF83DA8B79FD33E0293C"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run7.log",
+    "Hash": "53B75CB8A752A99C1952B08836022160BC293FF22D0288325AC29EDD47CD3E71"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run8.log",
+    "Hash": "9BC315D2823AC7E10543BCD5062268905B88B4E47050F94C8A83C9C74FAD57F3"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run9a.log",
+    "Hash": "69BBCF171502FC1EDCDFFC02AA4FA10E7C8E209894E7521BE11420A2BEB856EB"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run9b.log",
+    "Hash": "667F50C35E161BF6DB6FB387DDCD614C1A11171825CC51DB32FD0FD0EECA61EC"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run9c.log",
+    "Hash": "4405C8C5D6E8FC69DAAE9FAECDC6F77FF06989C437102E3443142DA35E05C4ED"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run9d.log",
+    "Hash": "C88A5826F1911137A8A77F2132F0AECF14EC92E9981862F633F05C2B5CC89A2A"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run9e.log",
+    "Hash": "548E889E43C93CF14A2119200B7A24EFFBC51999A0825959B37C19DE691D01B0"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run9f.log",
+    "Hash": "A0A93CBA3936BAF2510D19E6B9FD972C89BE90F5695A23CBA8146232BD1A92AC"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run9g.log",
+    "Hash": "725C5CA5E25E3ED1BD13C1347754617AEE0213C64F64F128BBE4214CB7606929"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run9h.log",
+    "Hash": "518208C5CA532503AFE8F66CC5E4B62529CBC45D43C2942B152C59186318097A"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run9i.log",
+    "Hash": "A89B4062AF92EC4B8BFD00B8674EE8A025797E54E94F74EDEE25269C71EEAB1A"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run9j.log",
+    "Hash": "F8B79E6722BEE258EDF159E3308E36BA5BC8254D39AE965C68D49AD6FB19AA04"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run9k.log",
+    "Hash": "54CD0BC91738054751050C0F6C4CD9A382D808586A84A2CD1E65A32DA7280569"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run9l.log",
+    "Hash": "7795DC53D6D71C25EB564E5A7CC872F67D38DB2DC3DA64B7FCACA8CEB8191B66"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run9m.log",
+    "Hash": "50B531C28D35E96DE0CB8B880EE1951104D058A5BB6233A3965A7E43C65A6A2F"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run9n.log",
+    "Hash": "5D09C913938B68EC27C7E953AD7FFAAAB366671BAA6F6FC2A56FDDB86F33D498"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\run9o.log",
+    "Hash": "C109681D493CC5D3DECB1F961AA4A79147388FED4DAAFC2A5644227DB6AA415F"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-compile1.command.json",
+    "Hash": "437319FD18E51C2BA1556C6BBC3E09ED2109E1A71168C891D703123292D840E2"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-compile1.exit.txt",
+    "Hash": "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-compile1.log",
+    "Hash": "0B1B7FA5364151F9725F5CCD7B98CD64315CE9BABF755B5E1956DFA02415383F"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows.command.json",
+    "Hash": "437319FD18E51C2BA1556C6BBC3E09ED2109E1A71168C891D703123292D840E2"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows.exit.txt",
+    "Hash": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows.log",
+    "Hash": "8A79FB13F7C6902FC5BCB0992E7412A824D99850B2CF898CA823444A1C27741D"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\01-authorization-cards-360x800-s1.3.png",
+    "Hash": "A078224CF338EF19EE2A8A4F72EE2508405F74BA68596ED44A2F4CE33AD75ACB"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\01-authorization-cards-390x844-s1.0.png",
+    "Hash": "B32D6E33DDFC44A6AB1752B89CF1B7BE255A8B7E4F36F1DF9D4493FC32A7E953"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\01-authorization-top-360x800-s1.3.png",
+    "Hash": "2095C354154F020842BEBC70BEB684801B71B03D3920A2C22CC81F14D516DA6C"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\01-authorization-top-390x844-s1.0.png",
+    "Hash": "48C9F6D074A4227C3B13B705B6E61206A7386A25E4030CB1DB0AB23CB96F0280"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\02-home-recent-360x800-s1.3.png",
+    "Hash": "4C2229F928B92FE5224350A59C094D270256D1FE540F7C931F74E4148ACF2CDF"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\02-home-recent-390x844-s1.0.png",
+    "Hash": "327ADCBB85900529669361770CDC67F7E69F58DF284D272C9BF25C2B0B752235"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\02-home-top-360x800-s1.3.png",
+    "Hash": "C07638EBB06D274EFC4746641911DB40BD039B4682E876B022F8612FFA4260AC"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\02-home-top-390x844-s1.0.png",
+    "Hash": "2B16DFA2666A64A3D7BD68C4CE719E316D3D06EDABBC353FD0D60A6E250F3AC3"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\03-recording-events-360x800-s1.3.png",
+    "Hash": "9415BB256EC7045389BB474F296CF01295CD9284FD6D0429E1C68530B463FFA4"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\03-recording-events-390x844-s1.0.png",
+    "Hash": "906B5833B0F5A961FA232D101A98C96049BEEAC64375F5C01EF2E96C4BE4500D"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\03-recording-top-360x800-s1.3.png",
+    "Hash": "E8448AE7D1084AA24700DBE41B1388B09DC41A11AC798CF7AE13685D694EC0EE"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\03-recording-top-390x844-s1.0.png",
+    "Hash": "804868C736952E556DEFCE8D8D5FAF57CBBFBCCE75B36A81BA80CFE3CDE370FB"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\04-event-media-360x800-s1.3.png",
+    "Hash": "C10548D69E218DDCDB041EC837A1AD90BCA363BE1D0F4E0FC21E57830D8B72B8"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\04-event-media-390x844-s1.0.png",
+    "Hash": "D004A26A6B5E0E4F7BFC917D8CA3F3088C1115DE2DDD9471EB157C76B0628047"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\04-event-top-360x800-s1.3.png",
+    "Hash": "9F5A2E323C0BCFC78D65BF7378F5BA97D3D6A0C844D3D701467BD5E877DF6480"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\04-event-top-390x844-s1.0.png",
+    "Hash": "AD3EDF29DC2E01BC3311AA0DD84A35593F5C4BCF669AE8C3273C0CC651DFD584"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\05-history-cards-360x800-s1.3.png",
+    "Hash": "87208BE32DC76F5330D3D8C7AA5CDE1D907E761725BFF0F61CBC37D1873C3831"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\05-history-cards-390x844-s1.0.png",
+    "Hash": "90FA18AFDF4C8169E227AF9656C3BF60BD87C9BF693A4D28EA6515FE54DE27E9"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\05-history-top-360x800-s1.3.png",
+    "Hash": "DFB896919DAE36744B9F233B5B3B96DF753B25C4E5BB7CF8D259DD356387A7C4"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\05-history-top-390x844-s1.0.png",
+    "Hash": "B651ED08A58CE35870E75BD084010608644E6E36F567EEFA5D2EF7976E128147"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\06-timeline-events-360x800-s1.3.png",
+    "Hash": "FF71EB9A42898F845C317AA20C278B6BC5D7AC2F28B7DF21D67B32FC0A7D18B2"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\06-timeline-events-390x844-s1.0.png",
+    "Hash": "570A423812AA461D17F5A710FCFBA1A402F360F2733D92AC3BE3075C700946C8"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\06-timeline-top-360x800-s1.3.png",
+    "Hash": "086C60C4A470BD7D60C604005AB6FB99CFF0952BD08ADD36C089D71ED7EB7D4C"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\06-timeline-top-390x844-s1.0.png",
+    "Hash": "1A943567106CA13E4207032B229E48371FAE7DF2BEB898AE2D4C0A279AC812BD"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\07-tracks-360x800-s1.3.png",
+    "Hash": "75B6993FD6E924B34493CCA6DDC0A9FFA30FC861C6F777417DAF704F1775F3B8"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\07-tracks-390x844-s1.0.png",
+    "Hash": "CAECDD0A34B0B0F171D115948CA01B2DF41BAC7D1A956AAA4B2C4104213AE61F"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows\\evidence.json",
+    "Hash": "89908D1AF94F7DE5FF7E2093065CC01534F730AFF23B8B2E9D7B8CF0DA06B856"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\01-authorization-cards-360x800-s1.3.png",
+    "Hash": "A078224CF338EF19EE2A8A4F72EE2508405F74BA68596ED44A2F4CE33AD75ACB"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\01-authorization-cards-390x844-s1.0.png",
+    "Hash": "B32D6E33DDFC44A6AB1752B89CF1B7BE255A8B7E4F36F1DF9D4493FC32A7E953"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\01-authorization-top-360x800-s1.3.png",
+    "Hash": "2095C354154F020842BEBC70BEB684801B71B03D3920A2C22CC81F14D516DA6C"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\01-authorization-top-390x844-s1.0.png",
+    "Hash": "48C9F6D074A4227C3B13B705B6E61206A7386A25E4030CB1DB0AB23CB96F0280"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\02-home-recent-360x800-s1.3.png",
+    "Hash": "4C2229F928B92FE5224350A59C094D270256D1FE540F7C931F74E4148ACF2CDF"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\02-home-recent-390x844-s1.0.png",
+    "Hash": "327ADCBB85900529669361770CDC67F7E69F58DF284D272C9BF25C2B0B752235"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\02-home-top-360x800-s1.3.png",
+    "Hash": "C07638EBB06D274EFC4746641911DB40BD039B4682E876B022F8612FFA4260AC"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\02-home-top-390x844-s1.0.png",
+    "Hash": "2B16DFA2666A64A3D7BD68C4CE719E316D3D06EDABBC353FD0D60A6E250F3AC3"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\03-recording-events-360x800-s1.3.png",
+    "Hash": "9415BB256EC7045389BB474F296CF01295CD9284FD6D0429E1C68530B463FFA4"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\03-recording-events-390x844-s1.0.png",
+    "Hash": "906B5833B0F5A961FA232D101A98C96049BEEAC64375F5C01EF2E96C4BE4500D"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\03-recording-top-360x800-s1.3.png",
+    "Hash": "E8448AE7D1084AA24700DBE41B1388B09DC41A11AC798CF7AE13685D694EC0EE"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\03-recording-top-390x844-s1.0.png",
+    "Hash": "804868C736952E556DEFCE8D8D5FAF57CBBFBCCE75B36A81BA80CFE3CDE370FB"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\04-event-media-360x800-s1.3.png",
+    "Hash": "BCC66F150D81AC1A183A6382A47B8E8EED3BDFC61CB6FD008F9FF52D29E7E6FA"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\04-event-media-390x844-s1.0.png",
+    "Hash": "9363D9784E9710D09C621C4C6632D5C1D03CD1EAB4EDC61FE943F1AA0107EB51"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\04-event-top-360x800-s1.3.png",
+    "Hash": "9F5A2E323C0BCFC78D65BF7378F5BA97D3D6A0C844D3D701467BD5E877DF6480"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\04-event-top-390x844-s1.0.png",
+    "Hash": "1010DE32F04C2A987487A51A02F8AA192C8A47BC941F853B48F5764DD6D36823"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\05-history-cards-360x800-s1.3.png",
+    "Hash": "7C1E84FDE3DACA50445D696DE1A1207A85C95ABFDA6CA831B6CB188921D4CB2F"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\05-history-cards-390x844-s1.0.png",
+    "Hash": "60D2115DB8C3AB7EA49C49EBBD0757E3A35D5E05A966B72A0C06DE6C0D0E2B08"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\05-history-top-360x800-s1.3.png",
+    "Hash": "DFB896919DAE36744B9F233B5B3B96DF753B25C4E5BB7CF8D259DD356387A7C4"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\05-history-top-390x844-s1.0.png",
+    "Hash": "B651ED08A58CE35870E75BD084010608644E6E36F567EEFA5D2EF7976E128147"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\06-timeline-events-360x800-s1.3.png",
+    "Hash": "FF71EB9A42898F845C317AA20C278B6BC5D7AC2F28B7DF21D67B32FC0A7D18B2"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\06-timeline-events-390x844-s1.0.png",
+    "Hash": "570A423812AA461D17F5A710FCFBA1A402F360F2733D92AC3BE3075C700946C8"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\06-timeline-top-360x800-s1.3.png",
+    "Hash": "086C60C4A470BD7D60C604005AB6FB99CFF0952BD08ADD36C089D71ED7EB7D4C"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\06-timeline-top-390x844-s1.0.png",
+    "Hash": "2071A660832560307AE7B5D4548D3BFE23762D6ACCF25B081570C44E4E8E47D9"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\07-tracks-360x800-s1.3.png",
+    "Hash": "7D0DC43256F0D5FCABA2D38CE719A5A2B5FB62ECE974AA65FB52A52E2EF45D43"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\07-tracks-390x844-s1.0.png",
+    "Hash": "A49290655C1302E9C9C649826444D3E816F5971F1F7199FE441B803A1EF70B48"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\evidence.json",
+    "Hash": "868585A2C999CCC2EBEBD72E75DB6A6170798079906C28697EF4E070E0DD8D2A"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\windows.command.json",
+    "Hash": "437319FD18E51C2BA1556C6BBC3E09ED2109E1A71168C891D703123292D840E2"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\windows.exit.txt",
+    "Hash": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+  },
+  {
+    "Path": "D:\\yixing-app\\docs\\qa\\E07\\20261020-integration\\windows-run1\\windows.log",
+    "Hash": "D83145976D834D71FA45E35A61E332A441BFD611D3D37A2CD7D2F0CA87BF8FC9"
+  }
+]

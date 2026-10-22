@@ -1,0 +1,81 @@
+{
+  "testPath": "D:\\yixing-app\\docs\\qa\\E06\\review-20261019-astra\\independent_test.dart",
+  "testSha256": "f029771b29164cbc51f5eac8844babf9972340a13f784285467dfc30c6af92c5",
+  "cwd": "D:\\yixing-app\\.runtime\\e06-review-fix-20261019-astra\\sandbox\\app",
+  "package": {
+    "name": "yixing_app",
+    "rootUri": "../",
+    "packageUri": "lib/",
+    "languageVersion": "3.12"
+  },
+  "sourceCount": 125,
+  "inputHashesUnchanged": true,
+  "relativeOutputOriginal": "D:\\yixing-app\\.runtime\\e06-review-fix-20261019-astra\\sandbox\\docs\\qa\\E06\\review-20261019-astra\\probe-artifacts",
+  "copiedOutput": "D:\\yixing-app\\docs\\qa\\E06\\review-fix-20261019-astra\\old-independent-artifacts",
+  "artifacts": [
+    {
+      "path": "cancel-after-files.json",
+      "sha256": "f310eb56b364ff021e10b1cfd05bd6e342b267298e383779ea3a4a11d4835d64"
+    },
+    {
+      "path": "media-null-id.json",
+      "sha256": "5e96d66d5df2cea398e75b9b043bf9d8182f590ec13012aaa0ca43e819641914"
+    },
+    {
+      "path": "media-null-id.yxb",
+      "sha256": "4446083da5e28bb6d4719382eea96404613156633a44e66d197d947b795af14e"
+    },
+    {
+      "path": "oversize-line.json",
+      "sha256": "8e472ba547d514db2156fcc26366d3973b07a379280515f323b7a6be5c73b604"
+    },
+    {
+      "path": "oversize-line.yxb",
+      "sha256": "37e1a9ebb1d5677ad5ba944591f28e0feaa06c6dd05ad5a43ea2cc7987418e80"
+    },
+    {
+      "path": "same-length-change.json",
+      "sha256": "77d1b399a729be6414bbfd7a689bce4aa9276079f665041f504b5953fe330439"
+    },
+    {
+      "path": "same-target.json",
+      "sha256": "8eab08b9cf25f72bf0b7e1898ad1646740a05b227510127dd5af18edf9005919"
+    },
+    {
+      "path": "target-appeared.json",
+      "sha256": "9aed0212e36b8fbd5e22f3b3706c922b87d074a15e000961d353ff7517281d5d"
+    },
+    {
+      "path": "trip-time-fraction.json",
+      "sha256": "5e96d66d5df2cea398e75b9b043bf9d8182f590ec13012aaa0ca43e819641914"
+    },
+    {
+      "path": "trip-time-fraction.yxb",
+      "sha256": "b6a7e7e9e1f2693bd0256a39150ca2debc331d3622b94a07898daad0c69dda56"
+    },
+    {
+      "path": "trip-time-out-of-range.json",
+      "sha256": "5e96d66d5df2cea398e75b9b043bf9d8182f590ec13012aaa0ca43e819641914"
+    },
+    {
+      "path": "trip-time-out-of-range.yxb",
+      "sha256": "0245c98dbdd7730ee6973c8d8f35fbbc7da34d29231177f7e3f12817efecdbbe"
+    },
+    {
+      "path": "trip-time-text.json",
+      "sha256": "5e96d66d5df2cea398e75b9b043bf9d8182f590ec13012aaa0ca43e819641914"
+    },
+    {
+      "path": "trip-time-text.yxb",
+      "sha256": "ba22f1a186fd1d92419504f165ce51f54c0aa79b6e73d56d8f325e93b77f87bf"
+    },
+    {
+      "path": "wrong-count.json",
+      "sha256": "4941a9d3125944704fd3446e3efa6eb28eedc7541effd3ac83138f830cb1ee97"
+    },
+    {
+      "path": "wrong-count.yxb",
+      "sha256": "3ea5d8d8d32ecbdb5c193511d56eb5e1eea5c67d495b19db7f7a108740d52c45"
+    }
+  ]
+}

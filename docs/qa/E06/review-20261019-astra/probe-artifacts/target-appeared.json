@@ -1,0 +1,7 @@
+{
+  "restoreReturned": true,
+  "rejection": null,
+  "existingMarkerAfter": "{\"kind\":\"isolated-restore-v1\",\"state\":\"complete\"}",
+  "createdDatabase": true,
+  "unknownAfter": "keep"
+}

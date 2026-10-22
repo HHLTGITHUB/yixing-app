@@ -1,0 +1,6 @@
+{
+  "synthetic": true,
+  "pid": 28404,
+  "stage": "beforeCommit",
+  "action": "exit(75) without closing database"
+}

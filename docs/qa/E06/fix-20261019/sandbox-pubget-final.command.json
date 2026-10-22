@@ -1,0 +1,9 @@
+{
+  "args": [
+    "D:/yixing-tools/flutter/bin/flutter.bat",
+    "--no-version-check",
+    "pub",
+    "get"
+  ],
+  "cwd": "D:\\yixing-app\\.runtime\\e06-fix-20261019\\probe-sandbox-final\\app"
+}
